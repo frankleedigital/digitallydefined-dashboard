@@ -159,7 +159,7 @@ const CONFIG = {
   },
 
   integrations: {
-    slackWebhookUrl: "YOUR_SLACK_WEBHOOK",  // "https://hooks.slack.com/services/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""
+    slackWebhookUrl: "",  // Set via VITE_SLACK_WEBHOOK_URL env var
     gumloopFlowUrl: "YOUR_GUMLOOP_URL",     // Replace with real URL or ""
     facebookGroupId: "YOUR_GROUP_ID",       // Add this if using Facebook
   },

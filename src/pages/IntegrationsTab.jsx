@@ -213,8 +213,11 @@ function IntegrationsTab({ integrations }) {
             <p style={{ margin: 0, color: theme.colors.muted, fontSize: "0.85rem" }}>
               Posts to your DigitallyDefined Slack channel. The morning brief also auto-posts on its scheduled run.
             </p>
+            <p style={{ margin: "0.25rem 0 0", color: theme.colors.muted, fontSize: "0.75rem" }}>
+              Requires SLACK_BOT_TOKEN in backend environment.
+            </p>
           </div>
-          <span style={{ ...brutalEyebrow, fontSize: "0.62rem", color: theme.colors.success }}>Connected</span>
+          <span style={{ ...brutalEyebrow, fontSize: "0.62rem", color: theme.colors.warning || "#F18B25" }}>Not Configured</span>
         </div>
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
           <button
