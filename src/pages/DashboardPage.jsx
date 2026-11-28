@@ -96,7 +96,7 @@ const API_HEADERS = { "Content-Type": "application/json", "x-api-key": import.me
 const ASSISTANT_MODEL =
   import.meta.env.VITE_DASHBOARD_ASSISTANT_MODEL ||
   dashboardConfig.assistantModel ||
-  "gemini-3.8-flash";
+  "auto/best-chat";
 
 const assistantWelcome = {
   role: "assistant",

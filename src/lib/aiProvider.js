@@ -1,4 +1,4 @@
-// src/lib/aiProvider.js — Unified AI provider: Gemini -> OmniRoute -> Backend
+// src/lib/aiProvider.js — Unified AI provider: OmniRoute -> Gemini -> Backend
 import { geminiChat, shouldUsePro } from './gemini';
 import { postAction } from '../services/api';
 
@@ -39,7 +39,7 @@ async function tryBackend(messages, opts) {
 export async function aiChat(messages, opts = {}) {
   const task = opts.task || 'chat';
   const usePro = shouldUsePro(task);
-  const providers = [tryGemini, tryOmniRoute, tryBackend];
+  const providers = [tryOmniRoute, tryGemini, tryBackend];
   for (const fn of providers) {
     const r = await fn(messages, { ...opts, usesPro: usePro });
     if (r && r.ok) return { ...r, provider: r.provider || 'gemini' };
