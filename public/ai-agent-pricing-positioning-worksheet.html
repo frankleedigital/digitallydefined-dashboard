@@ -47,7 +47,6 @@
             font-size: 0.9rem;
             transition: all 0.2s ease;
             border-radius:0px
-        }
         .ws-input:focus { outline: none; background-color: #FFF9FC; box-shadow:none}
         .ws-input::placeholder { color: #5F5F5F; }
 
@@ -60,7 +59,6 @@
             font-family:'DM Sans', sans-serif;
             font-weight: 700;
             border-radius:0px
-        }
         .ws-calc-input:focus { outline: none; background-color: #fff; box-shadow:none}
         .ws-calc-input::-webkit-outer-spin-button, .ws-calc-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
@@ -251,7 +249,7 @@
 *,
 *::before,
 *::after {
-  border-radius:0px !important;
+  border-radius:0px
   box-shadow:none;
 }
 
@@ -380,7 +378,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   <style>
 /* ===== DIGITALLY DEFINED Brand Compliance Sweep — Flat Soft Brutalism ===== */
 *, *::before, *::after {
-  border-radius:0px !important;
+  border-radius:0px
   box-shadow:none;
 }
 [style] { box-shadow:none}
@@ -401,28 +399,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
     <div class="max-w-4xl mx-auto space-y-6">
 
         <!-- HEADER with DD logo -->
-        <header class="bg-white p-5 border border-dd-black shadow-brutal flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div class="flex items-center gap-4">
-                <!-- DD LOGO (inline SVG, brand colors) -->
-                <div class="w-12 h-12 bg-dd-orange border border-dd-black flex items-center justify-center shadow-brutal-sm shrink-0">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
-                        <rect x="2" y="4" width="20" height="16"></rect>
-                        <line x1="2" y1="10" x2="22" y2="10"></line>
-                        <line x1="6" y1="14" x2="6" y2="14"></line>
-                        <line x1="6" y1="17" x2="6" y2="17"></line>
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl md:text-2xl font-inter font-black text-dd-text uppercase tracking-tight">AI Agent Pricing &amp; Positioning Worksheet</h1>
-                    </div>
-                    <p class="text-xs md:text-sm font-dmsans text-gray-600 mt-1">Blank reusable template · one copy per offer · live ROI calculator</p>
-                </div>
-            </div>
-            <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
-                <span class="badge badge-pass md:px-4 md:py-2">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></span>
-            </div>
-        </header>
+        
 
         <!-- TAB NAV -->
         <nav class="flex flex-wrap gap-2">
@@ -753,7 +730,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
         // Inline input styling (positioning statement)
         document.querySelectorAll('input').forEach(i => {
             if (i.classList.contains('ws-inline')) {
-                i.style.cssText = "border:1px solid #111111;border-radius:0px Sans', sans-serif;font-weight:700;font-size:0.85rem;";
+                i.style.cssText = "border:1px solid #111111;border-radius:0px sans-serif;font-weight:700;font-size:0.85rem;";
             }
         });
 

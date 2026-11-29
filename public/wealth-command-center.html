@@ -16,7 +16,7 @@
 tailwind.config={theme:{extend:{fontFamily:{sans:['DM Sans','Inter','system-ui','sans-serif'],heading:['Inter','system-ui','sans-serif']}}}}
 </script>
 <style>
-*{font-family:'DM Sans', sans-serif','Inter','DM Sans', sans-serif,sans-serif;box-sizing:border-box;margin:0;padding:0;border-radius:0px !important}
+*{font-family:'DM Sans', sans-serif','Inter','DM Sans', sans-serif,sans-serif;box-sizing:border-box;margin:0;padding:0;border-radius:0px
 .font-heading,h1,h2,h3,h4,h5,h6,.font-black{font-family:'Inter','DM Sans', sans-serif,sans-serif}
 :root,[data-theme="light"]{
   --bg:#FFF9FC;--bg-2:#FFFFFF;--bg-3:#F7F3EE;--bg-4:#F0EBE3;
@@ -120,7 +120,7 @@ body{overflow-x:hidden}
   <style>
 /* ===== DIGITALLY DEFINED Brand Compliance Sweep — Flat Soft Brutalism ===== */
 *, *::before, *::after {
-  border-radius:0px !important;
+  border-radius:0px
   box-shadow:none;
 }
 [style] { box-shadow:none}
@@ -177,75 +177,7 @@ body{overflow-x:hidden}
 <!-- MAIN -->
 <main class="main-content flex-1 lg:ml-64 min-w-0">
 <!-- TOP BAR -->
-<header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3" style="background:var(--bg);border-bottom:2px solid var(--frame)">
-<div class="flex items-center justify-between gap-3">
-<div class="flex items-center gap-3 min-w-0">
-<button class="lg:hidden p-2" style="background:var(--bg-4)" onclick="openSidebar()"><svg class="w-5 h-5 t-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<div class="min-w-0"><h2 class="text-base sm:text-xl font-black tracking-tight t-1" id="pg-title">Good morning, Michelle</h2><p class="text-xs sm:text-sm font-semibold uppercase tracking-wider t-3" id="pg-sub">Wealth snapshot · updated 2 min ago</p></div>
-</div>
-<div class="flex items-center gap-2 flex-shrink-0">
-<div class="hidden md:block relative">
-<input type="text" id="gsearch" placeholder="Search stocks, crypto, ETFs..." class="dd-input w-48 lg:w-60" style="padding-left:36px" oninput="doSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" onfocus="doSearch(this.value)">
-<svg class="w-4 h-4 absolute left-3 top-3 t-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-<div id="search-dd" class="dropdown-menu w-96 max-h-96" style="background:var(--bg-2);border:2px solid var(--frame)"></div>
-</div>
-<button class="md:hidden p-2" style="background:var(--bg-4);border:2px solid var(--frame)" onclick="mobileSearch()"><svg class="w-5 h-5 t-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
-<button class="theme-toggle" id="theme-toggle-btn" onclick="handleThemeToggle()" title="Toggle theme">
-<svg id="icon-sun" style="display:none;color:var(--accent-2)" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-<svg id="icon-moon" style="display:block;color:var(--text)" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-<svg id="icon-auto" style="display:none;color:var(--accent)" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-</button>
-<div class="relative">
-<button class="relative p-2" style="background:var(--bg-4);border:2px solid var(--frame)" onclick="togDrop('notif-dd')"><svg class="w-5 h-5 t-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><span class="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center font-black" style="background:var(--accent-3);color:#fff" id="notif-badge">3</span></button>
-<div id="notif-dd" class="dropdown-menu w-80" style="background:var(--bg-2);border:2px solid var(--frame)">
-<div class="p-3 flex justify-between" style="border-bottom:2px solid var(--frame)"><span class="text-sm font-black uppercase tracking-wider t-1">Notifications</span><button class="text-xs font-bold accent" onclick="clearNotifs()">Mark all read</button></div>
-<div id="notif-list" class="max-h-72 overflow-y-auto">
-<div class="p-3 cursor-pointer" style="background:var(--bg-4);border-bottom:1px solid var(--frame-3)" onclick="handleNotif('portfolio')"><p class="text-sm font-semibold t-1">SCHD Dividend Received</p><p class="text-xs t-3">$78.40 deposited · 2h ago</p></div>
-<div class="p-3 cursor-pointer" style="background:var(--bg-4);border-bottom:1px solid var(--frame-3)" onclick="handleNotif('digital')"><p class="text-sm font-semibold t-1">MRR Milestone: $1,850</p><p class="text-xs t-3">Digital income grew 12% · 5h ago</p></div>
-<div class="p-3 cursor-pointer" style="background:var(--bg-4)" onclick="handleNotif('watchlist')"><p class="text-sm font-semibold t-1">🪙 BTC crossed $95,000</p><p class="text-xs t-3">Live from CoinGecko · just now</p></div>
-</div>
-</div>
-</div>
-<!-- ★ USER AVATAR — Shows sign-in state ★ -->
-<div class="relative">
-<button id="user-avatar-btn" class="w-9 h-9 flex items-center justify-center text-sm font-black" style="background:var(--accent);color:var(--text-inv);border:2px solid var(--frame)" onclick="handleAvatarClick()">M</button>
-<!-- Signed OUT dropdown -->
-<div id="prof-dd-signedout" class="dropdown-menu w-64" style="background:var(--bg-2);border:2px solid var(--frame)">
-<div class="p-4" style="border-bottom:2px solid var(--frame)">
-<p class="text-sm font-black t-1 mb-1">Welcome to DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></p>
-<p class="text-xs t-3">Sign in to sync your data across devices</p>
-</div>
-<div class="p-2">
-<button class="w-full text-left px-3 py-2 text-sm font-bold t-1" style="background:var(--bg-4)" onclick="openAuthModal('signin');closeDrops()">🔑 SIGN IN</button>
-<button class="w-full text-left px-3 py-2 text-sm font-bold accent" style="background:var(--bg-4)" onclick="openAuthModal('signup');closeDrops()">✨ CREATE ACCOUNT</button>
-</div>
-<div class="p-2" style="border-top:2px solid var(--frame)">
-<button class="w-full text-left px-3 py-2 text-sm font-semibold t-1" style="background:var(--bg-4)" onclick="navTo('help');closeDrops()">❓ Help & Support</button>
-</div>
-</div>
-<!-- Signed IN dropdown -->
-<div id="prof-dd-signedin" class="dropdown-menu w-64" style="background:var(--bg-2);border:2px solid var(--frame)">
-<div class="p-3" style="border-bottom:2px solid var(--frame)">
-<p class="text-sm font-black t-1" id="user-display-name">Michelle Torres</p>
-<p class="text-xs t-3" id="user-display-email">michelle@email.com</p>
-<div class="mt-2 flex items-center gap-2">
-<span class="sync-badge">● SYNCED</span>
-<span class="text-[10px] t-3 font-bold uppercase" id="user-tier">Free Tier</span>
-</div>
-</div>
-<div class="p-1">
-<button class="w-full text-left px-3 py-2 text-sm font-semibold t-1" style="background:var(--bg-4)" onclick="navTo('settings');closeDrops()">⚙️ Settings</button>
-<button class="w-full text-left px-3 py-2 text-sm font-semibold t-1" style="background:var(--bg-4)" onclick="exportUserData();closeDrops()">📥 Export My Data</button>
-<button class="w-full text-left px-3 py-2 text-sm font-semibold t-1" style="background:var(--bg-4)" onclick="navTo('help');closeDrops()">❓ Help & Support</button>
-</div>
-<div class="p-1" style="border-top:2px solid var(--frame)">
-<button class="w-full text-left px-3 py-2 text-sm font-bold" style="color:var(--accent-3);background:var(--bg-4)" onclick="confirmSignOut()">🚪 Sign Out</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</header>
+
 
 <!-- ============ PAGE: DASHBOARD ============ -->
 <div id="p-dashboard" class="page active p-4 sm:p-6 lg:p-8 space-y-6">
