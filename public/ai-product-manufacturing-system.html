@@ -35,7 +35,7 @@
             color: #2D3748; 
             font-family: 'DM Sans', sans-serif;
         }
-        * { border-radius:0pxpx !important; }
+        * { border-radius:0px !important; }
         h1, h2, h3, h4, h5, h6, .font-heading {
             font-family: 'Inter', sans-serif;
             text-transform: uppercase;
@@ -51,9 +51,9 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #F18B25; }
     </style>
   <style>
-/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
+/* ===== DIGITALLY DEFINED Brand Compliance Sweep — Flat Soft Brutalism ===== */
 *, *::before, *::after {
-  border-radius:0pxpx !important;
+  border-radius:0px !important;
   box-shadow:none;
 }
 [style] { box-shadow:none}
@@ -67,7 +67,7 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center">
                 <span class="text-2xl sm:text-3xl font-heading font-black tracking-tight">
-                    <span class="text-black font-extrabold">DIGITALLY</span><span class="text-dd-orange font-black italic">DEFINED.</span>
+                    DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>
                 </span>
             </div>
             <div class="flex items-center gap-4">
@@ -444,7 +444,7 @@
             document.getElementById('loading-sub').textContent = "Scanning market opportunities, competitor pricing, and audience fit...";
             animateLoader(10, 85, 3000);
 
-            const systemPrompt = `You are the Lead Digital Product Architect for DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>. Analyze market demand and generate 5 validated digital product opportunities formatted strictly as JSON.`;
+            const systemPrompt = `You are the Lead Digital Product Architect for DIGITALLY DEFINED. Analyze market demand and generate 5 validated digital product opportunities formatted strictly as JSON.`;
             const userQuery = `Zone of Genius: "${expertise}" | Target Audience: "${targetAudience}" | Preferred Format: "${assetTypeFilter}"`;
 
             const payload = {
@@ -531,7 +531,7 @@
             document.getElementById('loading-sub',).textContent = `Writing complete deliverables, sales copy, and bonuses for: "${opportunity.title}"`;
             animateLoader(10, 90, 6000);
 
-            const systemPrompt = `You are the Lead Digital Product Manufacturer for DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>. Do not output outlines, placeholders, or summaries. Manufacture the complete, fully written digital product package ready for Gumroad and Etsy. Output strictly JSON matching the schema.`;
+            const systemPrompt = `You are the Lead Digital Product Manufacturer for DIGITALLY DEFINED. Do not output outlines, placeholders, or summaries. Manufacture the complete, fully written digital product package ready for Gumroad and Etsy. Output strictly JSON matching the schema.`;
             const userQuery = `Manufacture complete product package for Opportunity: "${opportunity.title}" (${opportunity.productType}). Target Audience: "${currentParameters.targetAudience}".`;
 
             const payload = {
@@ -639,7 +639,7 @@
 
         document.getElementById('copy-package-btn').addEventListener('click', () => {
             if (!manufacturedPackage) return;
-            let text = `DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> MANUFACTURED PACKAGE\nTitle: ${manufacturedPackage.productTitle}\nPrice: ${manufacturedPackage.pricing}\n\n`;
+            let text = `DIGITALLY DEFINED MANUFACTURED PACKAGE\nTitle: ${manufacturedPackage.productTitle}\nPrice: ${manufacturedPackage.pricing}\n\n`;
             manufacturedPackage.productAssets.forEach(a => { text += `[ASSET: ${a.assetTitle}]\n${a.fullContent}\n\n`; });
             navigator.clipboard.writeText(text).then(() => alert("Package copied to clipboard!"));
         });
