@@ -1,0 +1,1118 @@
+/* DD-MIGRATED:1.0.0 */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Offer Architect | DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dd-blue': '#47B7D4',
+                        'dd-orange': '#F18B25',
+                        'dd-red': '#C20F0A',
+                        'dd-cream': '#FFF9FC',
+                        'dd-black': '#111111',
+                        'dd-text': '#111111',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'dmsans': ['DM Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'brutal': '2px 2px 0px 0px rgba(0,0,0,0.25)',
+                        'brutal-sm': '1px 1px 0px 0px rgba(0,0,0,0.25)',
+                        'brutal-hover': '0px 0px 0px 0px rgba(0,0,0,0)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFF9FC; color: #111111; -webkit-font-smoothing: antialiased; }
+
+        .in-input {
+            width: 100%; background: #fff; border: 1px solid #111111; padding: 0.5rem 0.6rem;
+            font-family:''DM Sans', sans-serif', sans-serif; font-size: 0.9rem; border-radius:0pxpx; transition: all 0.2s ease;
+        }
+        .in-input:focus { outline: none; background-color: #FFF9FC; box-shadow:none}
+        .in-input::placeholder { color: #5F5F5F; }
+
+        .section-header {
+            background-color: #F18B25; color: #B8B8B8; font-family:'Inter', sans-serif; font-weight: 700;
+            font-size: 0.8rem; padding: 0.6rem 1rem; text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid #5F5F5F;
+        }
+        .section-header.alt { background-color: #47B7D4; }
+        .section-header.dark { background-color: #111111; color: #fff; }
+
+        .label-cell {
+            font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.68rem; text-transform: uppercase;
+            letter-spacing: 0.04em; color: #111111; background: #fff; padding: 0.5rem 0.6rem; border: 1px solid #111111;
+        }
+        .hint-cell {
+            font-family:''DM Sans', sans-serif', sans-serif; font-size: 0.72rem; color: #5F5F5F; background: #fff;
+            padding: 0.5rem 0.6rem; border: 1px solid #111111;
+        }
+
+        .badge {
+            padding: 0.28rem 0.5rem; font-size: 0.66rem; font-weight: 700; display: inline-block; border: 1px solid #111111;
+            text-transform: uppercase; letter-spacing: 0.04em; box-shadow:none; width: fit-content;
+        }
+        .badge-pass { background-color: #47B7D4; color: #111111; }
+        .badge-mid { background-color: #F18B25; color: #111111; }
+        .badge-fail { background-color: #C20F0A; color: #fff; }
+        .badge-idle { background-color: #fff; color: #111111; }
+
+        .score-num { font-family:''DM Sans', sans-serif', sans-serif; font-weight: 700; font-size: 1.05rem; color: #111111; }
+        .bar-track { border: 1px solid #111111; background: #fff; height: 1rem; width: 100%; position: relative; }
+        .bar-fill { position: absolute; left: 0; top: 0; height: 100%; transition: width 0.3s ease; }
+
+        /* Example callout */
+        .example-callout {
+            background: #FFF0DE; border: 1px solid #111111; padding: 0.4rem 0.7rem;
+            font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+            display: flex; gap: 0.5rem; align-items: center;
+        }
+        .example-callout button {
+            background: #fff; border: 1px solid #111111; padding: 0.15rem 0.4rem;
+            font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em;
+            box-shadow:none;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: sharpFade 0.2s ease-in-out; }
+        @keyframes sharpFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .out-card { background: #fff; border: 1px solid #111111; box-shadow:none}
+        .out-val { font-family:''DM Sans', sans-serif', sans-serif; font-weight: 700; color: #111; }
+        .out-muted { color: #5F5F5F; }
+        .kv { display: grid; grid-template-columns: 150px 1fr; gap: 0; }
+        .kv > div:nth-child(odd) {
+            font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.68rem; text-transform: uppercase;
+            letter-spacing: 0.04em; background: #FFF9FC; padding: 0.5rem 0.6rem; border: 1px solid #111111;
+        }
+        .kv > div:nth-child(even) {
+            font-family:''DM Sans', sans-serif', sans-serif; font-size: 0.85rem; padding: 0.5rem 0.6rem; border: 1px solid #111111; background: #fff;
+        }
+
+        .boil { background: #111111; color: #fff; }
+
+        #toast { }
+        .toast-box { background: #fff; border: 1px solid #111111; padding: 0.75rem 1rem; box-shadow:none; }
+    </style>
+<style id="dd-brand-standard">
+/* ============================================================================
+   DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> — Official Brand Standard v2.0
+   Source of truth for every digital product. See brand/README.md.
+   Inlined into each product's <style id="dd-brand-standard"> by
+   scripts/apply_brand.py — do not hand-edit the copies.
+
+   Spec (from the official brand file):
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 1px solid #111111 frame on every card, button, badge, input
+     • rounded-none: 0px radius everywhere
+     • flat: no box-shadows, no gradients-as-decoration
+     • Inter 900 italic "DEFINED." logotype beside upright "DIGITALLY"
+     • Inter for headings / UI / buttons, DM Sans for body copy
+     • Outcome-first, non-technical, Gen X voice
+   ========================================================================= */
+
+:root {
+  /* ── 1. Brand roles ─────────────────────────────────────────────────── */
+  --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
+  --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
+  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+
+  /* ── 2. Surfaces ────────────────────────────────────────────────────── */
+  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-card:           #FFFFFF !important;  /* card / panel face */
+  --dd-panel:          #FFFAF5 !important;  /* inset well */
+  --dd-dark:           #111111 !important;  /* brutal-dark block */
+  --dd-accent-surface: #FFFC97 !important;  /* brand banner strip */
+
+  /* Derived washes — tints of the 3 roles, no new hues introduced */
+  --dd-wash-orange: #FFF0DE !important;
+  --dd-wash-blue:   #E6F5F9 !important;
+  --dd-wash-red:    #FBEAEA !important;
+
+  /* ── 3. Ink & line ──────────────────────────────────────────────────── */
+  --dd-ink:   #111111 !important;
+  --dd-muted: #5F5F5F !important;
+  --dd-line:  #111111 !important;
+  --dd-bdr:   #111111 !important;   /* colour only — pair with `1px solid` */
+
+  /* ── 4. Structure: always square, always flat ───────────────────────── */
+  --dd-radius: 0px !important;
+  --dd-shadow: none !important;
+
+  /* ── 5. Type ────────────────────────────────────────────────────────── */
+  --dd-font-head: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  --dd-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+
+  /* ── 6. Legacy aliases ──────────────────────────────────────────────────
+     Every variable name used across the catalogue, pointing at the token
+     it should have been. Colour tokens only — structural vars are colours,
+     and every `border:` declaration is rewritten to `1px solid var(...)`
+     so the shorthand can never resolve to an invalid value.              */
+  --bg: var(--dd-bg) !important;
+  --cream-bg: var(--dd-bg) !important;
+  --cream: var(--dd-bg) !important;
+  --card-bg: var(--dd-card) !important;
+  --card: var(--dd-card) !important;
+  --dd-card-bg: var(--dd-card) !important;
+  --pure-white: #FFFFFF !important;
+  --white: #FFFFFF !important;
+  --dd-white: #FFFFFF !important;
+  --panel: var(--dd-panel) !important;
+  --light-gray: var(--dd-panel) !important;
+
+  --text: var(--dd-ink) !important;
+  --dd-text: var(--dd-ink) !important;
+  --ink: var(--dd-ink) !important;
+  --dk: var(--dd-ink) !important;
+  --black: var(--dd-ink) !important;
+  --dark-grey: var(--dd-ink) !important;
+  --medium-grey: var(--dd-muted) !important;
+  --muted: var(--dd-muted) !important;
+
+  --border: var(--dd-line) !important;
+  --dd-border: var(--dd-line) !important;
+  --bdr: var(--dd-line) !important;
+  --line: var(--dd-line) !important;
+  --frame: var(--dd-line) !important;
+  --dd-frame: var(--dd-line) !important;
+  --dd-frame-sm: var(--dd-line) !important;
+  --black-border: var(--dd-line) !important;
+  --border-gray: var(--dd-line) !important;
+
+  --or: var(--dd-orange) !important;
+  --orange: var(--dd-orange) !important;
+  --orange-highlight: var(--dd-orange) !important;
+  --accent: var(--dd-orange) !important;
+  --primary: var(--dd-orange) !important;
+
+  --bl: var(--dd-blue) !important;
+  --aqua: var(--dd-blue) !important;
+  --dd-aqua: var(--dd-blue) !important;
+  --aqua-blue: var(--dd-blue) !important;
+  --secondary: var(--dd-blue) !important;
+  --dd-accent-primary: var(--dd-orange) !important;
+  --dd-accent-secondary: var(--dd-blue) !important;
+
+  --rd: var(--dd-red) !important;
+  --red: var(--dd-red) !important;
+  --deep-red-warning: var(--dd-red) !important;
+  --tertiary: var(--dd-red) !important;
+  --dd-accent-tertiary: var(--dd-red) !important;
+
+  --dark: var(--dd-dark) !important;
+
+  --font-head: var(--dd-font-head) !important;
+  --font-body: var(--dd-font-body) !important;
+  --font-sans: var(--dd-font-body) !important;
+  --font-mono: var(--dd-font-head) !important;
+}
+
+/* ── Flat + square: the two non-negotiable brutalist rules ─────────────── */
+*,
+*::before,
+*::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+
+/* ── Type system ───────────────────────────────────────────────────────── */
+body {
+  background-color: var(--dd-bg) !important;
+  color: var(--dd-ink) !important;
+  font-family: var(--dd-font-body) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, h2, h3, h4, h5, h6, .dd-h {
+  font-family: var(--dd-font-head) !important;
+  color: var(--dd-ink) !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, h2, h3 { font-weight: 900 !important; }
+h4, h5, h6 { font-weight: 800 !important; }
+
+/* Body copy stays DM Sans — inputs included, so nothing falls back to Arial */
+p, li, td, dd, dt, blockquote, figcaption,
+input, select, textarea, optgroup, option {
+  font-family: var(--dd-font-body);
+}
+
+/* Action controls are Inter, 800 — per spec */
+button,
+.btn,
+.cta,
+.dd-btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Third typefaces retired: Inter covers metric / label duty */
+code, pre, kbd, samp,
+.mono, .font-mono, .dd-badge, .badge, .tag, .eyebrow {
+  font-family: var(--dd-font-head) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── 1px frame for every Tailwind border-width utility ─────────────────── */
+.border-2, .border-4, .border-8 { border-width: 1px !important; }
+.border-t-2, .border-t-4 { border-top-width: 1px !important; }
+.border-b-2, .border-b-4 { border-bottom-width: 1px !important; }
+.border-l-2, .border-l-4 { border-left-width: 1px !important; }
+.border-r-2, .border-r-4 { border-right-width: 1px !important; }
+.border-x-2, .border-x-4 { border-left-width: 1px !important; border-right-width: 1px !important; }
+.border-y-2, .border-y-4 { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* ── Focus state: brand orange, always visible (shadows are gone) ─────── */
+:focus-visible,
+input:focus, select:focus, textarea:focus, button:focus, a:focus {
+  outline: 2px solid var(--dd-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Official brand bar ───────────────────────────────────────────────── */
+.dd-brandbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: var(--dd-card) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dd-line) !important;
+  font-family: var(--dd-font-head) !important;
+}
+
+.dd-brandmark {
+  display: inline-block;
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  text-decoration: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange);
+}
+
+.dd-brandbar-label {
+  font-family: var(--dd-font-head) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dd-muted);
+  text-align: right;
+}
+
+/* Existing in-page logo slots are upgraded to the official lockup */
+.dd-logo-name,
+.logo-text {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.dd-logo-name em,
+.logo-text em {
+  font-style: italic !important;
+  color: var(--dd-orange) !important;
+}
+
+@media print {
+  .dd-brandbar { display: none !important; }
+}
+
+</style>
+  <style>
+/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
+*, *::before, *::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+[style] { box-shadow:none}
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 font-dmsans selection:bg-dd-blue selection:text-white">
+<header class="dd-brandbar" role="banner"><a href="https://dashboard.digitallydefined.agency" class="dd-brandmark" style="border: 1px solid #111111; padding: 6px 10px; background: #FFFFFF; display: inline-block; text-decoration: none;">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a><span class="dd-brandbar-label">DIGITAL PRODUCT SUITE</span></header>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden">
+        <div class="toast-box">
+            <h3 id="toast-title" class="font-inter font-bold text-sm uppercase text-dd-text">Done</h3>
+            <p id="toast-msg" class="text-xs text-gray-700 mt-1"></p>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- HEADER -->
+        <header class="bg-white p-5 border border-dd-black shadow-brutal flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-dd-orange border border-dd-black flex items-center justify-center shadow-brutal-sm shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+                        <rect x="2" y="4" width="20" height="16"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                        <line x1="6" y1="14" x2="6" y2="14"></line>
+                        <line x1="6" y1="17" x2="6" y2="17"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-inter font-black text-dd-text uppercase tracking-tight">AI Agent Offer Architect</h1>
+                    <p class="text-xs md:text-sm font-dmsans text-gray-600 mt-1">11-step evaluation · turns one agent idea into a priced, sellable agency offer</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:items-end gap-2">
+                <div class="example-callout">
+                    <span>◉ HVAC Worked Example</span>
+                    <button onclick="startBlank()">Start Blank</button>
+                </div>
+                <span class="badge badge-pass md:px-4 md:py-2">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></span>
+            </div>
+        </header>
+
+        <!-- INPUT -->
+        <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+            <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> Input · Agent Idea</h2><span class="text-xs font-dmsans normal-case">one niche / agent</span></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                <div class="border-b md:border-b-0 md:border-r border-dd-black">
+                    <div class="label-cell !border-t-0">Agent / Niche</div>
+                    <input id="in_agent" data-k="in_agent" class="in-input !border-t-0" placeholder="e.g. AI voice receptionist for independent HVAC">
+                </div>
+                <div class="border-b md:border-b-0 border-dd-black">
+                    <div class="label-cell !border-t-0">Core Problem</div>
+                    <input id="in_problem" data-k="in_problem" class="in-input !border-t-0" placeholder="e.g. Missed calls = lost $3–8K jobs">
+                </div>
+                <div class="border-b md:border-r border-dd-black">
+                    <div class="label-cell !border-t-0">Target Customer</div>
+                    <input id="in_customer" data-k="in_customer" class="in-input !border-t-0" placeholder="e.g. Owner-operator, 1–5 techs">
+                </div>
+                <div class="border-b border-dd-black">
+                    <div class="label-cell !border-t-0">Desired Outcome</div>
+                    <input id="in_outcome" data-k="in_outcome" class="in-input !border-t-0" placeholder="e.g. Every call answered, booked &amp; qualified">
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB NAV -->
+        <nav class="flex flex-wrap gap-2">
+            <button onclick="switchTab('tab-market')" id="btn-tab-market" class="ws-tab px-3 py-2 font-inter font-bold bg-dd-orange text-black border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">2 · Market</button>
+            <button onclick="switchTab('tab-automation')" id="btn-tab-automation" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">4 · Automation</button>
+            <button onclick="switchTab('tab-difficulty')" id="btn-tab-difficulty" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">5 · Difficulty</button>
+            <button onclick="switchTab('tab-advantage')" id="btn-tab-advantage" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">8 · Advantage</button>
+            <button onclick="switchTab('tab-fit')" id="btn-tab-fit" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">10 · Fit</button>
+            <button onclick="switchTab('tab-out')" id="btn-tab-out" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">OUT · 1,3,6–9</button>
+            <button onclick="switchTab('tab-card')" id="btn-tab-card" class="ws-tab px-3 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">11 · Scorecard</button>
+            <button onclick="copyForWorksheet()" title="Copy for the Pricing &amp; Positioning Worksheet" class="px-3 py-2 bg-dd-blue text-black border border-dd-black shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] transition-all text-xs font-inter font-bold uppercase">→ Copy to Worksheet</button>
+            <button onclick="resetAll()" title="Reset" class="px-3 py-2 bg-dd-red text-white border border-dd-black shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] transition-all" aria-label="Reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            </button>
+        </nav>
+
+        <!-- ============ TAB: MARKET (STEP 2) ============ -->
+        <div id="tab-market" class="tab-content active space-y-4">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-orange inline-block border border-dd-black"></span> Step 2 · Market Opportunity</h2><span class="text-xs font-dmsans normal-case">score each 1–10</span></div>
+                <div class="space-y-3 p-4">
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Market Size</label>
+                        <input id="m_market" data-k="m_market" type="range" min="1" max="10" value="7" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="m_market" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Demand Level</label>
+                        <input id="m_demand" data-k="m_demand" type="range" min="1" max="10" value="7" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="m_demand" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Urgency of Problem</label>
+                        <input id="m_urgency" data-k="m_urgency" type="range" min="1" max="10" value="6" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="m_urgency" class="score-num w-8 text-right">6</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Competition Level</label>
+                        <input id="m_comp" data-k="m_comp" type="range" min="1" max="10" value="4" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <span data-val="m_comp" class="score-num w-8 text-right">4</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">AI Adoption Potential</label>
+                        <input id="m_adopt" data-k="m_adopt" type="range" min="1" max="10" value="7" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="m_adopt" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="mt-2">
+                        <label class="font-inter font-bold text-xs uppercase tracking-wide block mb-1">Reasoning (one line)</label>
+                        <input id="m_reason" data-k="m_reason" class="in-input" placeholder="Why these scores?">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: AUTOMATION (STEP 4) ============ -->
+        <div id="tab-automation" class="tab-content space-y-4">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> Step 4 · Automation Potential</h2><span class="text-xs font-dmsans normal-case">% that can be automated</span></div>
+                <div class="p-4 space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-inter font-bold text-xs uppercase tracking-wide">Realistic automation</span>
+                            <span data-val="a_pct" class="score-num">60%</span>
+                        </div>
+                        <input id="a_pct" data-k="a_pct" type="range" min="0" max="100" value="60" step="5" class="w-full accent-[#F18B25]" oninput="render()">
+                        <div class="bar-track mt-1"><div class="bar-fill bg-dd-orange" id="a_pct_bar" style="width:60%"></div></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+                        <div class="border border-dd-black">
+                            <div class="label-cell !border-t-0">Human-Required</div>
+                            <textarea data-k="a_human" rows="3" class="in-input !border-t-0 !border-x-0 resize-none" placeholder="Judgment, final sign-off, escalations"></textarea>
+                        </div>
+                        <div class="border-t-0 border-b border-r border-l-0 md:border border-dd-black">
+                            <div class="label-cell !border-t-0">AI Agent Tasks</div>
+                            <textarea data-k="a_ai" rows="3" class="in-input !border-t-0 resize-none" placeholder="The automated portion"></textarea>
+                        </div>
+                        <div class="border-t-0 md:border border-dd-black">
+                            <div class="label-cell !border-t-0">Hybrid Tasks</div>
+                            <textarea data-k="a_hybrid" rows="3" class="in-input !border-t-0 resize-none" placeholder="AI does 80%, human approves"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: DIFFICULTY (STEP 5) ============ -->
+        <div id="tab-difficulty" class="tab-content space-y-4">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-orange inline-block border border-dd-black"></span> Step 5 · Implementation Difficulty</h2><span class="text-xs font-dmsans normal-case">each 1–10 · auto overall</span></div>
+                <div class="space-y-3 p-4">
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Tech Complexity</label>
+                        <input id="d_tech" data-k="d_tech" type="range" min="1" max="10" value="3" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="d_tech" class="score-num w-8 text-right">3</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Sales Complexity</label>
+                        <input id="d_sales" data-k="d_sales" type="range" min="1" max="10" value="5" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="d_sales" class="score-num w-8 text-right">5</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Deployment Complexity</label>
+                        <input id="d_deploy" data-k="d_deploy" type="range" min="1" max="10" value="4" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="d_deploy" class="score-num w-8 text-right">4</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Maintenance Complexity</label>
+                        <input id="d_maint" data-k="d_maint" type="range" min="1" max="10" value="3" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <span data-val="d_maint" class="score-num w-8 text-right">3</span>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2 border-t border-dd-black pt-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide text-dd-red">Overall Difficulty</label>
+                        <span data-val="d_overall" class="score-num w-8 text-right">4</span>
+                        <span id="diff_badge" class="badge badge-mid">Moderate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: ADVANTAGE (STEP 8) ============ -->
+        <div id="tab-advantage" class="tab-content space-y-4">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> Step 8 · Competitive Advantage</h2><span class="text-xs font-dmsans normal-case">why this offer wins</span></div>
+                <div class="grid grid-cols-1 gap-0">
+                    <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Speed Advantage</div>
+                        <input data-k="adv_speed" class="in-input !border-t-0" placeholder="Faster deployment than manual">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Cost Advantage</div>
+                        <input data-k="adv_cost" class="in-input !border-t-0" placeholder="Cheaper than hiring">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Automation Advantage</div>
+                        <input data-k="adv_auto" class="in-input !border-t-0" placeholder="End-to-end vs. partial tools">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Quality Advantage</div>
+                        <input data-k="adv_quality" class="in-input !border-t-0" placeholder="Local knowledge / moat">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[160px_1fr]">
+                        <div class="label-cell border-r">What Makes It Unique</div>
+                        <input data-k="adv_unique" class="in-input" placeholder="One-line moat statement">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: AGENCY FIT (STEP 10) ============ -->
+        <div id="tab-fit" class="tab-content space-y-4">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2 class="flex items-center gap-2"><span class="w-3 h-3 bg-dd-orange inline-block border border-dd-black"></span> Step 10 · Agency Fit Score</h2><span class="text-xs font-dmsans normal-case">each 1–10</span></div>
+                <div class="space-y-3 p-4">
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Fit</label>
+                        <input id="f_dd" data-k="f_dd" type="range" min="1" max="10" value="8" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="f_dd" class="score-num w-8 text-right">8</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Scalability</label>
+                        <input id="f_scale" data-k="f_scale" type="range" min="1" max="10" value="7" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="f_scale" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Ease of Delivery</label>
+                        <input id="f_ease" data-k="f_ease" type="range" min="1" max="10" value="7" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="f_ease" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Automation Potential</label>
+                        <input id="f_auto" data-k="f_auto" type="range" min="1" max="10" value="7" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="f_auto" class="score-num w-8 text-right">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Revenue Potential</label>
+                        <input id="f_rev" data-k="f_rev" type="range" min="1" max="10" value="8" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <span data-val="f_rev" class="score-num w-8 text-right">8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: GENERATED OUTPUT (STEPS 1,3,6,7,9) ============ -->
+        <div id="tab-out" class="tab-content space-y-4">
+            <!-- STEP 1 SUMMARY -->
+            <div class="out-card overflow-hidden">
+                <div class="section-header">Step 1 · Agent Summary</div>
+                <div class="kv" id="kv-summary"></div>
+            </div>
+
+            <!-- STEP 3 REVENUE -->
+            <div class="out-card overflow-hidden">
+                <div class="section-header">Step 3 · Revenue Potential</div>
+                <div class="space-y-2 p-4">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-0 text-center">
+                        <div class="border border-dd-black p-2"><p class="text-[10px] font-inter font-bold uppercase text-gray-500">One-Time</p><span class="badge badge-mid my-1" data-classify="o_oneTime">—</span></div>
+                        <div class="border-t border-b border-r border-l-0 md:border border-dd-black p-2"><p class="text-[10px] font-inter font-bold uppercase text-gray-500">MRR</p><span class="badge badge-pass my-1" data-classify="o_mrr">—</span></div>
+                        <div class="border-t border-b md:border border-dd-black p-2"><p class="text-[10px] font-inter font-bold uppercase text-gray-500">Scalability</p><span class="badge badge-mid my-1" data-classify="o_scal">—</span></div>
+                        <div class="border-t md:border border-dd-black p-2"><p class="text-[10px] font-inter font-bold uppercase text-gray-500">Upsell</p><span class="badge badge-mid my-1" data-classify="o_upsell">—</span></div>
+                    </div>
+                    <p class="text-sm font-dmsans italic text-gray-700" id="o_explain">Set the revenue scores in the Scorecard to auto-classify these.</p>
+                </div>
+            </div>
+
+            <!-- STEP 6 OFFERS -->
+            <div class="out-card overflow-hidden">
+                <div class="section-header">Step 6 · Offer Generator <span class="ml-2 normal-case font-dmsans text-xs">auto-derived from the niche + scores — editable</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+                    <div class="border-t-0 md:border-r border-dd-black">
+                        <div class="bg-[#FFF9FC] border-b border-dd-black p-3"><h3 class="font-inter font-bold uppercase text-sm">Starter</h3></div>
+                        <div class="p-3 space-y-2 text-sm">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Deliverables</p>
+                            <input data-k="off1_name" class="in-input !border-t-0 !border-x-0 text-sm" placeholder="Offer name">
+                            <textarea data-k="off1_del" rows="2" class="in-input resize-none !border-x-0" placeholder="What's included"></textarea>
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Target market</p>
+                            <input data-k="off1_mkt" class="in-input !border-x-0" placeholder="Who buys this">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Pricing</p>
+                            <input data-k="off1_price" class="in-input !border-x-0" placeholder="e.g. $1,000 setup + $500/mo">
+                        </div>
+                    </div>
+                    <div class="border-t-0 border-b md:border border-dd-black">
+                        <div class="bg-dd-blue border-b border-dd-black p-3"><h3 class="font-inter font-black uppercase text-sm">Growth <span class="badge badge-idle !text-[10px] !py-0 !px-1.5">Rec</span></h3></div>
+                        <div class="p-3 space-y-2 text-sm">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Deliverables</p>
+                            <input data-k="off2_name" class="in-input !border-t-0 !border-x-0 text-sm" placeholder="Offer name">
+                            <textarea data-k="off2_del" rows="2" class="in-input resize-none !border-x-0" placeholder="What's included"></textarea>
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Target market</p>
+                            <input data-k="off2_mkt" class="in-input !border-x-0" placeholder="Who buys this">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Pricing</p>
+                            <input data-k="off2_price" class="in-input !border-x-0" placeholder="e.g. $2,500 setup + $1,000/mo">
+                        </div>
+                    </div>
+                    <div class="border-t-0 md:border-l md:border-r-0 md:border-t-0 border-b-0 border-dd-black">
+                        <div class="bg-dd-orange border-b border-dd-black p-3"><h3 class="font-inter font-black uppercase text-sm">Premium</h3></div>
+                        <div class="p-3 space-y-2 text-sm">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Deliverables</p>
+                            <input data-k="off3_name" class="in-input !border-t-0 !border-x-0 text-sm" placeholder="Offer name">
+                            <textarea data-k="off3_del" rows="2" class="in-input resize-none !border-x-0" placeholder="What's included"></textarea>
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Target market</p>
+                            <input data-k="off3_mkt" class="in-input !border-x-0" placeholder="Who buys this">
+                            <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Pricing</p>
+                            <input data-k="off3_price" class="in-input !border-x-0" placeholder="e.g. $5,000 setup + $2,500/mo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 7 ACQUISITION -->
+            <div class="out-card overflow-hidden">
+                <div class="section-header">Step 7 · Client Acquisition <span class="ml-2 normal-case font-dmsans text-xs">select the 3 that fit</span></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 p-4">
+                    <label class="acq"><input type="checkbox" data-k="c_cold" class="acq-cb" onchange="render()"><span>Cold Email</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_fb" class="acq-cb" onchange="render()"><span>Facebook Groups</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_li" class="acq-cb" onchange="render()"><span>LinkedIn</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_local" class="acq-cb" onchange="render()"><span>Local Outreach</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_ref" class="acq-cb" onchange="render()"><span>Referrals</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_seo" class="acq-cb" onchange="render()"><span>SEO</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_ads" class="acq-cb" onchange="render()"><span>Paid Ads</span></label>
+                    <label class="acq"><input type="checkbox" data-k="c_forum" class="acq-cb" onchange="render()"><span>Niche Forums</span></label>
+                </div>
+            </div>
+
+            <!-- STEP 9 PROFITABILITY -->
+            <div class="out-card overflow-hidden">
+                <div class="section-header">Step 9 · Profitability Analysis</div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
+                    <div class="border-t-0 md:border-r border-dd-black p-3">
+                        <p class="text-[10px] font-inter font-bold uppercase text-gray-500">Time to Deliver (hrs)</p>
+                        <input data-k="p_time" type="number" class="in-input !border-t-0 text-center font-bold" placeholder="e.g. 40">
+                    </div>
+                    <div class="border-t-0 border-b md:border-r border-dd-black p-3">
+                        <p class="text-[10px] font-inter font-bold uppercase text-gray-500">Margin %</p>
+                        <input data-k="p_margin" type="number" class="in-input !border-t-0 text-center font-bold" placeholder="e.g. 80">
+                    </div>
+                    <div class="border-t-0 border-b border-l-0 md:border border-dd-black p-3">
+                        <p class="text-[10px] font-inter font-bold uppercase text-gray-500">Predictability (1–10)</p>
+                        <input data-k="p_predict" type="range" min="1" max="10" value="6" class="w-full accent-[#47B7D4]" oninput="render()">
+                        <span data-val="p_predict" class="score-num text-right">6</span>
+                    </div>
+                    <div class="border-t-0 md:border-l border-dd-black p-3">
+                        <p class="text-[10px] font-inter font-bold uppercase text-gray-500">Expansion (1–10)</p>
+                        <input data-k="p_expand" type="range" min="1" max="10" value="7" class="w-full accent-[#F18B25]" oninput="render()">
+                        <span data-val="p_expand" class="score-num text-right">7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: SCORECARD (STEP 11) ============ -->
+        <div id="tab-card" class="tab-content space-y-4">
+
+            <!-- STEP 11 SCORECARD -->
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header">Step 11 · Opportunity Scorecard</div>
+                <div class="space-y-3 p-4">
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Revenue Opportunity</label>
+                        <input id="s_rev" data-k="s_rev" type="range" min="0" max="100" value="80" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="s_rev" class="score-num w-10 text-right">80</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Demand</label>
+                        <input id="s_demand" data-k="s_demand" type="range" min="0" max="100" value="75" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="s_demand" class="score-num w-10 text-right">75</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Automation</label>
+                        <input id="s_auto" data-k="s_auto" type="range" min="0" max="100" value="70" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="s_auto" class="score-num w-10 text-right">70</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Ease of Selling</label>
+                        <input id="s_sell" data-k="s_sell" type="range" min="0" max="100" value="70" class="flex-1 accent-[#47B7D4]" oninput="render()">
+                        <span data-val="s_sell" class="score-num w-10 text-right">70</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Profitability</label>
+                        <input id="s_profit" data-k="s_profit" type="range" min="0" max="100" value="80" class="flex-1 accent-[#F18B25]" oninput="render()">
+                        <span data-val="s_profit" class="score-num w-10 text-right">80</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Scalability</label>
+                        <input id="s_scale" data-k="s_scale" type="range" min="0" max="100" value="70" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <span data-val="s_scale" class="score-num w-10 text-right">70</span>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2">
+                        <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Total (avg)</label>
+                        <div class="flex-1 flex items-center gap-3">
+                            <div class="bar-track flex-1"><div class="bar-fill bg-dd-blue" id="s_total_bar" style="width:76%"></div></div>
+                            <span data-val="s_total" class="score-num w-10 text-right text-lg">76</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 11 · 11-STEP SCORE BREAKDOWN -->
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header">11-Step Score Breakdown <span class="ml-2 normal-case font-dmsans text-xs">all steps side-by-side · auto-computed</span></div>
+                <div class="p-4">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Step</th>
+                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Metric</th>
+                                <th class="text-right bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest w-24">Score</th>
+                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Visual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="step-breakdown"></tbody>
+                    </table>
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-inter font-bold text-xs uppercase tracking-wide">Overall Weighted Total</span>
+                            <span id="bd_total" class="score-num">—</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill bg-dd-orange" id="bd_total_bar" style="width:0%"></div></div>
+                        <p class="text-xs font-dmsans text-gray-500 mt-2">Weighted across 5 scoring dimensions (Market, Automation, Difficulty, Fit, Scorecard) → drives the verdict below.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERDICT (from total) -->
+            <div class="boil p-5 border border-dd-black shadow-brutal flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <p class="text-xs font-inter font-bold uppercase tracking-widest text-gray-400">Overall Classification</p>
+                    <p id="verdict" class="text-2xl md:text-3xl font-inter font-black uppercase tracking-tight text-dd-orange">High Potential</p>
+                    <p id="verdict-note" class="text-xs font-dmsans text-gray-400 mt-1">70–84 band</p>
+                </div>
+                <div class="text-left md:text-right">
+                    <div class="flex flex-col gap-1 text-xs font-dmsans text-gray-300">
+                        <div class="flex gap-2"><span class="badge badge-pass">85–100</span> 🟢 Build Immediately</div>
+                        <div class="flex gap-2"><span class="badge badge-mid">70–84</span> 🟡 High Potential</div>
+                        <div class="flex gap-2"><span class="badge badge-mid">50–69</span> 🟠 Test First</div>
+                        <div class="flex gap-2"><span class="badge badge-fail">0–49</span> 🔴 Avoid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-xs font-dmsans text-gray-500 py-4">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> · AI Agent Offer Architect · pairs with the Pricing &amp; Positioning Worksheet</footer>
+    </div>
+
+    <style>
+        .acq { display: flex; flex-direction: column; gap: 0.3rem; border: 1px solid #111111; background: #fff; padding: 0.5rem; box-shadow:none; }
+        .acq-cb { accent-color: #F18B25; width: 16px; height: 16px; }
+        .acq span { font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        .acq:has(.acq-cb:checked) { background: #FFF0DE; }
+    </style>
+
+    <script>
+        const STORAGE_KEY = 'dd_ai_offer_architect_v1';
+        const get = (k) => document.querySelector('[data-k="' + k + '"]');
+        const num = (k) => parseFloat(get(k) ? get(k).value : 0) || 0;
+
+        const DEFAULTS = {
+            in_agent: 'AI Voice Receptionist — Independent HVAC',
+            in_problem: 'Missed after-hours calls = $3,000–$8,000 in lost jobs per incident',
+            in_customer: 'Owner-operator HVAC co. with 1–5 techs, suburban US',
+            in_outcome: 'Every call answered, qualified, booked, and routed to the right tech',
+            m_market: 7, m_demand: 8, m_urgency: 9, m_comp: 3, m_adopt: 8,
+            m_reason: 'Home-services owners lose $50–150K/yr to missed calls; few target the sub-$5M owner-operator',
+            a_pct: 85,
+            a_human: 'On-site escalation for safety emergencies (gas leak, electrical), custom quotes, complex conversations',
+            a_ai: 'Every call answered 24/7, routine booking, FAQs, lead capture, reminders, rescheduling, review requests',
+            a_hybrid: 'Qualify job type + urgency, draft dispatch recommendation, tech approves in one tap',
+            d_tech: 3, d_sales: 6, d_deploy: 5, d_maint: 4,
+            adv_speed: 'Live in 5 days vs. 6-week hiring cycle for a 24/7 phone rep',
+            adv_cost: '$500–$1,500/mo vs. $3,500+/mo part-time receptionist + no overtime',
+            adv_auto: 'Full call-to-dispatch loop — most tools only answer; ours books + routes + confirms',
+            adv_quality: 'Trained on local service rules (24hr response SLA, weather surge, seasonal demand)',
+            adv_unique: 'Only voice agent that plugs into ServiceTitan/Jobber and auto-dispatches by urgency class',
+            f_dd: 9, f_scale: 8, f_ease: 7, f_auto: 8, f_rev: 8,
+            p_time: 40, p_margin: 82, p_predict: 8, p_expand: 8,
+            off1_name: 'Voice Line · Essentials',
+            off1_del: '24/7 AI answering, standard booking flow, SMS confirmations, 30 days tuning',
+            off1_mkt: 'Solo owner who just needs to stop missing calls',
+            off1_price: '$1,500 setup + $500/mo',
+            off2_name: 'Voice Line · Growth',
+            off2_del: 'Everything + CRM/calendar sync, urgency-based routing, reviews follow-up, monthly report',
+            off2_mkt: 'Owner with 2–5 techs ready to stop losing after-hours jobs',
+            off2_price: '$3,000 setup + $1,000/mo',
+            off3_name: 'Voice Line · Premium',
+            off3_del: 'Multi-line + ServiceTitan/Jobber dispatch, custom SLAs, on-call escalation, quarterly review',
+            off3_mkt: 'Multi-location / franchise HVAC operators',
+            off3_price: '$7,500 setup + $2,500/mo',
+            c_cold: true, c_li: true, c_local: true, c_seo: true, c_ref: true,
+            c_fb: false, c_ads: false, c_forum: false,
+            s_rev: 85, s_demand: 85, s_auto: 85, s_sell: 80, s_profit: 82, s_scale: 75
+        };
+
+        function loadDefaults() {
+            Object.entries(DEFAULTS).forEach(([k, v]) => {
+                const el = get(k);
+                if (!el) return;
+                if (el.type === 'checkbox') el.checked = v;
+                else el.value = v;
+            });
+        }
+
+        function startBlank() {
+            document.querySelectorAll('input[data-k], textarea[data-k]').forEach(el => {
+                if (el.type === 'checkbox') el.checked = false;
+                else el.value = '';
+            });
+            document.querySelectorAll('input[type="range"][data-k]').forEach(el => el.value = el.min || 0);
+            render();
+            document.getElementById('toast-title').textContent = 'Cleared';
+            document.getElementById('toast-msg').textContent = 'All fields reset to blank. Reload or click a tab to re-run render.';
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        function classifyFromScores() {
+            // Revenue step 3 classification pulled from scorecard revenue/demand + automation
+            const rev = num('s_rev'), dem = num('s_demand'), au = num('s_auto');
+            const classify = (v) => v >= 85 ? 'Very High' : v >= 65 ? 'High' : v >= 40 ? 'Moderate' : 'Low';
+            const badgeClass = (v) => v >= 85 ? 'badge-pass' : v >= 65 ? 'badge-mid' : 'badge-fail';
+            const set = (key, v) => {
+                const el = document.querySelector('[data-classify="' + key + '"]');
+                if (!el) return;
+                el.textContent = classify(v);
+                el.className = 'badge ' + badgeClass(v) + ' my-1';
+            };
+            set('o_oneTime', Math.min(100, rev * 0.9));
+            set('o_mrr', rev);
+            set('o_scal', Math.min(100, (rev + au) / 2));
+            set('o_upsell', Math.min(100, dem + 10));
+            const ex = document.getElementById('o_explain');
+            ex.textContent = 'Auto-classified from your scorecard: revenue ' + rev + ' · demand ' + dem + ' · automation ' + au + '. Higher scores → higher tiers.';
+        }
+
+        function fillSummary() {
+            const kv = document.getElementById('kv-summary');
+            const g = (k) => (get(k) & get(k).value.trim()) || '—';
+            const rows = [
+                ['Agent Name', g('in_agent')],
+                ['Niche / Customer', g('in_customer')],
+                ['Core Problem', g('in_problem')],
+                ['Desired Outcome', g('in_outcome')],
+                ['Business Value', (num('a_pct') > 0 ? (g('in_outcome') + ' · ' + num('a_pct') + '% automatable') : '—')]
+            ];
+            kv.innerHTML = rows.map(r => '<div>' + r[0] + '</div><div>' + r[1] + '</div>').join('');
+        }
+
+        function autoFillOffers() {
+            // Only auto-fill if blank — respects user edits
+            const niche = (get('in_agent') & get('in_agent').value.trim()) || '[Offer]';
+            const cust = (get('in_customer') & get('in_customer').value.trim()) || '[customer]';
+            const fill = (k, v) => { const el = get(k); if (el & !el.value.trim()) el.value = v; };
+            fill('off1_name', niche + ' · Essentials');
+            fill('off1_del', 'Single-agent setup + core workflow + 30 days support');
+            fill('off1_mkt', cust + ' who just need the first win');
+            fill('off1_price', '$1,000 setup + $500/mo');
+            fill('off2_name', niche + ' · Growth');
+            fill('off2_del', 'Full agent stack + CRM/calendar integrations + monthly tuning + reporting');
+            fill('off2_mkt', cust + ' ready to scale the workflow');
+            fill('off2_price', '$2,500 setup + $1,000/mo');
+            fill('off3_name', niche + ' · Premium');
+            fill('off3_del', 'Everything + custom integrations, SLA, dedicated optimization & quarterly strategy');
+            fill('off3_mkt', 'High-revenue ' + cust + ' who want a full system');
+            fill('off3_price', '$5,000 setup + $2,500/mo');
+        }
+
+        function renderBreakdown() {
+            const g = (id) => document.getElementById(id) ? document.getElementById(id).value : 0;
+            const n = (id) => parseFloat(g(id)) || 0;
+            const totalScorecard = Math.round((n('s_rev') + n('s_demand') + n('s_auto') + n('s_sell') + n('s_profit') + n('s_scale')) / 6);
+            const diffAvg = (n('d_tech') + n('d_sales') + n('d_deploy') + n('d_maint')) / 4;
+            const fitAvg = (n('f_dd') + n('f_scale') + n('f_ease') + n('f_auto') + n('f_rev')) / 5;
+            const mktAvg = (n('m_market') + n('m_demand') + n('m_urgency') + n('m_adopt')) / 4;
+
+            // Weighted total across 5 scoring dimensions (Market, Automation, Difficulty inverse, Fit, Scorecard)
+            const marketScore = mktAvg * 10;                       // 1-10 → 10-100
+            const automationScore = n('a_pct');                     // 0-100
+            const difficultyScore = 100 - (diffAvg / 10) * 100;     // inverse: lower difficulty = higher score
+            const fitScore = fitAvg * 10;                           // 1-10 → 10-100
+            const scorecardScore = totalScorecard;
+
+            const overall = Math.round((marketScore + automationScore + difficultyScore + fitScore + scorecardScore) / 5);
+
+            const rows = [
+                { n: 1, label: 'Agent Summary', metric: 'Plain-English brief', score: g('in_agent').trim() ? 100 : 0, kind: 'bool' },
+                { n: 2, label: 'Market Opportunity', metric: 'Avg of 4 dims (1-10)', score: marketScore, kind: 'score100' },
+                { n: 3, label: 'Revenue Potential', metric: 'Auto-classified', score: scorecardScore, kind: 'score100' },
+                { n: 4, label: 'Automation Potential', metric: '% automatable', score: n('a_pct'), kind: 'pct' },
+                { n: 5, label: 'Implementation Difficulty', metric: 'Inverse of avg (1-10)', score: difficultyScore, kind: 'score100' },
+                { n: 6, label: 'Offer Generator', metric: '3 tiers defined', score: g('off1_name').trim() ? 100 : 0, kind: 'bool' },
+                { n: 7, label: 'Client Acquisition', metric: 'Channels selected', score: ['c_cold','c_fb','c_li','c_local','c_ref','c_seo','c_ads','c_forum'].filter(k => g(k) === 'true' || (typeof g(k) === 'string' ? true : false)).length >= 1 ? 100 : 0, kind: 'bool' },
+                { n: 8, label: 'Competitive Advantage', metric: 'Moat articulated', score: g('adv_unique').trim() ? 100 : 0, kind: 'bool' },
+                { n: 9, label: 'Profitability Analysis', metric: 'Margin + predictability', score: Math.round((n('p_predict') + n('p_expand')) / 2 * 10), kind: 'score100' },
+                { n: 10, label: 'Agency Fit Score', metric: 'Avg of 5 (1-10)', score: fitScore, kind: 'score100' },
+                { n: 11, label: 'Opportunity Scorecard', metric: 'Avg of 6 (0-100)', score: scorecardScore, kind: 'score100' },
+            ];
+
+            const tbody = document.getElementById('step-breakdown');
+            if (tbody) {
+                tbody.innerHTML = rows.map(r => {
+                    const color = r.score >= 80 ? 'bg-dd-blue' : r.score >= 50 ? 'bg-dd-orange' : 'bg-dd-red';
+                    const display = r.kind === 'bool' ? (r.score === 100 ? 'Complete' : 'Pending') : (r.kind === 'pct' ? r.score + '%' : r.score + '/100');
+                    return `<tr class="border-b border-dd-black">
+                        <td class="border border-dd-black px-2 py-1.5 font-inter font-bold text-xs w-20"><span class="text-dd-orange">#${r.n}</span> ${r.label}</td>
+                        <td class="border border-dd-black px-2 py-1.5 text-xs font-dmsans text-gray-600">${r.metric}</td>
+                        <td class="border border-dd-black px-2 py-1.5 text-right font-mono font-bold text-sm">${display}</td>
+                        <td class="border border-dd-black px-2 py-1.5 w-24">
+                            <div class="bar-track"><div class="bar-fill ${color}" style="width:${r.score}%"></div></div>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const totalEl = document.getElementById('bd_total');
+            const totalBar = document.getElementById('bd_total_bar');
+            if (totalEl) totalEl.textContent = overall + '/100';
+            if (totalBar) totalBar.style.width = overall + '%';
+
+            // Sync with verdict total (use the weighted overall instead of just scorecard avg)
+            const verdictEl = document.getElementById('verdict');
+            const verdictNote = document.getElementById('verdict-note');
+            if (verdictEl) {
+                if (overall >= 85) { verdictEl.textContent = 'Build Immediately'; verdictEl.className = 'text-2xl md:text-3xl font-inter font-black uppercase tracking-tight text-dd-blue'; verdictNote.textContent = '85–100 band'; }
+                else if (overall >= 70) { verdictEl.textContent = 'High Potential'; verdictEl.className = 'text-2xl md:text-3xl font-inter font-black uppercase tracking-tight text-dd-orange'; verdictNote.textContent = '70–84 band'; }
+                else if (overall >= 50) { verdictEl.textContent = 'Test First'; verdictEl.className = 'text-2xl md:text-3xl font-inter font-black uppercase tracking-tight text-dd-orange'; verdictNote.textContent = '50–69 band'; }
+                else { verdictEl.textContent = 'Avoid'; verdictEl.className = 'text-2xl md:text-3xl font-inter font-black uppercase tracking-tight text-dd-red'; verdictNote.textContent = '0–49 band'; }
+            }
+
+            return overall;
+        }
+
+        function render() {
+            // update all score readouts
+            document.querySelectorAll('input[type="range"]').forEach(r => {
+                const span = document.querySelector('[data-val="' + r.id + '"]');
+                if (span) {
+                    let v = r.value;
+                    if (r.id === 'a_pct' || r.id === 's_total') v = r.value + (r.id === 'a_pct' ? '%' : '');
+                    span.textContent = v;
+                }
+            });
+            document.getElementById('a_pct_bar').style.width = num('a_pct') + '%';
+
+            // difficulty overall = average of the 4
+            const doverall = (num('d_tech') + num('d_sales') + num('d_deploy') + num('d_maint')) / 4;
+            const doverallEl = document.querySelector('[data-val="d_overall"]');
+            if (doverallEl) doverallEl.textContent = doverall.toFixed(1);
+            const db = document.getElementById('diff_badge');
+            if (doverall <= 3) { db.textContent = 'Easy'; db.className = 'badge badge-pass'; }
+            else if (doverall <= 6) { db.textContent = 'Moderate'; db.className = 'badge badge-mid'; }
+            else if (doverall <= 8) { db.textContent = 'Advanced'; db.className = 'badge badge-mid'; }
+            else { db.textContent = 'Expert'; db.className = 'badge badge-fail'; }
+
+            // total opportunity (shown on the scorecard tab)
+            const total = Math.round((num('s_rev') + num('s_demand') + num('s_auto') + num('s_sell') + num('s_profit') + num('s_scale')) / 6);
+            const totalEl = document.querySelector('[data-val="s_total"]');
+            if (totalEl) totalEl.textContent = total;
+            const totalBar = document.getElementById('s_total_bar');
+            if (totalBar) totalBar.style.width = total + '%';
+
+            fillSummary();
+            autoFillOffers();
+            classifyFromScores();
+            renderBreakdown(); // populates the 11-step table + verdict
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.ws-tab').forEach(btn => btn.classList.add('bg-white','text-dd-text'));
+            document.getElementById(tabId).classList.add('active');
+            const active = document.getElementById('btn-' + tabId);
+            active.classList.remove('bg-white','text-dd-text');
+            active.classList.add('bg-dd-orange','text-black');
+        }
+
+        function showToast(title, msg) {
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast').classList.remove('hidden');
+            setTimeout(() => document.getElementById('toast').classList.add('hidden'), 2800);
+        }
+
+        function saveState() {
+            const data = {};
+            document.querySelectorAll('[data-k]').forEach(el => {
+                data[el.dataset.k] = (el.type === 'checkbox') ? el.checked : el.value;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            try {
+                const data = JSON.parse(raw);
+                document.querySelectorAll('[data-k]').forEach(el => {
+                    if (data[el.dataset.k] !== undefined) {
+                        if (el.type === 'checkbox') el.checked = data[el.dataset.k];
+                        else el.value = data[el.dataset.k];
+                    }
+                });
+            } catch(e) {}
+        }
+
+        function resetAll() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        // Copy the whole brief to clipboard for pasting into the Worksheet / a brief
+        function copyForWorksheet() {
+            saveState();
+            const g = (k) => (get(k) & get(k).value.trim()) || '—';
+            const cb = (k) => get(k) & get(k).checked ? '✓' : '✗';
+            const acq = ['cold','fb','li','local','ref','seo','ads','forum']
+                .filter(x => get('c_' + x) & get('c_' + x).checked)
+                .map(x => ({cold:'Cold Email',fb:'Facebook Groups',li:'LinkedIn',local:'Local Outreach',ref:'Referrals',seo:'SEO',ads:'Paid Ads',forum:'Niche Forums'}[x]))
+                .join(', ') || '—';
+            const total = Math.round((num('s_rev')+num('s_demand')+num('s_auto')+num('s_sell')+num('s_profit')+num('s_scale'))/6);
+            const text =
+`AGENT IDEA BRIEF (DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Offer Architect)
+Agent: ${g('in_agent')}
+Problem: ${g('in_problem')}
+Customer: ${g('in_customer')}
+Outcome: ${g('in_outcome')}
+
+MARKET (1-10): size ${num('m_market')} · demand ${num('m_demand')} · urgency ${num('m_urgency')} · competition ${num('m_comp')} · adoption ${num('m_adopt')}
+AUTOMATION: ${num('a_pct')}%
+DIFFICULTY: overall ${((num('d_tech')+num('d_sales')+num('d_deploy')+num('d_maint'))/4).toFixed(1)}
+OFFERS:
+  Starter: ${g('off1_name')} — ${g('off1_price')}
+  Growth: ${g('off2_name')} — ${g('off2_price')}
+  Premium: ${g('off3_name')} — ${g('off3_price')}
+ACQUISITION: ${acq}
+TOTAL OPPORTUNITY SCORE: ${total}/100
+
+Paste this into the Pricing & Positioning Worksheet → Offer & Niche + Positioning tabs.`;
+            navigator.clipboard.writeText(text).then(() => showToast('COPIED', 'Brief is on your clipboard — paste into the Worksheet.'))
+                .catch(() => showToast('COPY FAILED', 'Select and copy the brief manually.'));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved state if any; otherwise load the HVAC worked example
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                loadDefaults();
+            } else {
+                loadState();
+            }
+            document.querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.dataset.k) el.addEventListener('input', render);
+            });
+            document.addEventListener('input', saveState);
+            render();
+        });
+    </script>
+</body>
+</html>

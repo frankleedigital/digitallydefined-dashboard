@@ -1,0 +1,1757 @@
+/* DD-MIGRATED:1.0.0 */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> // Clicks to Cash Sovereignty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family:'Inter', sans-serif;
+            background-color: #FFF9FC;
+            color: #111111;
+        }
+
+        /* Overriding all rounding for strict brand guidelines */
+        * {
+            border-radius:0pxpx !important;
+        }
+
+        /* custom focus states to match brand orange */
+        input:focus, select:focus {
+            outline: 2px solid #F18B25 !important;
+            outline-offset: 1px;
+        }
+
+        /* Custom scrollbar to keep layout stark and clean */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9FC;
+            border-left: 1px solid #111111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+        }
+
+        /* Flat range sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: #111111;
+            border: 1px solid #5F5F5F;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #F18B25;
+            border: 1px solid #111111;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #F18B25;
+            border: 1px solid #111111;
+            cursor: pointer;
+            border-radius:0pxpx;
+        }
+    
+/* Hide duplicate logo instances inside page layout (leaving only the top-left brandbar logo active) */
+.dd-logo, .logo, [class*='dd-logo']:not(.dd-brandmark) { display: none !important; }
+</style>
+
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Canonical Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Standards (Strict 0px Soft-Brutalism) -->
+<style id="dd-brand-standard">
+/* ============================================================================
+   DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> — Official Brand Standard v2.0
+   Source of truth for every digital product. See brand/README.md.
+   Inlined into each product's <style id="dd-brand-standard"> by
+   scripts/apply_brand.py — do not hand-edit the copies.
+
+   Spec (from the official brand file):
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 1px solid #111111 frame on every card, button, badge, input
+     • rounded-none: 0px radius everywhere
+     • flat: no box-shadows, no gradients-as-decoration
+     • Inter 900 italic "DEFINED." logotype beside upright "DIGITALLY"
+     • Inter for headings / UI / buttons, DM Sans for body copy
+     • Outcome-first, non-technical, Gen X voice
+   ========================================================================= */
+
+:root {
+  /* ── 1. Brand roles ─────────────────────────────────────────────────── */
+  --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
+  --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
+  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+
+  /* ── 2. Surfaces ────────────────────────────────────────────────────── */
+  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-card:           #FFFFFF !important;  /* card / panel face */
+  --dd-panel:          #FFFAF5 !important;  /* inset well */
+  --dd-dark:           #111111 !important;  /* brutal-dark block */
+  --dd-accent-surface: #FFFC97 !important;  /* brand banner strip */
+
+  /* Derived washes — tints of the 3 roles, no new hues introduced */
+  --dd-wash-orange: #FFF0DE !important;
+  --dd-wash-blue:   #E6F5F9 !important;
+  --dd-wash-red:    #FBEAEA !important;
+
+  /* ── 3. Ink & line ──────────────────────────────────────────────────── */
+  --dd-ink:   #111111 !important;
+  --dd-muted: #5F5F5F !important;
+  --dd-line:  #111111 !important;
+  --dd-bdr:   #111111 !important;   /* colour only — pair with `1px solid` */
+
+  /* ── 4. Structure: always square, always flat ───────────────────────── */
+  --dd-radius: 0px !important;
+  --dd-shadow: none !important;
+
+  /* ── 5. Type ────────────────────────────────────────────────────────── */
+  --dd-font-head: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  --dd-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+
+  /* ── 6. Legacy aliases ──────────────────────────────────────────────────
+     Every variable name used across the catalogue, pointing at the token
+     it should have been. Colour tokens only — structural vars are colours,
+     and every `border:` declaration is rewritten to `1px solid var(...)`
+     so the shorthand can never resolve to an invalid value.              */
+  --bg: var(--dd-bg) !important;
+  --cream-bg: var(--dd-bg) !important;
+  --cream: var(--dd-bg) !important;
+  --card-bg: var(--dd-card) !important;
+  --card: var(--dd-card) !important;
+  --dd-card-bg: var(--dd-card) !important;
+  --pure-white: #FFFFFF !important;
+  --white: #FFFFFF !important;
+  --dd-white: #FFFFFF !important;
+  --panel: var(--dd-panel) !important;
+  --light-gray: var(--dd-panel) !important;
+
+  --text: var(--dd-ink) !important;
+  --dd-text: var(--dd-ink) !important;
+  --ink: var(--dd-ink) !important;
+  --dk: var(--dd-ink) !important;
+  --black: var(--dd-ink) !important;
+  --dark-grey: var(--dd-ink) !important;
+  --medium-grey: var(--dd-muted) !important;
+  --muted: var(--dd-muted) !important;
+
+  --border: var(--dd-line) !important;
+  --dd-border: var(--dd-line) !important;
+  --bdr: var(--dd-line) !important;
+  --line: var(--dd-line) !important;
+  --frame: var(--dd-line) !important;
+  --dd-frame: var(--dd-line) !important;
+  --dd-frame-sm: var(--dd-line) !important;
+  --black-border: var(--dd-line) !important;
+  --border-gray: var(--dd-line) !important;
+
+  --or: var(--dd-orange) !important;
+  --orange: var(--dd-orange) !important;
+  --orange-highlight: var(--dd-orange) !important;
+  --accent: var(--dd-orange) !important;
+  --primary: var(--dd-orange) !important;
+
+  --bl: var(--dd-blue) !important;
+  --aqua: var(--dd-blue) !important;
+  --dd-aqua: var(--dd-blue) !important;
+  --aqua-blue: var(--dd-blue) !important;
+  --secondary: var(--dd-blue) !important;
+  --dd-accent-primary: var(--dd-orange) !important;
+  --dd-accent-secondary: var(--dd-blue) !important;
+
+  --rd: var(--dd-red) !important;
+  --red: var(--dd-red) !important;
+  --deep-red-warning: var(--dd-red) !important;
+  --tertiary: var(--dd-red) !important;
+  --dd-accent-tertiary: var(--dd-red) !important;
+
+  --dark: var(--dd-dark) !important;
+
+  --font-head: var(--dd-font-head) !important;
+  --font-body: var(--dd-font-body) !important;
+  --font-sans: var(--dd-font-body) !important;
+  --font-mono: var(--dd-font-head) !important;
+}
+
+/* ── Flat + square: the two non-negotiable brutalist rules ─────────────── */
+*,
+*::before,
+*::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+
+/* ── Type system ───────────────────────────────────────────────────────── */
+body {
+  background-color: var(--dd-bg) !important;
+  color: var(--dd-ink) !important;
+  font-family: var(--dd-font-body) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, h2, h3, h4, h5, h6, .dd-h {
+  font-family: var(--dd-font-head) !important;
+  color: var(--dd-ink) !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, h2, h3 { font-weight: 900 !important; }
+h4, h5, h6 { font-weight: 800 !important; }
+
+/* Body copy stays DM Sans — inputs included, so nothing falls back to Arial */
+p, li, td, dd, dt, blockquote, figcaption,
+input, select, textarea, optgroup, option {
+  font-family: var(--dd-font-body);
+}
+
+/* Action controls are Inter, 800 — per spec */
+button,
+.btn,
+.cta,
+.dd-btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Third typefaces retired: Inter covers metric / label duty */
+code, pre, kbd, samp,
+.mono, .font-mono, .dd-badge, .badge, .tag, .eyebrow {
+  font-family: var(--dd-font-head) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── 1px frame for every Tailwind border-width utility ─────────────────── */
+.border-2, .border-4, .border-8 { border-width: 1px !important; }
+.border-t-2, .border-t-4 { border-top-width: 1px !important; }
+.border-b-2, .border-b-4 { border-bottom-width: 1px !important; }
+.border-l-2, .border-l-4 { border-left-width: 1px !important; }
+.border-r-2, .border-r-4 { border-right-width: 1px !important; }
+.border-x-2, .border-x-4 { border-left-width: 1px !important; border-right-width: 1px !important; }
+.border-y-2, .border-y-4 { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* ── Focus state: brand orange, always visible (shadows are gone) ─────── */
+:focus-visible,
+input:focus, select:focus, textarea:focus, button:focus, a:focus {
+  outline: 2px solid var(--dd-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Official brand bar ───────────────────────────────────────────────── */
+.dd-brandbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: var(--dd-card) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dd-line) !important;
+  font-family: var(--dd-font-head) !important;
+}
+
+.dd-brandmark {
+  display: inline-block;
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  text-decoration: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange);
+}
+
+.dd-brandbar-label {
+  font-family: var(--dd-font-head) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dd-muted);
+  text-align: right;
+}
+
+/* Existing in-page logo slots are upgraded to the official lockup */
+.dd-logo-name,
+.logo-text {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.dd-logo-name em,
+.logo-text em {
+  font-style: italic !important;
+  color: var(--dd-orange) !important;
+}
+
+@media print {
+  .dd-brandbar { display: none !important; }
+}
+
+</style>
+  <style>
+/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
+*, *::before, *::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+[style] { box-shadow:none}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+<header class="dd-brandbar" role="banner"><a href="https://dashboard.digitallydefined.agency" class="dd-brandmark" style="border: 1px solid #111111; padding: 6px 10px; background: #FFFFFF; display: inline-block; text-decoration: none;">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a><span class="dd-brandbar-label">DIGITAL PRODUCT SUITE</span></header>
+
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Official Header -->
+
+
+
+    
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left Column: Inputs & Tools -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+
+            <div class="bg-white border border-[#111111] p-6">
+                <h2 class="text-lg font-black uppercase text-[#111111] tracking-wider mb-2 flex items-center gap-2">
+                    <span class="inline-block w-3 h-3 bg-[#F18B25]"></span>
+                    THE BLUEPRINT
+                </h2>
+                <p class="text-sm text-[#111111] leading-relaxed">
+                    Most marketers guess whether their ads are profitable. This blueprint turns three blind spots — your break-even number, your funnel leaks, and your pricing headroom — into hard numbers you can act on. Stop reacting. Start owning.
+                </p>
+            </div>
+
+            <!-- 01 BREAK-EVEN ROAS -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#47B7D4] uppercase">01</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Break-Even ROAS</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">If your actual ROAS sits below this floor, every ad dollar is bleeding cash.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Average Order Value ($)</label>
+                        <input type="number" id="be-price" value="200" min="1"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Gross Margin (%)</label>
+                            <input type="number" id="be-margin" value="40" min="5" max="90"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Conversion Rate (%)</label>
+                            <input type="number" id="be-cvr" value="2" min="0.1" max="10" step="0.1"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Monthly Ad Spend ($)</label>
+                        <input type="number" id="be-spend" value="5000" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Actual Monthly Ad Revenue ($)</label>
+                            <span class="text-xs font-bold text-[#47B7D4]" id="be-actual-label">$10,000</span>
+                        </div>
+                        <input type="range" id="be-actual" min="0" max="50000" step="100" value="10000"
+                               oninput="document.getElementById('be-actual-label').innerText = '$' + Number(this.value).toLocaleString(); calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>$0</span>
+                            <span>$50,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 FUNNEL LEAK DETECTOR -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#F18B25] uppercase">02</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Funnel Leak Detector</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Find the single stage where the most revenue dies between click and checkout.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Monthly Visitors</label>
+                        <input type="number" id="fn-traffic" value="10000" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Add to Cart</label>
+                            <input type="number" id="fn-cart" value="800" min="0"
+                                   class="w-full border border-[#111111] bg-white p-2 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Checkout</label>
+                            <input type="number" id="fn-checkout" value="300" min="0"
+                                   class="w-full border border-[#111111] bg-white p-2 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Purchases</label>
+                            <input type="number" id="fn-purchase" value="120" min="0"
+                                   class="w-full border border-[#111111] bg-white p-2 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+                    <button onclick="applyPresetFunnel()"
+                            class="w-full bg-white border border-[#111111] text-[#111111] hover:bg-[#47B7D4] hover:text-white font-black uppercase text-xs tracking-widest py-2 transition-colors">
+                        Quick-Fill Realistic Funnel
+                    </button>
+                </div>
+            </div>
+
+            <!-- 03 PRICING POWER MATRIX -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#C20F0A] uppercase">03</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Pricing Power Matrix</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Are you an owner or an underpaid employee? Price against perceived value, not against the cheapest competitor.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Current Price ($)</label>
+                            <input type="number" id="pp-price" value="500" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Perceived Value ($)</label>
+                            <input type="number" id="pp-value" value="1200" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Customer Effort Score</label>
+                            <span class="text-xs font-bold text-[#F18B25]" id="pp-effort-label">5 / 10</span>
+                        </div>
+                        <input type="range" id="pp-effort" min="1" max="10" value="5"
+                               oninput="document.getElementById('pp-effort-label').innerText = this.value + ' / 10'; calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>Low Effort</span>
+                            <span>High Effort</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 ASSET VALUE CALCULATOR -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#47B7D4] uppercase">04</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Asset Value Calculator</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Your "Human Capital" only counts when it's locked into "Digital Capital." What's your business worth to a buyer?</p>
+
+                <div class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Monthly Recurring Revenue ($)</label>
+                        <input type="number" id="av-mrr" value="5000" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Business Multiple</label>
+                                <span class="text-xs font-bold text-[#F18B25]" id="av-multiple-label">3.0x</span>
+                            </div>
+                            <input type="range" id="av-multiple" min="1" max="10" step="0.1" value="3"
+                                   oninput="document.getElementById('av-multiple-label').innerText = Number(this.value).toFixed(1) + 'x'; calcAll();">
+                            <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                                <span>1x (Low)</span>
+                                <span>10x (Premium)</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Hours Saved / Month</label>
+                            <input type="number" id="av-hours-saved" value="20" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Value of Your Hour ($)</label>
+                        <input type="number" id="av-hour-value" value="100" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05 SOVEREIGNTY SCORE -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#F18B25] uppercase">05</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Sovereignty Score</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Rate yourself honestly on five pillars. High scores on the "good" pillars mean you own the asset; low scores on the "bad" ones mean you're trading time.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-5 gap-2">
+                        <div class="text-center">
+                            <span class="block text-[10px] font-black uppercase text-[#111111]">Time<br>Depend.</span>
+                            <input type="range" id="ss-time" min="0" max="10" value="3" class="w-full mt-1">
+                            <span class="text-xs font-bold text-[#F18B25]" id="ss-time-val">3</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-black uppercase text-[#111111]">Client Conc.</span>
+                            <input type="range" id="ss-client" min="0" max="10" value="5" class="w-full mt-1">
+                            <span class="text-xs font-bold text-[#F18B25]" id="ss-client-val">5</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-black uppercase text-[#111111]">Automation</span>
+                            <input type="range" id="ss-auto" min="0" max="10" value="6" class="w-full mt-1">
+                            <span class="text-xs font-bold text-[#F18B25]" id="ss-auto-val">6</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-black uppercase text-[#111111]">Digital<br>Assets</span>
+                            <input type="range" id="ss-assets" min="0" max="10" value="7" class="w-full mt-1">
+                            <span class="text-xs font-bold text-[#F18B25]" id="ss-assets-val">7</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-black uppercase text-[#111111]">Recurring<br>Revenue</span>
+                            <input type="range" id="ss-recurring" min="0" max="10" value="4" class="w-full mt-1">
+                            <span class="text-xs font-bold text-[#F18B25]" id="ss-recurring-val">4</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-gray-500 font-bold uppercase border-t border-dashed border-gray-300 pt-2 m-0">
+                        Higher is better for Automation, Digital Assets &amp; Recurring Revenue. Lower is better for Time Dependence &amp; Client Concentration.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 06 AUTOMATION MULTIPLIER -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#47B7D4] uppercase">06</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Automation Multiplier</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Hours you reclaim are only worth something if they buy back time. What does your automation actually free you from?</p>
+
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Hours Reclaimed / Week</label>
+                            <input type="number" id="am-hours" value="15" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Your Hourly Rate ($)</label>
+                            <input type="number" id="am-rate" value="85" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Automation Coverage</label>
+                            <span class="text-xs font-bold text-[#F18B25]" id="am-cov-label">40%</span>
+                        </div>
+                        <input type="range" id="am-cov" min="0" max="100" value="40"
+                               oninput="document.getElementById('am-cov-label').innerText = this.value + '%'; calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>Manual</span>
+                            <span>Fully Automated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07 RERUN REVENUE -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#F18B25] uppercase">07</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Rerun Revenue</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">One click, re-sold — how much does your audience come back for? Rerun revenue is the difference between a job and an asset.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Monthly Active Customers</label>
+                        <input type="number" id="rr-customers" value="500" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Rerun / Repeat Purchase Rate</label>
+                            <span class="text-xs font-bold text-[#F18B25]" id="rr-rate-label">25%</span>
+                        </div>
+                        <input type="range" id="rr-rate" min="0" max="100" value="25"
+                               oninput="document.getElementById('rr-rate-label').innerText = this.value + '%'; calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>0% (One-shot)</span>
+                            <span>100% (Loyal)</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Average Repeat Order ($)</label>
+                        <input type="number" id="rr-repeat-aov" value="120" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08 AUTHORITY INDEX -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#C20F0A] uppercase">08</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Authority Index</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Authority is what lets you charge more and get fewer no's. Score your five trust signals.</p>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Expertise</span>
+                        <input type="range" id="ai-expertise" min="0" max="10" value="7" class="flex-1">
+                        <span class="w-6 text-right text-xs font-black text-[#F18B25]" id="ai-expertise-val">7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Visibility</span>
+                        <input type="range" id="ai-visibility" min="0" max="10" value="4" class="flex-1">
+                        <span class="w-6 text-right text-xs font-black text-[#F18B25]" id="ai-visibility-val">4</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Proof</span>
+                        <input type="range" id="ai-proof" min="0" max="10" value="6" class="flex-1">
+                        <span class="w-6 text-right text-xs font-black text-[#F18B25]" id="ai-proof-val">6</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Positioning</span>
+                        <input type="range" id="ai-positioning" min="0" max="10" value="5" class="flex-1">
+                        <span class="w-6 text-right text-xs font-black text-[#F18B25]" id="ai-positioning-val">5</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Trust</span>
+                        <input type="range" id="ai-trust" min="0" max="10" value="8" class="flex-1">
+                        <span class="w-6 text-right text-xs font-black text-[#F18B25]" id="ai-trust-val">8</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09 EXIT READINESS -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#F18B25] uppercase">09</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Exit Readiness</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">If you sold this business tomorrow, could a stranger run it? A true asset works without you.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Months of Runway</label>
+                            <input type="number" id="er-runway" value="12" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Owner Hours / Week</label>
+                            <input type="number" id="er-hours" value="40" min="0"
+                                   class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Documentation &amp; Playbooks</label>
+                            <span class="text-xs font-bold text-[#F18B25]" id="er-docs-label">50%</span>
+                        </div>
+                        <input type="range" id="er-docs" min="0" max="100" value="50"
+                               oninput="document.getElementById('er-docs-label').innerText = this.value + '%'; calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>In Your Head</span>
+                            <span>Fully Documented</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 LEGACY YIELD -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-black tracking-widest text-[#47B7D4] uppercase">10</span>
+                    <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Legacy Yield</h2>
+                </div>
+                <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">The final question: what does the system you've built keep producing after you step away? This is the L.E.G.A.C.Y. vehicle's bottom line.</p>
+
+                <div class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Passive / Automated Income ($/mo)</label>
+                        <input type="number" id="ly-passive" value="2000" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-[#111111] mb-1">Active (Time-for-Money) Income ($/mo)</label>
+                        <input type="number" id="ly-active" value="8000" min="0"
+                               class="w-full border border-[#111111] bg-white p-3 font-medium text-sm text-[#111111]">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-black uppercase tracking-wider text-[#111111]">Years Before You Want To Step Back</label>
+                            <span class="text-xs font-bold text-[#F18B25]" id="ly-years-label">5</span>
+                        </div>
+                        <input type="range" id="ly-years" min="1" max="30" value="5"
+                               oninput="document.getElementById('ly-years-label').innerText = this.value + (Number(this.value)===1?' Year':' Years'); calcAll();">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-1 uppercase">
+                            <span>Now</span>
+                            <span>30 Years</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Column: Live Results & Summary -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+
+            <!-- Combined summary block -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 border border-[#111111] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#111111]">
+                <div class="p-4 flex flex-col justify-between">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-gray-500">Total Leaked Revenue / Mo</span>
+                    <div>
+                        <span class="text-2xl md:text-3xl font-black text-[#111111]" id="sum-leak">$0</span>
+                        <div class="text-[10px] text-gray-400 font-bold mt-1 uppercase">Recovering the leak = instant profit</div>
+                    </div>
+                </div>
+
+                <div class="p-4 flex flex-col justify-between bg-[#F18B25] text-white">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-white">Pricing Headroom</span>
+                    <div>
+                        <span class="text-2xl md:text-3xl font-black text-white" id="sum-headroom">$0</span>
+                        <div class="text-[10px] text-white font-bold mt-1 uppercase tracking-tight">Perceived value − current price</div>
+                    </div>
+                </div>
+
+                <div class="p-4 flex flex-col justify-between bg-[#47B7D4]">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-[#111111]">Net Cash Sovereignty</span>
+                    <div>
+                        <span class="text-2xl md:text-3xl font-black text-[#111111]" id="sum-net">$0</span>
+                        <div class="text-[10px] text-[#111111] font-bold mt-1 uppercase" id="sum-net-note">Headroom − leaked revenue</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 01 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#47B7D4]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Break-Even ROAS — Live Verdict</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Break-Even ROAS</span>
+                        <span class="text-3xl font-black text-[#47B7D4]" id="res-roas">0.00</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">Revenue back per $1 ad</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Max Ad Spend To Break Even</span>
+                        <span class="text-3xl font-black text-[#111111]" id="res-maxspend">$0</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">Above this = cash loss</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Actual ROAS</span>
+                        <span class="text-3xl font-black text-[#111111]" id="res-actual-roas">0.00</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">From your ad revenue</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="res-roas-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="res-roas-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="res-roas-plain">Fill your numbers to get a straight answer.</p>
+                </div>
+            </div>
+
+            <!-- 02 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#F18B25]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Funnel Leak — Live Analysis</h3>
+                </div>
+
+                <div class="flex flex-col gap-4 mb-4">
+                    <div>
+                        <div class="flex justify-between items-center text-[10px] font-bold text-[#111111] mb-1 uppercase">
+                            <span>Visitors → Add to Cart</span>
+                            <span id="fn-stage1-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 border border-[#111111] h-4">
+                            <div class="h-full" id="fn-bar1" style="width: 0%; background-color: #47B7D4;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center text-[10px] font-bold text-[#111111] mb-1 uppercase">
+                            <span>Add to Cart → Checkout</span>
+                            <span id="fn-stage2-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 border border-[#111111] h-4">
+                            <div class="h-full" id="fn-bar2" style="width: 0%; background-color: #47B7D4;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center text-[10px] font-bold text-[#111111] mb-1 uppercase">
+                            <span>Checkout → Purchase</span>
+                            <span id="fn-stage3-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 border border-[#111111] h-4">
+                            <div class="h-full" id="fn-bar3" style="width: 0%; background-color: #47B7D4;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Your Leak</span>
+                        <span class="text-lg font-black text-[#111111]" id="fn-leak-stage">—</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="fn-leak-pct">—</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#C20F0A] text-white">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-white">Est. Revenue On The Table</span>
+                        <span class="text-2xl font-black text-white" id="fn-leak-revenue">$0</span>
+                        <span class="block text-[10px] font-bold text-white uppercase mt-1">If your leak ran at a healthy 25%</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="fn-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="fn-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="fn-plain">Fill your funnel numbers to get a straight answer.</p>
+                </div>
+            </div>
+
+            <!-- 03 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#C20F0A]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Pricing Power — Live Matrix</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+                    <!-- 2x2 quadrant grid -->
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] relative">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-3">2×2 Position Matrix</span>
+                        <div class="grid grid-cols-2 gap-0 border border-[#111111] relative" style="height: 220px;">
+                            <div class="border border-[#111111] p-2 flex flex-col justify-between">
+                                <span class="text-[9px] font-black uppercase text-[#47B7D4]">Repurchase — Sticky</span>
+                                <span class="text-[9px] font-bold text-gray-400">Low Effort / High Value</span>
+                            </div>
+                            <div class="border border-[#111111] p-2 flex flex-col justify-between" id="quad-raised">
+                                <span class="text-[9px] font-black uppercase text-[#F18B25]" id="quad-raised-label">Pricing Power — Raise</span>
+                                <span class="text-[9px] font-bold text-gray-400">High Effort / High Value</span>
+                            </div>
+                            <div class="border border-[#111111] p-2 flex flex-col justify-between">
+                                <span class="text-[9px] font-black uppercase text-gray-500">Volume — Discount OK</span>
+                                <span class="text-[9px] font-bold text-gray-400">Low Effort / Low Value</span>
+                            </div>
+                            <div class="border border-[#111111] p-2 flex flex-col justify-between" id="quad-risk">
+                                <span class="text-[9px] font-black uppercase text-[#C20F0A]">At Risk — Rebuild</span>
+                                <span class="text-[9px] font-bold text-gray-400">High Effort / Low Value</span>
+                            </div>
+                            <!-- plot dot -->
+                            <div id="pp-dot" class="absolute w-4 h-4 bg-[#47B7D4] border-2 border-[#111111] transition-all duration-300" style="left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- headroom readout -->
+                    <div class="flex flex-col gap-4">
+                        <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex-1">
+                            <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Price Growth Headroom</span>
+                            <span class="text-3xl font-black text-[#F18B25]" id="pp-headroom">$0</span>
+                            <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="pp-headroom-pct">0% of perceived value</span>
+                        </div>
+                        <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex-1">
+                            <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Your True Hourly Rate</span>
+                            <span class="text-2xl font-black text-[#111111]" id="pp-rate">$0/hr</span>
+                            <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="pp-rate-note">Owner or employee — the number decides</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="pp-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="pp-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="pp-plain">Set your price and perceived value to get a straight answer.</p>
+                </div>
+            </div>
+
+            <!-- 04 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#47B7D4]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Asset Value — What It's Worth</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Estimated Asset Value</span>
+                        <span class="text-3xl font-black text-[#47B7D4]" id="av-value">$0</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="av-value-note">MRR × 12 × multiple</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#F18B25] text-white">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-white">Time Saved Via Automation</span>
+                        <span class="text-2xl font-black text-white" id="av-time-saved">$0</span>
+                        <span class="block text-[10px] font-bold text-white uppercase mt-1" id="av-time-saved-note">0 hours worth of labor, per month</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="av-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="av-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="av-plain">Set your MRR and multiple to see what a buyer would pay.</p>
+                </div>
+            </div>
+
+            <!-- 05 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#F18B25]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Sovereignty Score — How Free You Are</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+                    <!-- radial-style score -->
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex flex-col items-center justify-center">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2">Composite Score / 100</span>
+                        <span class="text-5xl font-black text-[#47B7D4] leading-none" id="ss-score">0</span>
+                        <span class="text-xs font-bold uppercase tracking-widest mt-2" id="ss-band">—</span>
+                    </div>
+
+                    <!-- pillar bars -->
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Time Dependence</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ss-bar-time" style="width: 0%;"></div></div>
+                            <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-time">3</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Client Concentration</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ss-bar-client" style="width: 0%;"></div></div>
+                            <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-client">5</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Automation</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#47B7D4]" id="ss-bar-auto" style="width: 0%;"></div></div>
+                            <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-auto">6</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Digital Assets</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#47B7D4]" id="ss-bar-assets" style="width: 0%;"></div></div>
+                            <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-assets">7</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Recurring Revenue</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#47B7D4]" id="ss-bar-recurring" style="width: 0%;"></div></div>
+                            <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-recurring">4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="ss-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="ss-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="ss-plain">Move your five pillars and watch your sovereignty change.</p>
+                </div>
+            </div>
+
+            <!-- 06 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#47B7D4]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Automation Multiplier — Time Back</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Value of Time Reclaimed</span>
+                        <span class="text-2xl font-black text-[#47B7D4]" id="am-value">$0</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="am-value-note">per week</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Monthly Automation Value</span>
+                        <span class="text-2xl font-black text-[#111111]" id="am-monthly">$0</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">what your system buys back</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#F18B25] text-white">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-white">Effective Automation Score</span>
+                        <span class="text-2xl font-black text-white" id="am-score">0%</span>
+                        <span class="block text-[10px] font-bold text-white uppercase mt-1" id="am-score-note">reclaimed hours × coverage</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="am-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="am-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="am-plain">Enter your reclaimed hours and rate to see what your automation buys back.</p>
+                </div>
+            </div>
+
+            <!-- 07 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#F18B25]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Rerun Revenue — Loyalty Payoff</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Monthly Rerun Revenue</span>
+                        <span class="text-2xl font-black text-[#F18B25]" id="rr-revenue">$0</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">repeats you've already earned</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Loyalty Rate</span>
+                        <span class="text-2xl font-black text-[#111111]" id="rr-loyal">0%</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">customers who come back</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#47B7D4]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-[#111111]">Annual Rerun Value</span>
+                        <span class="text-2xl font-black text-[#111111]" id="rr-annual">$0</span>
+                        <span class="block text-[10px] font-bold text-[#111111] uppercase mt-1">compounding repeat cash</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="rr-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="rr-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="rr-plain">Set your repeat rate to see what loyalty is quietly paying you.</p>
+                </div>
+            </div>
+
+            <!-- 08 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#C20F0A]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Authority Index — Trust Capital</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex flex-col items-center justify-center">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2">Composite Authority / 100</span>
+                        <span class="text-5xl font-black text-[#C20F0A] leading-none" id="ai-score">0</span>
+                        <span class="text-xs font-bold uppercase tracking-widest mt-2" id="ai-band">—</span>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Expertise</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-expertise" style="width:0%;"></div></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Visibility</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-visibility" style="width:0%;"></div></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Proof</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-proof" style="width:0%;"></div></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Positioning</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-positioning" style="width:0%;"></div></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Trust</span>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-trust" style="width:0%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="ai-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="ai-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="ai-plain">Score your five trust signals to see where authority is holding you back.</p>
+                </div>
+            </div>
+
+            <!-- 09 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#F18B25]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Exit Readiness — Can It Run Without You?</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Runway</span>
+                        <span class="text-2xl font-black text-[#111111]" id="er-runway-out">0 mo</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">cash to keep the lights on</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Owner Load</span>
+                        <span class="text-2xl font-black text-[#111111]" id="er-load-out">0 hrs</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="er-load-note">you are the bottleneck</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#47B7D4]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-[#111111]">Exit Readiness Score</span>
+                        <span class="text-2xl font-black text-[#111111]" id="er-score">0%</span>
+                        <span class="block text-[10px] font-bold text-[#111111] uppercase mt-1">documents + runway + load</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="er-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="er-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="er-plain">Set runway, owner hours, and documentation to find out if this is a sellable asset.</p>
+                </div>
+            </div>
+
+            <!-- 10 result panel -->
+            <div class="bg-white border border-[#111111] p-6">
+                <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
+                    <span class="inline-block w-2 h-4 bg-[#47B7D4]"></span>
+                    <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Legacy Yield — What It Keeps Producing</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Passive Ratio</span>
+                        <span class="text-2xl font-black text-[#47B7D4]" id="ly-ratio">0%</span>
+                        <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">income that runs without you</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#F18B25] text-white">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-white">Legacy Yield (by target date)</span>
+                        <span class="text-2xl font-black text-white" id="ly-yield">$0</span>
+                        <span class="block text-[10px] font-bold text-white uppercase mt-1" id="ly-yield-note">projected cumulative passive value</span>
+                    </div>
+                    <div class="border border-[#111111] p-4 bg-[#47B7D4]">
+                        <span class="block text-[10px] font-black uppercase tracking-wider text-[#111111]">Freedom Runway</span>
+                        <span class="text-2xl font-black text-[#111111]" id="ly-freedom">0.0 mo</span>
+                        <span class="block text-[10px] font-bold text-[#111111] uppercase mt-1" id="ly-freedom-note">months passive income covers your spend</span>
+                    </div>
+                </div>
+
+                <div class="border border-[#111111] p-4" id="ly-verdict-box">
+                    <span class="block text-xs font-black uppercase tracking-widest" id="ly-verdict">—</span>
+                    <p class="text-sm text-[#111111] mt-1 mb-0" id="ly-plain">Enter your passive and active income to see what the system leaves behind.</p>
+                </div>
+            </div>
+
+            <!-- CTA STRIP -->
+            <div class="border-2 border-[#111111] bg-[#111111] text-[#FFF9FC] p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#F18B25] block mb-1">THE NEXT STEP</span>
+                    <h3 class="text-lg sm:text-xl font-black uppercase tracking-tight m-0">Know Your Numbers. Own The System.</h3>
+                </div>
+                <button onclick="ctaClick()"
+                        class="bg-[#F18B25] hover:bg-[#FFF9FC] hover:text-[#111111] text-[#111111] font-black uppercase text-sm py-3 px-6 border border-[#F18B25] hover:border-[#111111] transition-colors">
+                    Get The Full Cash Sovereignty System
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Toast Notification Overlay -->
+    <div id="toastNotification" class="hidden fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#47B7D4] text-[#111111] px-5 py-3 font-bold text-xs uppercase shadow-none transition-all">
+        <span id="toastMessage">Notification message</span>
+    </div>
+
+    <footer class="mt-auto border-t border-[#111111] bg-white py-6 px-4 text-center">
+        <p class="text-xs font-black tracking-widest text-[#111111] uppercase">
+            DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> // OPERATIONAL FRAMEWORK // COPYRIGHT 2026
+        </p>
+    </footer>
+
+    <script>
+        // Toast Notification System
+        function showNotification(msg, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            if (!toast) return;
+            if (toastMsg) toastMsg.innerText = msg;
+            else toast.innerText = msg;
+
+            if (isError) {
+                toast.className = "fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#C20F0A] text-white px-5 py-3 font-bold text-xs uppercase shadow-none transition-all";
+            } else {
+                toast.className = "fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#47B7D4] text-[#111111] px-5 py-3 font-bold text-xs uppercase shadow-none transition-all";
+            }
+            toast.classList.remove('hidden');
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function ctaClick() {
+            showNotification("The full Cash Sovereignty System unlocks with your dashboard account.");
+        }
+
+        // Funnel preset
+        function applyPresetFunnel() {
+            document.getElementById('fn-traffic').value = 10000;
+            document.getElementById('fn-cart').value = 800;
+            document.getElementById('fn-checkout').value = 300;
+            document.getElementById('fn-purchase').value = 120;
+            showNotification("Loaded a realistic e-commerce funnel baseline.");
+            calcAll();
+        }
+
+        function fmt(num) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+        }
+
+        // Live recompute on any numeric input
+        document.querySelectorAll('input').forEach(el => {
+            el.addEventListener('input', calcAll);
+        });
+
+        function calcAll() {
+            calcROAS();
+            calcFunnel();
+            calcPricing();
+            calcAssetValue();
+            calcSovereignty();
+            calcAutomation();
+            calcRerun();
+            calcAuthority();
+            calcExit();
+            calcLegacy();
+            calcSummary();
+        }
+
+        // 01 BREAK-EVEN ROAS
+        function calcROAS() {
+            const aov = parseFloat(document.getElementById('be-price').value) || 0;
+            const margin = parseFloat(document.getElementById('be-margin').value) || 0;
+            const cvr = parseFloat(document.getElementById('be-cvr').value) || 0;
+            const spend = parseFloat(document.getElementById('be-spend').value) || 0;
+            const actualRev = parseFloat(document.getElementById('be-actual').value) || 0;
+
+            // Profit per dollar of revenue = gross margin
+            const profitPerRev = aov * (margin / 100);
+            // Break-even ROAS = Ad Spend / (Revenue at break-even). Per sale profit = margin; needed sales = spend/(profit per sale); break-even revenue = sales * aov
+            let breakevenROAS = 0;
+            if (profitPerRev > 0 & cvr > 0) {
+                // revenue needed to cover ad spend = spend / margin-fraction
+                const breakevenRevenue = spend > 0 ? spend / (margin / 100) : 0;
+                breakevenROAS = breakevenRevenue > 0 ? (breakevenRevenue / spend) : 0;
+                // Simplify: break-even ROAS = 1 / (margin fraction)
+                breakevenROAS = (margin > 0) ? (100 / margin) : 0;
+            }
+
+            const actualROAS = (actualRev > 0 & spend > 0) ? actualRev / spend : 0;
+            const maxSpend = (aov * (margin / 100) > 0) ? actualRev * ((aov * (margin / 100)) / aov) : 0;
+            // Max ad spend to break even given actual revenue = revenue * margin fraction
+            const maxSpendCalc = actualRev * (margin / 100);
+
+            document.getElementById('res-roas').innerText = breakevenROAS ? breakevenROAS.toFixed(2) : '—';
+            document.getElementById('res-actual-roas').innerText = actualROAS ? actualROAS.toFixed(2) : '—';
+            document.getElementById('res-maxspend').innerText = fmt(maxSpendCalc);
+
+            const box = document.getElementById('res-roas-verdict-box');
+            const verdict = document.getElementById('res-roas-verdict');
+            const plain = document.getElementById('res-roas-plain');
+            if (actualROAS > 0 & actualROAS >= breakevenROAS) {
+                verdict.innerText = "IN THE BLACK — PROFITABLE";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `For every $1 in ads you need $${breakevenROAS.toFixed(2)} back just to break even. You're pulling ${actualROAS.toFixed(2)} — you're ahead.`;
+            } else {
+                verdict.innerText = "ABOVE BREAK-EVEN — YOU'RE BLEEDING";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `For every $1 in ads you need $${breakevenROAS.toFixed(2)} back just to break even. You're at ${actualROAS.toFixed(2)} — fix your funnel before you spend more.`;
+            }
+        }
+
+        // 02 FUNNEL LEAK DETECTOR
+        function calcFunnel() {
+            const traffic = parseFloat(document.getElementById('fn-traffic').value) || 0;
+            const cart = parseFloat(document.getElementById('fn-cart').value) || 0;
+            const checkout = parseFloat(document.getElementById('fn-checkout').value) || 0;
+            const purchase = parseFloat(document.getElementById('fn-purchase').value) || 0;
+            const aov = parseFloat(document.getElementById('be-price').value) || 0;
+
+            const s1 = traffic > 0 ? (cart / traffic) * 100 : 0;
+            const s2 = cart > 0 ? (checkout / cart) * 100 : 0;
+            const s3 = checkout > 0 ? (purchase / checkout) * 100 : 0;
+
+            document.getElementById('fn-stage1-pct').innerText = s1.toFixed(1) + '%';
+            document.getElementById('fn-stage2-pct').innerText = s2.toFixed(1) + '%';
+            document.getElementById('fn-stage3-pct').innerText = s3.toFixed(1) + '%';
+
+            const b1 = document.getElementById('fn-bar1');
+            const b2 = document.getElementById('fn-bar2');
+            const b3 = document.getElementById('fn-bar3');
+            b1.style.width = Math.min(s1, 100) + '%';
+            b2.style.width = Math.min(s2, 100) + '%';
+            b3.style.width = Math.min(s3, 100) + '%';
+
+            // Lowest-performing stage = the leak
+            let leakStage, leakPct;
+            if (s1 <= s2 & s1 <= s3) { leakStage = 'Visitors → Add to Cart'; leakPct = s1; }
+            else if (s2 <= s3) { leakStage = 'Add to Cart → Checkout'; leakPct = s2; }
+            else { leakStage = 'Checkout → Purchase'; leakPct = s3; }
+
+            document.getElementById('fn-leak-stage').innerText = leakStage;
+            document.getElementById('fn-leak-pct').innerText = leakPct.toFixed(1) + '% conversion — your weakest link';
+
+            // Revenue on the table: if the leak stage performed at a healthy 25%
+            const healthy = 0.25;
+            let baselineFlow = purchase;
+            if (leakStage === 'Visitors → Add to Cart') {
+                // currently: traffic -> cart -> checkout -> purchase ; if s1 were 25% instead
+                const ratioDownstream = (s1 > 0) ? ((s2 * s3) / 100) : 0;
+                baselineFlow = Math.round(traffic * healthy * ratioDownstream);
+            } else if (leakStage === 'Add to Cart → Checkout') {
+                const upstream = cart;
+                baselineFlow = Math.round(upstream * healthy * (s3 / 100));
+            } else {
+                baselineFlow = Math.round(checkout * healthy);
+            }
+            const leakedRevenue = Math.max(0, (baselineFlow - purchase)) * aov;
+            document.getElementById('fn-leak-revenue').innerText = fmt(leakedRevenue);
+
+            const healthyAll = s1 >= 20 & s2 >= 20 & s3 >= 50;
+            const box = document.getElementById('fn-verdict-box');
+            const verdict = document.getElementById('fn-verdict');
+            const plain = document.getElementById('fn-plain');
+            if (healthyAll) {
+                verdict.innerText = "HEALTHY FLOW — NO LEAK";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = "Your funnel is holding up. Push AOV or volume, not the plumbing.";
+            } else {
+                verdict.innerText = "LEAK DETECTED — " + leakStage.toUpperCase();
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `This stage converts at ${leakPct.toFixed(1)}%. A 25% baseline here would recover ${fmt(leakedRevenue)}/month. Fix this before scaling ad spend.`;
+            }
+
+            window._leakedRevenue = leakedRevenue;
+        }
+
+        // 03 PRICING POWER MATRIX
+        function calcPricing() {
+            const price = parseFloat(document.getElementById('pp-price').value) || 0;
+            const value = parseFloat(document.getElementById('pp-value').value) || 0;
+            const effort = parseFloat(document.getElementById('pp-effort').value) || 5;
+            const revenue = parseFloat(document.getElementById('be-spend').value) || 0;
+
+            const headroom = value - price;
+            const headroomPct = value > 0 ? Math.max(0, (headroom / value) * 100) : 0;
+            document.getElementById('pp-headroom').innerText = fmt(Math.max(0, headroom));
+            document.getElementById('pp-headroom-pct').innerText = headroomPct.toFixed(0) + '% of perceived value';
+
+            // hourly rate approximated from pricing power
+            const hourly = price > 0 ? price : 0;
+            document.getElementById('pp-rate').innerText = fmt(hourly) + '/unit';
+            document.getElementById('pp-rate-note').innerText = "Revenue per unit sold — not hours traded";
+
+            // Position dot on 2x2 grid: x = effort (1..10 -> 0..100%), y = value vs price (high value -> top)
+            const dot = document.getElementById('pp-dot');
+            const quadRaised = document.getElementById('quad-raised');
+            const quadRisk = document.getElementById('quad-risk');
+            const verdictBox = document.getElementById('pp-verdict-box');
+            const verdict = document.getElementById('pp-verdict');
+            const plain = document.getElementById('pp-plain');
+
+            const xPct = Math.min(Math.max(((effort - 1) / 9) * 100, 0), 100);
+            // if perceived value >> price, product is high-value (top row); else low-value (bottom row)
+            const highValue = value >= price;
+            const yPct = highValue ? 12 : 88;
+            dot.style.left = xPct + '%';
+            dot.style.top = yPct + '%';
+
+            // Highlight the active quadrant
+            const activeQ = (xPct >= 50 ? 'raised' : 'risk');
+            quadRaised.style.background = (activeQ === 'raised' & highValue) ? '#FFF0DE' : '#fff';
+            quadRisk.style.background = (activeQ === 'risk' & !highValue) ? '#FBEAEA' : '#fff';
+
+            if (headroom > 0 & highValue) {
+                verdict.innerText = "HEADROOM AVAILABLE — RAISE PRICES";
+                verdict.style.color = '#47B7D4';
+                verdictBox.style.borderColor = '#47B7D4';
+                dot.style.background = '#F18B25';
+                plain.innerText = `You're priced ${fmt(headroom)} below perceived value. Raising toward ${fmt(value)} adds margin without losing the sale.`;
+            } else {
+                verdict.innerText = "PRICED AT CEILING — REBUILD VALUE";
+                verdict.style.color = '#C20F0A';
+                verdictBox.style.borderColor = '#C20F0A';
+                dot.style.background = '#C20F0A';
+                plain.innerText = "Your price meets or exceeds perceived value. Fix the value stack before touching the number, or you'll churn customers.";
+            }
+
+            window._headroom = Math.max(0, headroom);
+        }
+
+        // 04 ASSET VALUE CALCULATOR
+        function calcAssetValue() {
+            const mrr = parseFloat(document.getElementById('av-mrr').value) || 0;
+            const multiple = parseFloat(document.getElementById('av-multiple').value) || 0;
+            const hoursSaved = parseFloat(document.getElementById('av-hours-saved').value) || 0;
+            const hourValue = parseFloat(document.getElementById('av-hour-value').value) || 0;
+
+            // Estimated asset value = MRR × 12 × multiple
+            const assetValue = mrr * 12 * multiple;
+            document.getElementById('av-value').innerText = fmt(assetValue);
+            document.getElementById('av-value-note').innerText = '$' + mrr.toLocaleString() + ' MRR × 12 × ' + multiple.toFixed(1) + 'x';
+
+            // Time saved via automation = hours saved × value of your hour
+            const timeSaved = hoursSaved * hourValue;
+            document.getElementById('av-time-saved').innerText = fmt(timeSaved);
+            document.getElementById('av-time-saved-note').innerText = hoursSaved + ' hours of labor, per month';
+
+            const box = document.getElementById('av-verdict-box');
+            const verdict = document.getElementById('av-verdict');
+            const plain = document.getElementById('av-plain');
+
+            if (multiple >= 5) {
+                verdict.innerText = "PREMIUM ASSET — BUYERS PAY UP";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `At ${multiple.toFixed(1)}x, your ${fmt(assetValue)} valuation is strong. A high multiple signals recurring revenue and automation — keep it there.`;
+            } else if (mrr > 0) {
+                verdict.innerText = "WORKING ASSET — VALUE TO BUILD";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = `Your asset is worth ${fmt(assetValue)}, but the ${multiple.toFixed(1)}x multiple drags it down. Add more recurring revenue or automation to push it above 5x.`;
+            } else {
+                verdict.innerText = "NO RECURRING ENGINE YET";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = "With zero MRR, you have no asset value to sell. The multiple is meaningless until there's recurring revenue.";
+            }
+        }
+
+        // 05 SOVEREIGNTY SCORE
+        function calcSovereignty() {
+            const time = parseFloat(document.getElementById('ss-time').value) || 0;
+            const client = parseFloat(document.getElementById('ss-client').value) || 0;
+            const auto = parseFloat(document.getElementById('ss-auto').value) || 0;
+            const assets = parseFloat(document.getElementById('ss-assets').value) || 0;
+            const recurring = parseFloat(document.getElementById('ss-recurring').value) || 0;
+
+            // Live slider value labels
+            document.getElementById('ss-time-val').innerText = time;
+            document.getElementById('ss-client-val').innerText = client;
+            document.getElementById('ss-auto-val').innerText = auto;
+            document.getElementById('ss-assets-val').innerText = assets;
+            document.getElementById('ss-recurring-val').innerText = recurring;
+
+            // "Good" pillars: higher = better -> use the raw value
+            // "Bad" pillars (time dependence, client concentration): higher = worse -> invert
+            const goodSum = (auto + assets + recurring) / 3;        // 0..10
+            const badInverted = ((10 - time) + (10 - client)) / 2; // 0..10, high = low risk
+            // Composite = weighted: 60% good pillars, 40% inverted risk pillars
+            const composite = (goodSum * 0.6 + badInverted * 0.4) * 10; // 0..100
+
+            document.getElementById('ss-score').innerText = Math.round(composite);
+
+            // Pillar bars (0..10 -> 0..100%)
+            document.getElementById('ss-bar-time').style.width = (time * 10) + '%';
+            document.getElementById('ss-bar-client').style.width = (client * 10) + '%';
+            document.getElementById('ss-bar-auto').style.width = (auto * 10) + '%';
+            document.getElementById('ss-bar-assets').style.width = (assets * 10) + '%';
+            document.getElementById('ss-bar-recurring').style.width = (recurring * 10) + '%';
+
+            document.getElementById('ss-bval-time').innerText = time;
+            document.getElementById('ss-bval-client').innerText = client;
+            document.getElementById('ss-bval-auto').innerText = auto;
+            document.getElementById('ss-bval-assets').innerText = assets;
+            document.getElementById('ss-bval-recurring').innerText = recurring;
+
+            const band = document.getElementById('ss-band');
+            const box = document.getElementById('ss-verdict-box');
+            const verdict = document.getElementById('ss-verdict');
+            const plain = document.getElementById('ss-plain');
+
+            if (composite >= 70) {
+                band.innerText = "SOVEREIGN — YOU OWN THE ASSET";
+                band.style.color = '#47B7D4';
+                verdict.innerText = "HIGH SOVEREIGNTY";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = "You're running an asset, not a job. Protect the recurring revenue and keep automation ahead of time cost.";
+            } else if (composite >= 40) {
+                band.innerText = "TRANSITIONAL — SOME ASSETS, SOME HOURS";
+                band.style.color = '#F18B25';
+                verdict.innerText = "MEDIUM SOVEREIGNTY";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = "You have assets but still trade too much time. Pick one pillar — automation or recurring revenue — and push it this quarter.";
+            } else {
+                band.innerText = "TRADE-OF-TIME — LOW SOVEREIGNTY";
+                band.style.color = '#C20F0A';
+                verdict.innerText = "LOW SOVEREIGNTY";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = "Right now you're selling hours, not assets. Build one digital asset with recurring revenue and your score moves fast.";
+            }
+        }
+
+        // 06 AUTOMATION MULTIPLIER
+        function calcAutomation() {
+            const hours = parseFloat(document.getElementById('am-hours').value) || 0;
+            const rate = parseFloat(document.getElementById('am-rate').value) || 0;
+            const cov = parseFloat(document.getElementById('am-cov').value) || 0;
+
+            const weekValue = hours * rate;
+            const monthlyValue = weekValue * 4.33; // avg weeks per month
+            // Effective automation score: reclaimed hours (cap 40) weighted by coverage
+            const effScore = Math.round(Math.min(hours, 40) / 40 * 100 * (cov / 100));
+
+            document.getElementById('am-value').innerText = fmt(weekValue);
+            document.getElementById('am-value-note').innerText = hours + ' hrs × ' + fmt(rate) + '/hr, per week';
+            document.getElementById('am-monthly').innerText = fmt(monthlyValue);
+            document.getElementById('am-score').innerText = effScore + '%';
+            document.getElementById('am-score-note').innerText = hours + ' hrs reclaimed × ' + cov + '% coverage';
+
+            const box = document.getElementById('am-verdict-box');
+            const verdict = document.getElementById('am-verdict');
+            const plain = document.getElementById('am-plain');
+            if (effScore >= 70) {
+                verdict.innerText = "STRONG LEVERAGE — SYSTEM > YOU";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `Your automation is buying back ${fmt(monthlyValue)}/month of your time. This is leverage compounding — keep reinvesting the reclaimed hours into assets.`;
+            } else if (effScore >= 35) {
+                verdict.innerText = "PARTIAL SYSTEM — DEPENDS ON YOU";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = `You're reclaiming ${fmt(weekValue)}/week, but coverage is only ${cov}%. Automate the top two manual tasks and this score jumps fast.`;
+            } else {
+                verdict.innerText = "MANUAL BOTTLENECK — YOU'RE THE ENGINE";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `Low coverage means your revenue still depends on you clicking things. Every ${hours} hrs/week you automate is real cash back.`;
+            }
+        }
+
+        // 07 RERUN REVENUE
+        function calcRerun() {
+            const customers = parseFloat(document.getElementById('rr-customers').value) || 0;
+            const rate = parseFloat(document.getElementById('rr-rate').value) || 0;
+            const repeatAov = parseFloat(document.getElementById('rr-repeat-aov').value) || 0;
+
+            const repeatCustomers = Math.round(customers * (rate / 100));
+            const monthly = repeatCustomers * repeatAov;
+            const annual = monthly * 12;
+
+            document.getElementById('rr-revenue').innerText = fmt(monthly);
+            document.getElementById('rr-loyal').innerText = rate + '%';
+            document.getElementById('rr-annual').innerText = fmt(annual);
+
+            const box = document.getElementById('rr-verdict-box');
+            const verdict = document.getElementById('rr-verdict');
+            const plain = document.getElementById('rr-plain');
+            if (rate >= 40) {
+                verdict.innerText = "LOYAL FLYWHEEL — ASSET BEHAVIOR";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `${fmt(monthly)}/month in repeat business you've already earned. This is asset behavior — protect it above all.`;
+            } else if (rate >= 20) {
+                verdict.innerText = "SOME LOYALTY — ROOM TO GROW";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = `A ${rate}% rerun rate is decent but not compounding hard. A win-back or subscription nudge could add ${fmt(customers * repeatAov * 0.1)} per 10-point gain.`;
+            } else {
+                verdict.innerText = "ONE-SHOT BUYERS — JOB, NOT ASSET";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `Only ${rate}% come back, so ${fmt(monthly)}/month is repeat cash and the rest is fresh acquisition. Build a rerun offer to turn one-time buyers into recurring ones.`;
+            }
+        }
+
+        // 08 AUTHORITY INDEX
+        function calcAuthority() {
+            const exp = parseFloat(document.getElementById('ai-expertise').value) || 0;
+            const vis = parseFloat(document.getElementById('ai-visibility').value) || 0;
+            const prf = parseFloat(document.getElementById('ai-proof').value) || 0;
+            const pos = parseFloat(document.getElementById('ai-positioning').value) || 0;
+            const trs = parseFloat(document.getElementById('ai-trust').value) || 0;
+
+            document.getElementById('ai-expertise-val').innerText = exp;
+            document.getElementById('ai-visibility-val').innerText = vis;
+            document.getElementById('ai-proof-val').innerText = prf;
+            document.getElementById('ai-positioning-val').innerText = pos;
+            document.getElementById('ai-trust-val').innerText = trs;
+
+            const composite = ((exp + vis + prf + pos + trs) / 50) * 100; // 0..100
+            document.getElementById('ai-score').innerText = Math.round(composite);
+
+            document.getElementById('ai-bar-expertise').style.width = (exp * 10) + '%';
+            document.getElementById('ai-bar-visibility').style.width = (vis * 10) + '%';
+            document.getElementById('ai-bar-proof').style.width = (prf * 10) + '%';
+            document.getElementById('ai-bar-positioning').style.width = (pos * 10) + '%';
+            document.getElementById('ai-bar-trust').style.width = (trs * 10) + '%';
+
+            // weakest signal
+            const signals = [
+                { name: 'Expertise', v: exp },
+                { name: 'Visibility', v: vis },
+                { name: 'Proof', v: prf },
+                { name: 'Positioning', v: pos },
+                { name: 'Trust', v: trs }
+            ];
+            signals.sort((a, b) => a.v - b.v);
+            const weakest = signals[0];
+
+            const band = document.getElementById('ai-band');
+            const box = document.getElementById('ai-verdict-box');
+            const verdict = document.getElementById('ai-verdict');
+            const plain = document.getElementById('ai-plain');
+            if (composite >= 70) {
+                band.innerText = "AUTHORITY LEAD — YOU SET THE PRICE";
+                band.style.color = '#47B7D4';
+                verdict.innerText = "STRONG AUTHORITY";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = "You can charge premium and get fewer no's. Your weakest signal here is " + weakest.name.toLowerCase() + " — polish it to close the last gap.";
+            } else if (composite >= 40) {
+                band.innerText = "BUILDING AUTHORITY — CREDIBLE BUT NARROW";
+                band.style.color = '#F18B25';
+                verdict.innerText = "MEDIUM AUTHORITY";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = "People trust you in a niche but don't yet see you as the category. Your ceiling is " + weakest.name.toLowerCase() + " — that one lift moves the whole index.";
+            } else {
+                band.innerText = "LOW AUTHORITY — YOU'RE THE DISCOUNT";
+                band.style.color = '#C20F0A';
+                verdict.innerText = "WEAK AUTHORITY";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = "Low authority means you compete on price. Attack your weakest signal — " + weakest.name.toLowerCase() + " — because that's where trust is leaking.";
+            }
+        }
+
+        // 09 EXIT READINESS
+        function calcExit() {
+            const runway = parseFloat(document.getElementById('er-runway').value) || 0;
+            const ownerHours = parseFloat(document.getElementById('er-hours').value) || 0;
+            const docs = parseFloat(document.getElementById('er-docs').value) || 0;
+
+            document.getElementById('er-runway-out').innerText = runway + ' mo';
+            document.getElementById('er-load-out').innerText = ownerHours + ' hrs/wk';
+            document.getElementById('er-load-note').innerText = ownerHours > 30 ? 'you are the bottleneck' : 'load is manageable';
+
+            // Runway score: 24+ months = full; Owner load: 0 = full, 40 = zero; Docs: raw %
+            const runwayScore = Math.min(runway, 24) / 24;
+            const loadScore = Math.max(0, 1 - ownerHours / 40);
+            const exitScore = Math.round(((runwayScore * 0.3) + (loadScore * 0.3) + (docs / 100) * 0.4) * 100);
+            document.getElementById('er-score').innerText = exitScore + '%';
+
+            const box = document.getElementById('er-verdict-box');
+            const verdict = document.getElementById('er-verdict');
+            const plain = document.getElementById('er-plain');
+            if (exitScore >= 70) {
+                verdict.innerText = "SELLABLE ASSET — RUNS WITHOUT YOU";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `A stranger could take this over. ${runway} months of runway, ${docs}% documented, and you're only in it ${ownerHours} hrs/week. That's exit-ready.`;
+            } else if (exitScore >= 40) {
+                verdict.innerText = "WORKING ASSET — NEEDS DE-OWNER";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = `It's a business, not yet an asset. ${ownerHours} hrs/week of you is what a buyer would discount. Document ${100 - docs}% more and cut owner hours to lift the score.`;
+            } else {
+                verdict.innerText = "KEY-MAN RISK — YOU'RE THE PRODUCT";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `If you stopped tomorrow, revenue stops too. ${ownerHours} hrs/week + only ${docs}% docs = a job, not an asset. Start the exit now.`;
+            }
+        }
+
+        // 10 LEGACY YIELD
+        function calcLegacy() {
+            const passive = parseFloat(document.getElementById('ly-passive').value) || 0;
+            const active = parseFloat(document.getElementById('ly-active').value) || 0;
+            const years = parseFloat(document.getElementById('ly-years').value) || 0;
+
+            const totalMonthly = passive + active;
+            const passiveRatio = totalMonthly > 0 ? (passive / totalMonthly) * 100 : 0;
+            document.getElementById('ly-ratio').innerText = Math.round(passiveRatio) + '%';
+
+            // Projected cumulative passive value over the target horizon (simple, no discounting)
+            const cumulativePassive = passive * 12 * years;
+            document.getElementById('ly-yield').innerText = fmt(cumulativePassive);
+            document.getElementById('ly-yield-note').innerText = passive + '/mo × ' + years + ' yrs, passive only';
+
+            // Freedom runway: months of total living spend covered by passive alone.
+            // Assume passive income should cover a baseline monthly spend of $4,000.
+            const baselineSpend = 4000;
+            const freedomMonths = passive > 0 ? (passive / baselineSpend) * 12 : 0;
+            document.getElementById('ly-freedom').innerText = freedomMonths.toFixed(1) + ' mo';
+
+            const box = document.getElementById('ly-verdict-box');
+            const verdict = document.getElementById('ly-verdict');
+            const plain = document.getElementById('ly-plain');
+            if (passiveRatio >= 50) {
+                verdict.innerText = "LEGACY BUILDING — SYSTEM FEEDS YOU";
+                verdict.style.color = '#47B7D4';
+                box.style.borderColor = '#47B7D4';
+                plain.innerText = `${Math.round(passiveRatio)}% of your income already runs without you. By year ${years}, that system will have produced ${fmt(cumulativePassive)} on its own. That's a legacy.`;
+            } else if (passiveRatio >= 25) {
+                verdict.innerText = "PARTIAL LEGACY — STILL MOSTLY HOURS";
+                verdict.style.color = '#F18B25';
+                box.style.borderColor = '#F18B25';
+                plain.innerText = `Only ${Math.round(passiveRatio)}% is passive — the other ${100 - Math.round(passiveRatio)}% still costs you time. Shifting 10 points to passive adds ${fmt(active * 0.1)} to your freedom runway.`;
+            } else {
+                verdict.innerText = "NO LEGACY YET — YOU OWN HOURS, NOT AN ENGINE";
+                verdict.style.color = '#C20F0A';
+                box.style.borderColor = '#C20F0A';
+                plain.innerText = `Almost all income stops when you stop working. Convert a slice of that ${fmt(active)}/mo of active income into recurring systems and the yield starts.`;
+            }
+        }
+
+        // COMBINED SUMMARY
+        function calcSummary() {
+            const leak = window._leakedRevenue || 0;
+            const head = window._headroom || 0;
+            const net = head - leak;
+            document.getElementById('sum-leak').innerText = fmt(leak);
+            document.getElementById('sum-headroom').innerText = fmt(head);
+            const netEl = document.getElementById('sum-net');
+            netEl.innerText = fmt(net);
+            const noteEl = document.getElementById('sum-net-note');
+            if (net < 0) {
+                netEl.style.color = '#FFFFFF';
+                noteEl.innerText = "NET NEGATIVE — PLUG THE LEAK FIRST";
+            } else {
+                netEl.style.color = '#111111';
+                noteEl.innerText = "CASH YOU CAN DEPLOY TODAY";
+            }
+        }
+
+        window.addEventListener('load', calcAll);
+    </script>
+</body>
+</html>

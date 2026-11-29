@@ -1,0 +1,875 @@
+/* DD-MIGRATED:1.0.0 */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Pricing & Positioning Worksheet | DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dd-blue': '#47B7D4',
+                        'dd-orange': '#F18B25',
+                        'dd-red': '#C20F0A',
+                        'dd-cream': '#FFF9FC',
+                        'dd-black': '#111111',
+                        'dd-text': '#111111',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'dmsans': ['DM Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'brutal': '2px 2px 0px 0px rgba(0,0,0,0.25)',
+                        'brutal-sm': '1px 1px 0px 0px rgba(0,0,0,0.25)',
+                        'brutal-hover': '0px 0px 0px 0px rgba(0,0,0,0)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFF9FC; color: #111111; -webkit-font-smoothing: antialiased; }
+
+        .ws-input {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #111111;
+            padding: 0.5rem 0.6rem;
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border-radius:0pxpx;
+        }
+        .ws-input:focus { outline: none; background-color: #FFF9FC; box-shadow:none}
+        .ws-input::placeholder { color: #5F5F5F; }
+
+        .ws-calc-input {
+            -moz-appearance: textfield;
+            width: 100%;
+            background: #FFF0DE;
+            border: 1px solid #111111;
+            padding: 0.45rem 0.6rem;
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-weight: 700;
+            border-radius:0pxpx;
+        }
+        .ws-calc-input:focus { outline: none; background-color: #fff; box-shadow:none}
+        .ws-calc-input::-webkit-outer-spin-button, .ws-calc-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .section-header {
+            background-color: #F18B25;
+            color: #111111;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.6rem 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: 1px solid #111111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-header h2 { display: flex; align-items: center; gap: 0.5rem; }
+
+        .label-cell {
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #111111;
+            background: #fff;
+            padding: 0.6rem 0.6rem;
+            border: 1px solid #111111;
+        }
+        .hint-cell {
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-size: 0.72rem;
+            color: #5F5F5F;
+            background: #fff;
+            padding: 0.6rem;
+            border: 1px solid #111111;
+        }
+        .ws-calc-out {
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #111111;
+            background: #fff;
+            padding: 0.5rem 0.6rem;
+            border: 1px solid #111111;
+        }
+        .ws-calc-out-blue { color: #47B7D4; }
+        .ws-calc-out-red { color: #C20F0A; }
+
+        .badge {
+            padding: 0.3rem 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-block;
+            border: 1px solid #111111;
+            text-transform: uppercase;
+            box-shadow:none;
+            letter-spacing: 0.04em;
+            width: fit-content;
+        }
+        .badge-pass { background-color: #47B7D4; color: #111111; }
+        .badge-fail { background-color: #C20F0A; color: #fff; }
+        .badge-idle { background-color: #fff; color: #111111; }
+
+        .tier-card { background: #fff; border: 1px solid #111111; box-shadow:none}
+        .tier-card input { width: 100%; border: none; border-bottom: 1px solid #111111; background: transparent; padding: 0.35rem 0.2rem; font-family:''DM Sans', sans-serif', sans-serif; font-size: 0.85rem; }
+        .tier-card input:focus { outline: none; background-color: #FFF9FC; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: sharpFade 0.2s ease-in-out; }
+        @keyframes sharpFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+<style id="dd-brand-standard">
+/* ============================================================================
+   DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> — Official Brand Standard v2.0
+   Source of truth for every digital product. See brand/README.md.
+   Inlined into each product's <style id="dd-brand-standard"> by
+   scripts/apply_brand.py — do not hand-edit the copies.
+
+   Spec (from the official brand file):
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 1px solid #111111 frame on every card, button, badge, input
+     • rounded-none: 0px radius everywhere
+     • flat: no box-shadows, no gradients-as-decoration
+     • Inter 900 italic "DEFINED." logotype beside upright "DIGITALLY"
+     • Inter for headings / UI / buttons, DM Sans for body copy
+     • Outcome-first, non-technical, Gen X voice
+   ========================================================================= */
+
+:root {
+  /* ── 1. Brand roles ─────────────────────────────────────────────────── */
+  --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
+  --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
+  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+
+  /* ── 2. Surfaces ────────────────────────────────────────────────────── */
+  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-card:           #FFFFFF !important;  /* card / panel face */
+  --dd-panel:          #FFFAF5 !important;  /* inset well */
+  --dd-dark:           #111111 !important;  /* brutal-dark block */
+  --dd-accent-surface: #FFFC97 !important;  /* brand banner strip */
+
+  /* Derived washes — tints of the 3 roles, no new hues introduced */
+  --dd-wash-orange: #FFF0DE !important;
+  --dd-wash-blue:   #E6F5F9 !important;
+  --dd-wash-red:    #FBEAEA !important;
+
+  /* ── 3. Ink & line ──────────────────────────────────────────────────── */
+  --dd-ink:   #111111 !important;
+  --dd-muted: #5F5F5F !important;
+  --dd-line:  #111111 !important;
+  --dd-bdr:   #111111 !important;   /* colour only — pair with `1px solid` */
+
+  /* ── 4. Structure: always square, always flat ───────────────────────── */
+  --dd-radius: 0px !important;
+  --dd-shadow: none !important;
+
+  /* ── 5. Type ────────────────────────────────────────────────────────── */
+  --dd-font-head: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  --dd-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+
+  /* ── 6. Legacy aliases ──────────────────────────────────────────────────
+     Every variable name used across the catalogue, pointing at the token
+     it should have been. Colour tokens only — structural vars are colours,
+     and every `border:` declaration is rewritten to `1px solid var(...)`
+     so the shorthand can never resolve to an invalid value.              */
+  --bg: var(--dd-bg) !important;
+  --cream-bg: var(--dd-bg) !important;
+  --cream: var(--dd-bg) !important;
+  --card-bg: var(--dd-card) !important;
+  --card: var(--dd-card) !important;
+  --dd-card-bg: var(--dd-card) !important;
+  --pure-white: #FFFFFF !important;
+  --white: #FFFFFF !important;
+  --dd-white: #FFFFFF !important;
+  --panel: var(--dd-panel) !important;
+  --light-gray: var(--dd-panel) !important;
+
+  --text: var(--dd-ink) !important;
+  --dd-text: var(--dd-ink) !important;
+  --ink: var(--dd-ink) !important;
+  --dk: var(--dd-ink) !important;
+  --black: var(--dd-ink) !important;
+  --dark-grey: var(--dd-ink) !important;
+  --medium-grey: var(--dd-muted) !important;
+  --muted: var(--dd-muted) !important;
+
+  --border: var(--dd-line) !important;
+  --dd-border: var(--dd-line) !important;
+  --bdr: var(--dd-line) !important;
+  --line: var(--dd-line) !important;
+  --frame: var(--dd-line) !important;
+  --dd-frame: var(--dd-line) !important;
+  --dd-frame-sm: var(--dd-line) !important;
+  --black-border: var(--dd-line) !important;
+  --border-gray: var(--dd-line) !important;
+
+  --or: var(--dd-orange) !important;
+  --orange: var(--dd-orange) !important;
+  --orange-highlight: var(--dd-orange) !important;
+  --accent: var(--dd-orange) !important;
+  --primary: var(--dd-orange) !important;
+
+  --bl: var(--dd-blue) !important;
+  --aqua: var(--dd-blue) !important;
+  --dd-aqua: var(--dd-blue) !important;
+  --aqua-blue: var(--dd-blue) !important;
+  --secondary: var(--dd-blue) !important;
+  --dd-accent-primary: var(--dd-orange) !important;
+  --dd-accent-secondary: var(--dd-blue) !important;
+
+  --rd: var(--dd-red) !important;
+  --red: var(--dd-red) !important;
+  --deep-red-warning: var(--dd-red) !important;
+  --tertiary: var(--dd-red) !important;
+  --dd-accent-tertiary: var(--dd-red) !important;
+
+  --dark: var(--dd-dark) !important;
+
+  --font-head: var(--dd-font-head) !important;
+  --font-body: var(--dd-font-body) !important;
+  --font-sans: var(--dd-font-body) !important;
+  --font-mono: var(--dd-font-head) !important;
+}
+
+/* ── Flat + square: the two non-negotiable brutalist rules ─────────────── */
+*,
+*::before,
+*::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+
+/* ── Type system ───────────────────────────────────────────────────────── */
+body {
+  background-color: var(--dd-bg) !important;
+  color: var(--dd-ink) !important;
+  font-family: var(--dd-font-body) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, h2, h3, h4, h5, h6, .dd-h {
+  font-family: var(--dd-font-head) !important;
+  color: var(--dd-ink) !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, h2, h3 { font-weight: 900 !important; }
+h4, h5, h6 { font-weight: 800 !important; }
+
+/* Body copy stays DM Sans — inputs included, so nothing falls back to Arial */
+p, li, td, dd, dt, blockquote, figcaption,
+input, select, textarea, optgroup, option {
+  font-family: var(--dd-font-body);
+}
+
+/* Action controls are Inter, 800 — per spec */
+button,
+.btn,
+.cta,
+.dd-btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Third typefaces retired: Inter covers metric / label duty */
+code, pre, kbd, samp,
+.mono, .font-mono, .dd-badge, .badge, .tag, .eyebrow {
+  font-family: var(--dd-font-head) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── 1px frame for every Tailwind border-width utility ─────────────────── */
+.border-2, .border-4, .border-8 { border-width: 1px !important; }
+.border-t-2, .border-t-4 { border-top-width: 1px !important; }
+.border-b-2, .border-b-4 { border-bottom-width: 1px !important; }
+.border-l-2, .border-l-4 { border-left-width: 1px !important; }
+.border-r-2, .border-r-4 { border-right-width: 1px !important; }
+.border-x-2, .border-x-4 { border-left-width: 1px !important; border-right-width: 1px !important; }
+.border-y-2, .border-y-4 { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* ── Focus state: brand orange, always visible (shadows are gone) ─────── */
+:focus-visible,
+input:focus, select:focus, textarea:focus, button:focus, a:focus {
+  outline: 2px solid var(--dd-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Official brand bar ───────────────────────────────────────────────── */
+.dd-brandbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: var(--dd-card) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dd-line) !important;
+  font-family: var(--dd-font-head) !important;
+}
+
+.dd-brandmark {
+  display: inline-block;
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  text-decoration: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange);
+}
+
+.dd-brandbar-label {
+  font-family: var(--dd-font-head) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dd-muted);
+  text-align: right;
+}
+
+/* Existing in-page logo slots are upgraded to the official lockup */
+.dd-logo-name,
+.logo-text {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.dd-logo-name em,
+.logo-text em {
+  font-style: italic !important;
+  color: var(--dd-orange) !important;
+}
+
+@media print {
+  .dd-brandbar { display: none !important; }
+}
+
+</style>
+  <style>
+/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
+*, *::before, *::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+[style] { box-shadow:none}
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-6 font-dmsans selection:bg-dd-blue selection:text-white">
+<header class="dd-brandbar" role="banner"><a href="https://dashboard.digitallydefined.agency" class="dd-brandmark" style="border: 1px solid #111111; padding: 6px 10px; background: #FFFFFF; display: inline-block; text-decoration: none;">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a><span class="dd-brandbar-label">DIGITAL PRODUCT SUITE</span></header>
+
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden">
+        <div class="bg-white border-2 border-dd-black p-4 shadow-brutal max-w-xs">
+            <h3 id="toast-title" class="font-inter font-bold text-sm uppercase text-dd-text">Done</h3>
+            <p id="toast-msg" class="text-xs text-gray-700 mt-1"></p>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- HEADER with DD logo -->
+        <header class="bg-white p-5 border border-dd-black shadow-brutal flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex items-center gap-4">
+                <!-- DD LOGO (inline SVG, brand colors) -->
+                <div class="w-12 h-12 bg-dd-orange border border-dd-black flex items-center justify-center shadow-brutal-sm shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+                        <rect x="2" y="4" width="20" height="16"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                        <line x1="6" y1="14" x2="6" y2="14"></line>
+                        <line x1="6" y1="17" x2="6" y2="17"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl md:text-2xl font-inter font-black text-dd-text uppercase tracking-tight">AI Agent Pricing &amp; Positioning Worksheet</h1>
+                    </div>
+                    <p class="text-xs md:text-sm font-dmsans text-gray-600 mt-1">Blank reusable template · one copy per offer · live ROI calculator</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+                <span class="badge badge-pass md:px-4 md:py-2">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></span>
+            </div>
+        </header>
+
+        <!-- TAB NAV -->
+        <nav class="flex flex-wrap gap-2">
+            <button onclick="switchTab('tab-offer')" id="btn-tab-offer" class="ws-tab px-4 py-2 font-inter font-bold bg-dd-orange text-black border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">1 · Offer &amp; Niche</button>
+            <button onclick="switchTab('tab-positioning')" id="btn-tab-positioning" class="ws-tab px-4 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">2 · Positioning</button>
+            <button onclick="switchTab('tab-roi')" id="btn-tab-roi" class="ws-tab px-4 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">3 · ROI Math</button>
+            <button onclick="switchTab('tab-pricing')" id="btn-tab-pricing" class="ws-tab px-4 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">4 · Pricing Menu</button>
+            <button onclick="switchTab('tab-objections')" id="btn-tab-objections" class="ws-tab px-4 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">5 · Objections</button>
+            <button onclick="switchTab('tab-gtm')" id="btn-tab-gtm" class="ws-tab px-4 py-2 font-inter font-bold bg-white text-dd-text border border-dd-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-hover transition-all text-xs uppercase">6 · Go-to-Market</button>
+            <button onclick="saveState()" title="Save to browser" class="px-3 py-2 bg-dd-blue text-black border border-dd-black shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] transition-all" aria-label="Save state">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            </button>
+            <button onclick="resetState()" title="Reset blank" class="px-3 py-2 bg-dd-red text-white border border-dd-black shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] transition-all" aria-label="Reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            </button>
+        </nav>
+
+        <!-- ============ TAB 1: OFFER & NICHE ============ -->
+        <div id="tab-offer" class="tab-content active space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> Offer &amp; Niche</h2><span class="text-xs font-dmsans normal-case">define the offer + who buys it</span></div>
+
+                <div class="grid grid-cols-1 gap-0">
+                    <!-- Offer name -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-t-0 border-r">Offer Name</div>
+                        <input data-k="offer_name" class="ws-calc-input border-t-0" placeholder="e.g. Voice Agent – Home Services">
+                        <div class="hint-cell border-t-0 border-l">Short, client-facing product name</div>
+                    </div>
+                    <!-- Offer description -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">One-Line Offer</div>
+                        <input data-k="offer_desc" class="ws-calc-input" placeholder="What it does in one sentence">
+                        <div class="hint-cell border-l">The elevator line you say on a call</div>
+                    </div>
+                    <!-- Target niche -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">Target Niche</div>
+                        <input data-k="niche" class="ws-calc-input" placeholder="e.g. Independent HVAC / Plumbing">
+                        <div class="hint-cell border-l">The specific industry slice</div>
+                    </div>
+                    <!-- Ideal client -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">Ideal Client</div>
+                        <input data-k="ideal_client" class="ws-calc-input" placeholder="Owner · 1–5 techs · suburban">
+                        <div class="hint-cell border-l">Role + business size + location</div>
+                    </div>
+                    <!-- #1 problem -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">#1 Painful Problem</div>
+                        <input data-k="problem" class="ws-calc-input" placeholder="Missed calls = lost $3–8K jobs">
+                        <div class="hint-cell border-l">The single costliest leak</div>
+                    </div>
+                    <!-- Why not generic -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">Why Not a Generic Tool</div>
+                        <input data-k="why_not_generic" class="ws-calc-input" placeholder="They lack local regs / integrations / hand-holding">
+                        <div class="hint-cell border-l">What your agent does that off-the-shelf can't</div>
+                    </div>
+                    <!-- Current manual solution -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px] border-b border-dd-black">
+                        <div class="label-cell border-r">Current Manual Solution</div>
+                        <input data-k="manual_solution" class="ws-calc-input" placeholder="Owner on phone till 10pm, 6 hr/week">
+                        <div class="hint-cell border-l">What they do today (hours/week + $/week)</div>
+                    </div>
+                    <!-- 3 objections -->
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_200px]">
+                        <div class="label-cell border-r">Top 3 Objections</div>
+                        <input data-k="objections" class="ws-calc-input" placeholder="1) 2) 3)">
+                        <div class="hint-cell border-l">Feeds the Objections tab automatically</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 2: POSITIONING ============ -->
+        <div id="tab-positioning" class="tab-content space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-orange inline-block border border-dd-black"></span> Positioning</h2><span class="text-xs font-dmsans normal-case">the story + proof</span></div>
+
+                <div class="bg-[#FFF9FC] border-b border-dd-black p-4">
+                    <p class="text-xs font-inter font-bold uppercase tracking-wide mb-2">Positioning Statement (fill in the blanks)</p>
+                    <p class="text-sm font-dmsans leading-relaxed">
+                        We help
+                        <input data-k="ps_who" class="ws-inline min-w-[120px] inline-block px-1" placeholder="[who]">
+                        to
+                        <input data-k="ps_outcome" class="ws-inline min-w-[150px] inline-block px-1" placeholder="[outcome]">
+                        by
+                        <input data-k="ps_mechanism" class="ws-inline min-w-[150px] inline-block px-1" placeholder="[agent mechanism]">
+                        so they can
+                        <input data-k="ps_benefit" class="ws-inline min-w-[180px] inline-block px-1" placeholder="[biggest benefit]">.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-0">
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">3 Differentiators</div>
+                        <input data-k="diff_1" class="ws-calc-input border-t-0" placeholder="Differentiator 1">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r"></div>
+                        <input data-k="diff_2" class="ws-calc-input border-t-0" placeholder="Differentiator 2">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r"></div>
+                        <input data-k="diff_3" class="ws-calc-input border-t-0" placeholder="Differentiator 3">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Strongest Proof Point</div>
+                        <input data-k="proof" class="ws-calc-input" placeholder="e.g. Saved 1 HVAC owner 40 missed calls/mo → $112K">
+                        <div class="hint-cell border-l">The one case-study / number to lead with</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr]">
+                        <div class="label-cell border-r">Primary CTA</div>
+                        <input data-k="cta" class="ws-calc-input" placeholder="Book a free 14-day done-for-you trial">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 3: ROI MATH (LIVE) ============ -->
+        <div id="tab-roi" class="tab-content space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> ROI Math · Live Calculator</h2><span class="text-xs font-dmsans normal-case">type inputs → auto outputs</span></div>
+
+                <!-- INPUTS -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-b border-dd-black">
+                    <div class="border-b md:border-b-0 md:border-r border-dd-black">
+                        <div class="label-cell">Annual Revenue at Risk</div>
+                        <input id="roi_revenue" data-k="roi_revenue" class="ws-calc-input" type="number" placeholder="e.g. 300000">
+                        <div class="hint-cell">What a bad year costs (USD/yr)</div>
+                    </div>
+                    <div class="border-b md:border-b-0 md:border-r border-dd-black">
+                        <div class="label-cell">Manual Hours / Week</div>
+                        <input id="roi_hours" data-k="roi_hours" class="ws-calc-input" type="number" placeholder="e.g. 10">
+                        <div class="hint-cell">Weeks = task load the agent replaces</div>
+                    </div>
+                    <div class="border-b md:border-b-0 border-dd-black">
+                        <div class="label-cell">Loaded Hourly Cost</div>
+                        <input id="roi_cost" data-k="roi_cost" class="ws-calc-input" type="number" placeholder="e.g. 35">
+                        <div class="hint-cell">USD/hr incl. wages + overhead</div>
+                    </div>
+                    <div class="border-b md:border-r border-dd-black">
+                        <div class="label-cell">Hours Saved / Week</div>
+                        <input id="roi_saved" data-k="roi_saved" class="ws-calc-input" type="number" placeholder="e.g. 6">
+                        <div class="hint-cell">What the agent frees up</div>
+                    </div>
+                    <div class="border-b md:border-r border-dd-black">
+                        <div class="label-cell">Missed-Job Rate</div>
+                        <input id="roi_missrate" data-k="roi_missrate" class="ws-calc-input" type="number" placeholder="e.g. 3">
+                        <div class="hint-cell">% of jobs/leads lost when offline</div>
+                    </div>
+                    <div class="border-b border-dd-black">
+                        <div class="label-cell">$ Value per Missed Job</div>
+                        <input id="roi_missval" data-k="roi_missval" class="ws-calc-input" type="number" placeholder="e.g. 45">
+                        <div class="hint-cell">Avg. deal × jobs/week × 52</div>
+                    </div>
+                </div>
+
+                <!-- OUTPUTS -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-0 border-b border-dd-black">
+                    <div class="border-r border-b border-dd-black p-3 bg-white">
+                        <p class="text-[10px] font-inter font-bold uppercase tracking-widest text-gray-500">Annual $ Saved (labor)</p>
+                        <p id="out_saved" class="ws-calc-out text-lg mt-1">$0</p>
+                    </div>
+                    <div class="border-r border-b border-dd-black p-3 bg-white">
+                        <p class="text-[10px] font-inter font-bold uppercase tracking-widest text-gray-500">Missed-Job Savings / Yr</p>
+                        <p id="out_missed" class="ws-calc-out text-lg mt-1">$0</p>
+                    </div>
+                    <div class="border-r border-b border-dd-black p-3 bg-white">
+                        <p class="text-[10px] font-inter font-bold uppercase tracking-widest text-gray-500">Total Annual Value</p>
+                        <p id="out_total" class="ws-calc-out ws-calc-out-blue text-lg mt-1">$0</p>
+                    </div>
+                    <div class="border-b border-dd-black p-3 bg-white">
+                        <p class="text-[10px] font-inter font-bold uppercase tracking-widest text-gray-500">Value Ratio (3x target)</p>
+                        <p id="out_ratio" class="text-lg font-mono font-bold mt-1 text-gray-500">—</p>
+                        <div class="mt-1"><span id="out_check" class="badge badge-idle">SET A PRICE</span></div>
+                    </div>
+                </div>
+
+                <!-- PRICING INPUT + PAYBACK -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+                    <div class="border-t md:border-t-0 md:border-r border-dd-black">
+                        <div class="label-cell">Your Monthly Price</div>
+                        <input id="roi_price" data-k="roi_price" class="ws-calc-input" type="number" placeholder="e.g. 750">
+                        <div class="hint-cell">USD/month retainer</div>
+                    </div>
+                    <div class="border-t md:border-t-0 md:border-r border-dd-black">
+                        <p class="label-cell !border-t-0">Payback Period</p>
+                        <div class="ws-calc-out text-xl p-3"><span id="out_payback" class="font-mono font-bold">—</span><span class="text-xs text-gray-500 font-dmsans"> months</span></div>
+                    </div>
+                    <div class="border-t md:border-t-0 border-dd-black">
+                        <p class="label-cell !border-t-0">Headline for the Client</p>
+                        <div id="out_headline" class="p-3 text-sm font-dmsans italic text-gray-700">Add an annual price and ROI figures to generate your pitch line.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-dd-black text-white p-4 border border-dd-black shadow-brutal flex items-center gap-4">
+                <span class="badge bg-dd-orange text-black">Rule of thumb</span>
+                <p class="text-sm font-dmsans">If the agent saves the client <b class="text-dd-blue">$X</b>/yr and you charge <b class="text-dd-orange">$Y</b>/mo, the client needs a <b>3x+ value ratio</b> to say yes instantly without a pitch.</p>
+            </div>
+        </div>
+
+        <!-- ============ TAB 4: PRICING MENU ============ -->
+        <div id="tab-pricing" class="tab-content space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-orange inline-block border border-dd-black"></span> Pricing Menu · 3 Tiers</h2><span class="text-xs font-dmsans normal-case">setup fee + monthly (recommended for local biz)</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+                    <!-- Starter -->
+                    <div class="tier-card border-t-0 border-b-0 md:border-r">
+                        <div class="bg-[#FFF9FC] border-b border-dd-black p-3"><h3 class="font-inter font-bold uppercase tracking-wide text-sm">Starter</h3></div>
+                        <div class="p-3 space-y-2">
+                            <input data-k="p1_desc" placeholder="Description">
+                            <input data-k="p1_included" placeholder="What's included">
+                            <div class="flex gap-2"><input data-k="p1_monthly" placeholder="/mo" type="number"><input data-k="p1_setup" placeholder="setup" type="number"></div>
+                            <input data-k="p1_fit" placeholder="Best fit for">
+                        </div>
+                    </div>
+                    <!-- Core -->
+                    <div class="tier-card border-t-0 border-b-0 md:border-r">
+                        <div class="bg-dd-blue text-black border-b border-dd-black p-3"><h3 class="font-inter font-black uppercase tracking-wide text-sm">Core <span class="badge badge-idle !text-xs !py-0.5 !px-2 !my-1">RECOMMENDED</span></h3></div>
+                        <div class="p-3 space-y-2">
+                            <input data-k="p2_desc" placeholder="Description">
+                            <input data-k="p2_included" placeholder="What's included">
+                            <div class="flex gap-2"><input data-k="p2_monthly" placeholder="/mo" type="number"><input data-k="p2_setup" placeholder="setup" type="number"></div>
+                            <input data-k="p2_fit" placeholder="Best fit for">
+                        </div>
+                    </div>
+                    <!-- Premium -->
+                    <div class="tier-card border-t-0 border-b-0">
+                        <div class="bg-dd-orange text-black border-b border-dd-black p-3"><h3 class="font-inter font-black uppercase tracking-wide text-sm">Premium</h3></div>
+                        <div class="p-3 space-y-2">
+                            <input data-k="p3_desc" placeholder="Description">
+                            <input data-k="p3_included" placeholder="What's included">
+                            <div class="flex gap-2"><input data-k="p3_monthly" placeholder="/mo" type="number"><input data-k="p3_setup" placeholder="setup" type="number"></div>
+                            <input data-k="p3_fit" placeholder="Best fit for">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 5: OBJECTIONS ============ -->
+        <div id="tab-objections" class="tab-content space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-red inline-block border border-dd-black"></span> Objections &amp; Responses</h2><span class="text-xs font-dmsans normal-case">pre-filled from Offer tab</span></div>
+                <table class="w-full border-collapse text-left">
+                    <thead>
+                        <tr>
+                            <th class="bg-dd-orange text-black font-inter font-bold text-xs uppercase px-3 py-2 border border-dd-black w-1/4">Objection</th>
+                            <th class="bg-dd-orange text-black font-inter font-bold text-xs uppercase px-3 py-2 border border-dd-black w-1/4">Real Concern</th>
+                            <th class="bg-dd-orange text-black font-inter font-bold text-xs uppercase px-3 py-2 border border-dd-black w-1/4">Response (ROI-tied)</th>
+                            <th class="bg-dd-orange text-black font-inter font-bold text-xs uppercase px-3 py-2 border border-dd-black w-1/4">Proof Point</th>
+                        </tr>
+                    </thead>
+                    <tbody id="objections-body">
+                        <tr class="obj-row">
+                            <td class="border border-dd-black p-1"><input data-k="obj1" class="ws-calc-input" placeholder="Objection 1"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj1_c" class="ws-calc-input" placeholder="Concern"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj1_r" class="ws-calc-input" placeholder="Response"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj1_p" class="ws-calc-input" placeholder="Cite"></td>
+                        </tr>
+                        <tr class="obj-row">
+                            <td class="border border-dd-black p-1"><input data-k="obj2" class="ws-calc-input" placeholder="Objection 2"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj2_c" class="ws-calc-input" placeholder="Concern"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj2_r" class="ws-calc-input" placeholder="Response"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj2_p" class="ws-calc-input" placeholder="Cite"></td>
+                        </tr>
+                        <tr class="obj-row">
+                            <td class="border border-dd-black p-1"><input data-k="obj3" class="ws-calc-input" placeholder="Objection 3"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj3_c" class="ws-calc-input" placeholder="Concern"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj3_r" class="ws-calc-input" placeholder="Response"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj3_p" class="ws-calc-input" placeholder="Cite"></td>
+                        </tr>
+                        <tr class="obj-row">
+                            <td class="border border-dd-black p-1"><input data-k="obj4" class="ws-calc-input" placeholder="Objection 4"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj4_c" class="ws-calc-input" placeholder="Concern"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj4_r" class="ws-calc-input" placeholder="Response"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj4_p" class="ws-calc-input" placeholder="Cite"></td>
+                        </tr>
+                        <tr class="obj-row">
+                            <td class="border border-dd-black p-1"><input data-k="obj5" class="ws-calc-input" placeholder="Objection 5"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj5_c" class="ws-calc-input" placeholder="Concern"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj5_r" class="ws-calc-input" placeholder="Response"></td>
+                            <td class="border border-dd-black p-1"><input data-k="obj5_p" class="ws-calc-input" placeholder="Cite"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ TAB 6: GO-TO-MARKET ============ -->
+        <div id="tab-gtm" class="tab-content space-y-6">
+            <div class="bg-white border border-dd-black shadow-brutal overflow-hidden">
+                <div class="section-header"><h2><span class="w-3 h-3 bg-dd-blue inline-block border border-dd-black"></span> Go-to-Market</h2><span class="text-xs font-dmsans normal-case">where + first moves</span></div>
+                <div class="grid grid-cols-1 gap-0">
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Where These Clients Sit</div>
+                        <input data-k="gtm_where" class="ws-calc-input" placeholder="Forums, Google, referrals, chamber, niche communities">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Done-For-You Trial Offer</div>
+                        <input data-k="gtm_trial" class="ws-calc-input" placeholder="e.g. 1 free week of missed-call coverage">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Outreach Action 1</div>
+                        <input data-k="gtm_a1" class="ws-calc-input" placeholder="Specific first move">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] border-b border-dd-black">
+                        <div class="label-cell border-r">Outreach Action 2</div>
+                        <input data-k="gtm_a2" class="ws-calc-input" placeholder="Specific second move">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr]">
+                        <div class="label-cell border-r">Outreach Action 3</div>
+                        <input data-k="gtm_a3" class="ws-calc-input" placeholder="Specific third move">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-xs font-dmsans text-gray-500 py-4">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> · AI Agent Pricing &amp; Positioning Worksheet · blank reusable template</footer>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'dd_ai_agent_pricing_ws_v1';
+
+        // Inline input styling (positioning statement)
+        document.querySelectorAll('input').forEach(i => {
+            if (i.classList.contains('ws-inline')) {
+                i.style.cssText = "border:1px solid #111111;border-radius:0pxpx;background:#FFF0DE;font-family:''DM Sans', sans-serif', sans-serif;font-weight:700;font-size:0.85rem;";
+            }
+        });
+
+        const usd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+        const num = id => { const v = document.getElementById(id); return v ? (parseFloat(v.value)||0) : 0; };
+
+        function updateROI() {
+            const hours = num('roi_hours');
+            const cost = num('roi_cost');
+            const savedHrs = num('roi_saved');
+            const missRate = num('roi_missrate');
+            const missVal = num('roi_missval');
+            const price = num('roi_price');
+
+            const annualSaved = savedHrs * 52 * cost;                 // labor time freed
+            const missedJobs = missRate / 100;                          // fraction
+            const jobsPerWeek = missVal > 0 & hours > 0 ? hours : 0;
+            const annualMissed = missedJobs * missVal * 52 * Math.max(1, (jobsPerWeek||0)||0); // heuristic
+            const total = annualSaved + annualMissed;
+
+            document.getElementById('out_saved').textContent = usd(annualSaved);
+            document.getElementById('out_missed').textContent = usd(annualMissed);
+            document.getElementById('out_total').textContent = usd(total);
+
+            const monthlyValue = total / 12;
+            const ratioEl = document.getElementById('out_ratio');
+            const checkEl = document.getElementById('out_check');
+            const paybackEl = document.getElementById('out_payback');
+            const headlineEl = document.getElementById('out_headline');
+
+            if (price > 0) {
+                const ratio = monthlyValue / price;
+                ratioEl.textContent = ratio.toFixed(1) + 'x';
+                ratioEl.className = 'text-lg font-mono font-bold mt-1 ' + (ratio >= 3 ? 'text-dd-blue' : 'text-dd-red');
+                if (ratio >= 3) {
+                    checkEl.textContent = 'PASS 3x+ VALUE';
+                    checkEl.className = 'badge badge-pass';
+                } else {
+                    checkEl.textContent = 'BELOW 3x';
+                    checkEl.className = 'badge badge-fail';
+                }
+                paybackEl.textContent = total > 0 ? (price / (total/12) * 1).toFixed(1) : '—';
+                headlineEl.textContent = `“For ${usd(price)}/mo you save ${usd(total)}/yr — that's ${ratio.toFixed(1)}x your investment, paid back in ${paybackEl.textContent} months.”`;
+            } else {
+                ratioEl.textContent = '—';
+                ratioEl.className = 'text-lg font-mono font-bold mt-1 text-gray-500';
+                checkEl.textContent = 'SET A PRICE';
+                checkEl.className = 'badge badge-idle';
+                paybackEl.textContent = '—';
+                headlineEl.textContent = 'Add an annual price and ROI figures to generate your pitch line.';
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.ws-tab').forEach(btn => btn.classList.add('bg-white','text-dd-text'));
+            document.getElementById(tabId).classList.add('active');
+            const active = document.getElementById('btn-' + tabId);
+            active.classList.remove('bg-white','text-dd-text');
+            active.classList.add('bg-dd-orange','text-black');
+        }
+
+        function showToast(title, msg) {
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast').classList.remove('hidden');
+            setTimeout(() => document.getElementById('toast').classList.add('hidden'), 2600);
+        }
+
+        function saveState() {
+            const data = {};
+            document.querySelectorAll('input[data-k]').forEach(el => { data[el.dataset.k] = el.value; });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            showToast('SAVED', 'Worksheet state saved to this browser.');
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            try {
+                const data = JSON.parse(raw);
+                document.querySelectorAll('input[data-k]').forEach(el => {
+                    if (data[el.dataset.k] !== undefined) el.value = data[el.dataset.k];
+                });
+                // sync objection feed
+                syncObjections();
+            } catch(e){}
+        }
+
+        function resetState() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.querySelectorAll('input[data-k]').forEach(el => el.value = '');
+            updateROI();
+            showToast('RESET', 'Cleared back to a blank template.');
+        }
+
+        // Feed Offer-tab objections into the Objections tab rows 1-3
+        function syncObjections() {
+            const src = document.querySelector('input[data-k="objections"]');
+            if (!src) return;
+            const parts = src.value.split(/[123][\)\.]/).map(s => s.trim()).filter(Boolean);
+            const keys = ['obj1','obj2','obj3'];
+            parts.forEach((p, i) => {
+                const el = document.querySelector('input[data-k="'+keys[i]+'"]');
+                if (el & !el.dataset.edited & p) el.value = p;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#tab-roi .ws-calc-input').forEach(i => i.addEventListener('input', updateROI));
+            document.querySelector('input[data-k="objections"]')?.addEventListener('input', syncObjections);
+            document.querySelectorAll('#objections-body input').forEach(i => { i.addEventListener('focus', function(){ this.dataset.edited = '1'; }); });
+            loadState();
+            updateROI();
+        });
+    </script>
+</body>
+</html>

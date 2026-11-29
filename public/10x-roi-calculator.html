@@ -1,191 +1,386 @@
+/* DD-MIGRATED:1.0.0 */
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>10x ROI Calculator &mdash; DigitallyDefined</title>
+<title>10x ROI Calculator &mdash; DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-body{min-height:100dvh;font-family:'DM Sans',sans-serif;font-size:16px;background:#FFFCF9;color:#111111}
+body{min-height:100dvh;font-family:''DM Sans', sans-serif', sans-serif;font-size:16px;background:#FFF9FC;color:#111111}
 :root{
-  --or:#F18B25;--bl:#47B7D4;--rd:#8B1A0A;
-  --dk:#111111;--bdr:1px solid #111111;--sh:none
+  --or:#F18B25;--bl:#47B7D4;--rd:#C20F0A;
+  --dk:#111111;--bdr: #111111;--sh:none
 }
 .wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 4rem}
 /* NAV */
 /* Unified nav — matches DD shell nav markup */
-nav{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--bdr);padding-bottom:1.5rem;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
-.dd-privacy{margin-top:.5rem;width:100%;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;text-align:center}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom: 1px solid var(--bdr);padding-bottom:1.5rem;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.dd-privacy{margin-top:.5rem;width:100%;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F5F5F;text-align:center}
 .dd-logo{display:flex;align-items:center;gap:.6rem}
-.dd-logo-name{font-family:'Inter',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.04em;line-height:1;border:var(--bdr);background:#FFFCF9;padding:.5rem .75rem}
+.dd-logo-name{font-family:'Inter', sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.04em;line-height:1;border: 1px solid var(--bdr);background:#FFF9FC;padding:.5rem .75rem}
 .dd-logo-name em{color:var(--or);font-style:italic}
-.dd-logo-sub{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6B7280;margin-top:2px}
-.dd-badge{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:var(--bdr);background:#fff;padding:.35rem .75rem}
+.dd-logo-sub{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5F5F5F;margin-top:2px}
+.dd-badge{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border: 1px solid var(--bdr);background:#fff;padding:.35rem .75rem}
 /* HERO */
 .hero{text-align:center;margin-bottom:3rem}
-.hero h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.03em;text-transform:uppercase;line-height:1;color:var(--dk)}
+.hero h1{font-family:'Inter', sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.03em;text-transform:uppercase;line-height:1;color:var(--dk)}
 .hero h1 span{color:var(--or)}
 .hero-sub{font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--bl);margin-top:.75rem}
-.hero-privacy{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;margin-top:.5rem}
+.hero-privacy{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F5F5F;margin-top:.5rem}
 /* ORIENTATION */
-.orient{border-left:2px solid var(--or);padding:.75rem 1.25rem;background:#fff;margin-bottom:2rem}
+.orient{border-left: 1px solid var(--or);padding:.75rem 1.25rem;background:#fff;margin-bottom:2rem}
 .orient p{font-size:.85rem;font-weight:500;color:var(--dk);line-height:1.6;max-width:600px}
 /* GRID */
 .grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 /* CARD */
-.card{background:#fff;border:var(--bdr);padding:1.75rem}
-.ch{display:flex;align-items:center;gap:.5rem;border-bottom:var(--bdr);padding-bottom:1rem;margin-bottom:1.75rem}
-.ch h2{font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dk)}
+.card{background:#fff;border: 1px solid var(--bdr);padding:1.75rem}
+.ch{display:flex;align-items:center;gap:.5rem;border-bottom: 1px solid var(--bdr);padding-bottom:1rem;margin-bottom:1.75rem}
+.ch h2{font-family:'Inter', sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dk)}
 /* INPUTS */
 .ig{margin-bottom:2rem}
 .ig:last-child{margin-bottom:0}
 .il{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dk);margin-bottom:.6rem}
 .vo{color:var(--or);font-weight:700}.vb{color:var(--bl);font-weight:700}.vr{color:var(--rd);font-weight:700}
-input[type=text]{width:100%;padding:.6rem .75rem;border:var(--bdr);background:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--dk);outline:none}
+input[type=text]{width:100%;padding:.6rem .75rem;border: 1px solid var(--bdr);background:#fff;font-family:''DM Sans', sans-serif', sans-serif;font-size:.95rem;font-weight:700;color:var(--dk);outline:none}
 input[type=text]:focus{outline:1px solid var(--or);outline-offset:2px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border:var(--bdr);background:#F3F4F6;cursor:pointer;outline:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border: 1px solid var(--bdr);background:#FFFAF5;cursor:pointer;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:1px solid #111;background:var(--or);cursor:pointer}
 input[type=range].br::-webkit-slider-thumb{background:var(--bl)}
 input[type=range].rr::-webkit-slider-thumb{background:var(--rd)}
 /* RIGHT */
 .rc{display:flex;flex-direction:column;gap:1.5rem}
 /* REVENUE */
-.rev{background:var(--dk);color:#fff;border:var(--bdr);padding:2rem;position:relative;overflow:hidden}
+.rev{background:var(--dk);color:#fff;border: 1px solid var(--bdr);padding:2rem;position:relative;overflow:hidden}
 .rev .bgi{position:absolute;top:50%;right:1.5rem;transform:translateY(-50%);opacity:.08;pointer-events:none}
-.rev .lbl{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9CA3AF;margin-bottom:.5rem}
-.rev .amt{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(3rem,8vw,5rem);line-height:1;color:#fff}
-.rev .sub{font-size:.9rem;color:#9CA3AF;border-top:1px solid #374151;padding-top:1rem;margin-top:1rem;font-style:italic}
+.rev .lbl{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#B8B8B8;margin-bottom:.5rem}
+.rev .amt{font-family:'Inter', sans-serif;font-weight:800;font-size:clamp(3rem,8vw,5rem);line-height:1;color:#fff}
+.rev .sub{font-size:.9rem;color:#B8B8B8;border-top:1px solid #5F5F5F;padding-top:1rem;margin-top:1rem;font-style:italic}
 .rev .sub strong{color:#fff;font-style:normal;text-decoration:underline;text-decoration-color:var(--or)}
 /* DUAL */
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 @media(max-width:600px){.dg{grid-template-columns:1fr}}
-.mc{background:#fff;border:var(--bdr);padding:1.5rem}
+.mc{background:#fff;border: 1px solid var(--bdr);padding:1.5rem}
 .mc.oc{background:var(--or)}
-.mh{display:flex;align-items:center;gap:.5rem;border-bottom:var(--bdr);padding-bottom:.6rem;margin-bottom:1rem}
+.mh{display:flex;align-items:center;gap:.5rem;border-bottom: 1px solid var(--bdr);padding-bottom:.6rem;margin-bottom:1rem}
 .mt{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dk)}
-.ma{font-family:'Inter',sans-serif;font-weight:800;font-size:2.5rem;line-height:1;color:var(--dk)}
+.ma{font-family:'Inter', sans-serif;font-weight:800;font-size:2.5rem;line-height:1;color:var(--dk)}
 .ma span{font-size:1rem;font-weight:400}
 /* VULN */
-.vc{background:#fff;border:var(--bdr);padding:1.5rem}
-.vh{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--bdr);padding-bottom:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem}
+.vc{background:#fff;border: 1px solid var(--bdr);padding:1.5rem}
+.vh{display:flex;justify-content:space-between;align-items:center;border-bottom: 1px solid var(--bdr);padding-bottom:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem}
 .vhl{display:flex;align-items:center;gap:.5rem}
 .vhl h3{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dk)}
-.vtag{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:var(--bdr);background:#fff;color:var(--rd);padding:.25rem .6rem}
+.vtag{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border: 1px solid var(--bdr);background:#fff;color:var(--rd);padding:.25rem .6rem}
 .vc p{font-size:.9rem;font-weight:500;color:var(--dk);margin-bottom:.75rem;max-width:100%}
-.stk{font-family:'Inter',sans-serif;font-weight:800;font-size:2rem;color:#9CA3AF;text-decoration:line-through;display:inline-block}
+.stk{font-family:'Inter', sans-serif;font-weight:800;font-size:2rem;color:#5F5F5F;text-decoration:line-through;display:inline-block}
 .plus{font-size:1.1rem;font-weight:700;text-transform:uppercase;color:var(--rd);margin-left:.75rem}
 .sav{font-size:.9rem;font-weight:500;color:var(--dk);margin-top:.75rem;max-width:100%}
 .sav strong{font-weight:700;text-decoration:underline}
 /* PITCH */
-.pc{background:#F9FAFB;border:var(--bdr);padding:1.5rem}
-.ph{display:flex;align-items:center;gap:.5rem;border-bottom:var(--bdr);padding-bottom:.75rem;margin-bottom:1.25rem}
+.pc{background:#FFFAF5;border: 1px solid var(--bdr);padding:1.5rem}
+.ph{display:flex;align-items:center;gap:.5rem;border-bottom: 1px solid var(--bdr);padding-bottom:.75rem;margin-bottom:1.25rem}
 .ph h3{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dk)}
-.ps{background:#fff;border:var(--bdr);padding:1.5rem;font-size:.95rem;line-height:1.75;color:var(--dk);font-weight:500}
+.ps{background:#fff;border: 1px solid var(--bdr);padding:1.5rem;font-size:.95rem;line-height:1.75;color:var(--dk);font-weight:500}
 .ps p{margin-bottom:1rem;max-width:100%}
 .ps p:last-child{margin-bottom:0}
 .hl{font-style:italic;font-weight:700;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px}
 .no{color:var(--or);font-weight:700}
 .nb{font-size:1.2rem;font-weight:800}
 .nu{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-.ps-intro{font-size:.85rem;font-weight:500;color:#4B5563;margin:-.5rem 0 1rem;line-height:1.6}
+.ps-intro{font-size:.85rem;font-weight:500;color:#5F5F5F;margin:-.5rem 0 1rem;line-height:1.6}
 .ps-lease{font-size:.9rem;font-weight:500;color:var(--dk);margin-top:.5rem;max-width:100%}
 .ps-lease strong{font-weight:800;color:var(--or)}
 /* GATE OVERLAY */
 #dd-gate{position:fixed;inset:0;background:rgba(17,17,17,.85);display:flex;align-items:center;justify-content:center;padding:1.5rem;z-index:1000}
 .gate-inner{max-width:520px;background:#fff;border:1px solid var(--dk);padding:2.5rem;text-align:center}
 .gate-inner .logo{margin-bottom:1.5rem}
-.gate-inner h2{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;color:var(--dk);letter-spacing:-.02em;margin-bottom:.75rem}
+.gate-inner h2{font-family:'Inter', sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;color:var(--dk);letter-spacing:-.02em;margin-bottom:.75rem}
 .gate-inner h2 span{color:var(--or)}
 .gate-sub{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bl);margin-bottom:.75rem}
 .gate-why{font-size:.9rem;font-weight:500;color:var(--dk);margin-bottom:1.5rem;line-height:1.6}
-.gate-privacy{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;margin-top:1.5rem}
-.cta{margin-top:3rem;border:var(--bdr);background:var(--dk);padding:2.5rem;text-align:center}
-.cta h2{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;color:#fff;letter-spacing:-.02em;margin-bottom:.75rem}
+.gate-privacy{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F5F5F;margin-top:1.5rem}
+.cta{margin-top:3rem;border: 1px solid var(--bdr);background:var(--dk);padding:2.5rem;text-align:center}
+.cta h2{font-family:'Inter', sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;color:#fff;letter-spacing:-.02em;margin-bottom:.75rem}
 .cta h2 span{color:var(--or)}
-.cta p{color:#9CA3AF;font-size:.95rem;margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto}
-.btn{display:inline-block;font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #fff;color:var(--dk);background:var(--or);padding:1rem 1.5rem;text-decoration:none;transition:all .2s}
+.cta p{color:#B8B8B8;font-size:.95rem;margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;font-family:'Inter', sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #fff;color:var(--dk);background:var(--or);padding:1rem 1.5rem;text-decoration:none;transition:all .2s}
 .btn:hover{background:#fff;color:var(--dk)}
-.btn.gh{background:transparent;color:#fff;border-color:#4B5563}
-.btn.gh:hover{background:#374151;border-color:#374151}
-footer{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#9CA3AF;padding:2rem 1rem 1rem;border-top:1px solid #E5E7EB;margin-top:3rem}
+.btn.gh{background:transparent;color:#fff;border-color:#5F5F5F}
+.btn.gh:hover{background:#111111;border-color:#5F5F5F}
+footer{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#5F5F5F;padding:2rem 1rem 1rem;border-top:1px solid #111111;margin-top:3rem}
 footer a{color:var(--or);text-decoration:none}
+
+/* Hide duplicate logo instances inside page layout (leaving only the top-left brandbar logo active) */
+.dd-logo, .logo, [class*='dd-logo']:not(.dd-brandmark) { display: none !important; }
 </style>
 
-<!-- DigitallyDefined Canonical Fonts -->
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Canonical Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- DigitallyDefined Brand Standards (Strict 0px Soft-Brutalism) -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Standards (Strict 0px Soft-Brutalism) -->
 <style id="dd-brand-standard">
-  :root {
-    --bg: #FFFCF9 !important;
-    --dd-bg: #FFFCF9 !important;
-    --card: #FFFFFF !important;
-    --dd-card: #FFFFFF !important;
-    --panel: #FFFAF5 !important;
-    --dd-panel: #FFFAF5 !important;
-    --text: #111111 !important;
-    --dd-text: #111111 !important;
-    --ink: #111111 !important;
-    --muted: #5F5F5F !important;
-    --dd-muted: #5F5F5F !important;
-    --border: 1px solid #111111 !important;
-    --dd-border: 1px solid #111111 !important;
-    --line: #111111 !important;
-    --or: #F18B25 !important;
-    --orange: #F18B25 !important;
-    --dd-orange: #F18B25 !important;
-    --bl: #47B7D4 !important;
-    --aqua: #47B7D4 !important;
-    --dd-aqua: #47B7D4 !important;
-    --rd: #8B1A0A !important;
-    --red: #8B1A0A !important;
-    --dd-red: #8B1A0A !important;
-    --dd-frame: #111111 !important;
-  }
+/* ============================================================================
+   DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> — Official Brand Standard v2.0
+   Source of truth for every digital product. See brand/README.md.
+   Inlined into each product's <style id="dd-brand-standard"> by
+   scripts/apply_brand.py — do not hand-edit the copies.
 
-  /* Strict Brand Reset: zero border radius on all elements */
-  *, *::before, *::after {
-    border-radius: 0px !important;
-  }
+   Spec (from the official brand file):
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 1px solid #111111 frame on every card, button, badge, input
+     • rounded-none: 0px radius everywhere
+     • flat: no box-shadows, no gradients-as-decoration
+     • Inter 900 italic "DEFINED." logotype beside upright "DIGITALLY"
+     • Inter for headings / UI / buttons, DM Sans for body copy
+     • Outcome-first, non-technical, Gen X voice
+   ========================================================================= */
 
-  body {
-    background-color: #FFFCF9 !important;
-    color: #111111 !important;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    -webkit-font-smoothing: antialiased !important;
-  }
+:root {
+  /* ── 1. Brand roles ─────────────────────────────────────────────────── */
+  --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
+  --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
+  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    color: #111111 !important;
-    letter-spacing: -0.025em !important;
-  }
+  /* ── 2. Surfaces ────────────────────────────────────────────────────── */
+  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-card:           #FFFFFF !important;  /* card / panel face */
+  --dd-panel:          #FFFAF5 !important;  /* inset well */
+  --dd-dark:           #111111 !important;  /* brutal-dark block */
+  --dd-accent-surface: #FFFC97 !important;  /* brand banner strip */
 
-  .mono, code, pre, .dd-badge, .badge, .tag {
-    font-family: 'JetBrains Mono', monospace !important;
-  }
+  /* Derived washes — tints of the 3 roles, no new hues introduced */
+  --dd-wash-orange: #FFF0DE !important;
+  --dd-wash-blue:   #E6F5F9 !important;
+  --dd-wash-red:    #FBEAEA !important;
 
-  input:focus, select:focus, textarea:focus, button:focus {
-    outline: 2px solid #F18B25 !important;
-    outline-offset: 1px !important;
-  }
+  /* ── 3. Ink & line ──────────────────────────────────────────────────── */
+  --dd-ink:   #111111 !important;
+  --dd-muted: #5F5F5F !important;
+  --dd-line:  #111111 !important;
+  --dd-bdr:   #111111 !important;   /* colour only — pair with `1px solid` */
+
+  /* ── 4. Structure: always square, always flat ───────────────────────── */
+  --dd-radius: 0px !important;
+  --dd-shadow: none !important;
+
+  /* ── 5. Type ────────────────────────────────────────────────────────── */
+  --dd-font-head: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  --dd-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+
+  /* ── 6. Legacy aliases ──────────────────────────────────────────────────
+     Every variable name used across the catalogue, pointing at the token
+     it should have been. Colour tokens only — structural vars are colours,
+     and every `border:` declaration is rewritten to `1px solid var(...)`
+     so the shorthand can never resolve to an invalid value.              */
+  --bg: var(--dd-bg) !important;
+  --cream-bg: var(--dd-bg) !important;
+  --cream: var(--dd-bg) !important;
+  --card-bg: var(--dd-card) !important;
+  --card: var(--dd-card) !important;
+  --dd-card-bg: var(--dd-card) !important;
+  --pure-white: #FFFFFF !important;
+  --white: #FFFFFF !important;
+  --dd-white: #FFFFFF !important;
+  --panel: var(--dd-panel) !important;
+  --light-gray: var(--dd-panel) !important;
+
+  --text: var(--dd-ink) !important;
+  --dd-text: var(--dd-ink) !important;
+  --ink: var(--dd-ink) !important;
+  --dk: var(--dd-ink) !important;
+  --black: var(--dd-ink) !important;
+  --dark-grey: var(--dd-ink) !important;
+  --medium-grey: var(--dd-muted) !important;
+  --muted: var(--dd-muted) !important;
+
+  --border: var(--dd-line) !important;
+  --dd-border: var(--dd-line) !important;
+  --bdr: var(--dd-line) !important;
+  --line: var(--dd-line) !important;
+  --frame: var(--dd-line) !important;
+  --dd-frame: var(--dd-line) !important;
+  --dd-frame-sm: var(--dd-line) !important;
+  --black-border: var(--dd-line) !important;
+  --border-gray: var(--dd-line) !important;
+
+  --or: var(--dd-orange) !important;
+  --orange: var(--dd-orange) !important;
+  --orange-highlight: var(--dd-orange) !important;
+  --accent: var(--dd-orange) !important;
+  --primary: var(--dd-orange) !important;
+
+  --bl: var(--dd-blue) !important;
+  --aqua: var(--dd-blue) !important;
+  --dd-aqua: var(--dd-blue) !important;
+  --aqua-blue: var(--dd-blue) !important;
+  --secondary: var(--dd-blue) !important;
+  --dd-accent-primary: var(--dd-orange) !important;
+  --dd-accent-secondary: var(--dd-blue) !important;
+
+  --rd: var(--dd-red) !important;
+  --red: var(--dd-red) !important;
+  --deep-red-warning: var(--dd-red) !important;
+  --tertiary: var(--dd-red) !important;
+  --dd-accent-tertiary: var(--dd-red) !important;
+
+  --dark: var(--dd-dark) !important;
+
+  --font-head: var(--dd-font-head) !important;
+  --font-body: var(--dd-font-body) !important;
+  --font-sans: var(--dd-font-body) !important;
+  --font-mono: var(--dd-font-head) !important;
+}
+
+/* ── Flat + square: the two non-negotiable brutalist rules ─────────────── */
+*,
+*::before,
+*::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+
+/* ── Type system ───────────────────────────────────────────────────────── */
+body {
+  background-color: var(--dd-bg) !important;
+  color: var(--dd-ink) !important;
+  font-family: var(--dd-font-body) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, h2, h3, h4, h5, h6, .dd-h {
+  font-family: var(--dd-font-head) !important;
+  color: var(--dd-ink) !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, h2, h3 { font-weight: 900 !important; }
+h4, h5, h6 { font-weight: 800 !important; }
+
+/* Body copy stays DM Sans — inputs included, so nothing falls back to Arial */
+p, li, td, dd, dt, blockquote, figcaption,
+input, select, textarea, optgroup, option {
+  font-family: var(--dd-font-body);
+}
+
+/* Action controls are Inter, 800 — per spec */
+button,
+.btn,
+.cta,
+.dd-btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Third typefaces retired: Inter covers metric / label duty */
+code, pre, kbd, samp,
+.mono, .font-mono, .dd-badge, .badge, .tag, .eyebrow {
+  font-family: var(--dd-font-head) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── 1px frame for every Tailwind border-width utility ─────────────────── */
+.border-2, .border-4, .border-8 { border-width: 1px !important; }
+.border-t-2, .border-t-4 { border-top-width: 1px !important; }
+.border-b-2, .border-b-4 { border-bottom-width: 1px !important; }
+.border-l-2, .border-l-4 { border-left-width: 1px !important; }
+.border-r-2, .border-r-4 { border-right-width: 1px !important; }
+.border-x-2, .border-x-4 { border-left-width: 1px !important; border-right-width: 1px !important; }
+.border-y-2, .border-y-4 { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* ── Focus state: brand orange, always visible (shadows are gone) ─────── */
+:focus-visible,
+input:focus, select:focus, textarea:focus, button:focus, a:focus {
+  outline: 2px solid var(--dd-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Official brand bar ───────────────────────────────────────────────── */
+.dd-brandbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: var(--dd-card) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dd-line) !important;
+  font-family: var(--dd-font-head) !important;
+}
+
+.dd-brandmark {
+  display: inline-block;
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  text-decoration: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange);
+}
+
+.dd-brandbar-label {
+  font-family: var(--dd-font-head) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dd-muted);
+  text-align: right;
+}
+
+/* Existing in-page logo slots are upgraded to the official lockup */
+.dd-logo-name,
+.logo-text {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.dd-logo-name em,
+.logo-text em {
+  font-style: italic !important;
+  color: var(--dd-orange) !important;
+}
+
+@media print {
+  .dd-brandbar { display: none !important; }
+}
+
 </style>
   <style>
-/* ===== DigitallyDefined Brand Compliance Sweep - Flat Soft Brutalism ===== */
+/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
 *, *::before, *::after {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background-image: none !important;
+  border-radius:0pxpx !important;
+  box-shadow:none;
 }
+[style] { box-shadow:none}
   </style>
 </head>
 <body>
+<header class="dd-brandbar" role="banner"><a href="https://dashboard.digitallydefined.agency" class="dd-brandmark" style="border: 1px solid #111111; padding: 6px 10px; background: #FFFFFF; display: inline-block; text-decoration: none;">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a><span class="dd-brandbar-label">DIGITAL PRODUCT SUITE</span></header>
+
+
 
 <script>
 // ============================================
@@ -210,7 +405,7 @@ footer a{color:var(--or);text-decoration:none}
     
     // Redirect URLs
     salesPage: 'https://francescaonline.gumroad.com/l/digital-business-os',
-    fallbackPage: 'https://digitallydefined.store',
+    fallbackPage: 'https://DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>.store',
     
     // Storage key for saving tokens
     storageKey: 'dd_calculator_access'
@@ -227,7 +422,7 @@ footer a{color:var(--or);text-decoration:none}
 
   function getTokenFromHash() {
     const hash = window.location.hash.substring(1);
-    if (hash && hash.startsWith('access=')) {
+    if (hash & hash.startsWith('access=')) {
       return hash.substring(7);
     }
     return null;
@@ -306,7 +501,7 @@ footer a{color:var(--or);text-decoration:none}
 
   // Token is valid - allow access
   // Optionally clean the URL to hide the token
-  if (urlToken && window.history && window.history.replaceState) {
+  if (urlToken & window.history & window.history.replaceState) {
     window.history.replaceState({}, document.title, window.location.pathname);
   }
 
@@ -316,7 +511,6 @@ footer a{color:var(--or);text-decoration:none}
     overlay.id = 'dd-gate';
     overlay.innerHTML = `
       <div class="gate-inner">
-        <!-- duplicate logo removed for brand compliance -->
         <h2>10X ROI <span>Calculator</span></h2>
         <p class="gate-sub">This calculator shows you the monthly yield of a digital property in 30 seconds — no sign-up, no tracking.</p>
         <p class="gate-why">Full access unlocks the complete yield model. Get it on Gumroad and bring this calculator back with your token.</p>
@@ -334,12 +528,6 @@ footer a{color:var(--or);text-decoration:none}
 <div class="wrap">
 
 <nav>
-  <div class="dd-logo">
-    <div>
-      <div class="dd-logo-name">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></div>
-      <div class="dd-logo-sub">For Gen X Women Reinventing Themselves, Digitally</div>
-    </div>
-  </div>
   <span class="dd-badge">10x ROI Calculator</span>
   <div class="dd-privacy">Your inputs stay on this device. No sign-up. No tracking.</div>
 </nav>
@@ -362,7 +550,7 @@ footer a{color:var(--or);text-decoration:none}
         <h2>Asset Metrics</h2>
       </div>
       <div class="ig">
-        <div class="il"><span>&#127968; Property Name</span></div>
+        <div class="il"><span>&#47B7D4; Property Name</span></div>
         <input type="text" id="pn" value="Main Street Plumbing" placeholder="e.g. Phoenix Roofing"/>
       </div>
       <div class="ig">
@@ -399,7 +587,7 @@ footer a{color:var(--or);text-decoration:none}
           <span class="mt">Equity Cap (10%)</span>
         </div>
         <div class="ma" id="mr">$2,700<span>/mo</span></div>
-        <p style="font-size:.8rem;color:#4B5563;margin-top:.75rem">Market standard for managed lead acquisition.</p>
+        <p style="font-size:.8rem;color:#5F5F5F;margin-top:.75rem">Market standard for managed lead acquisition.</p>
       </div>
       <div class="mc oc">
         <div class="mh">
@@ -414,7 +602,7 @@ footer a{color:var(--or);text-decoration:none}
     <div class="vc">
       <div class="vh">
         <div class="vhl">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B1A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C20F0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <h3>Your Competitive Edge vs. Paid Ads</h3>
         </div>
         <span class="vtag">PPC Comparison</span>
@@ -432,7 +620,7 @@ footer a{color:var(--or);text-decoration:none}
       <p class="ps-intro">Copy this. Send it to the business owner. The bracketed parts update live as you slide.</p>
       <div class="ps">
         <p>"Hey [Name], I'm auditing the traffic for my digital property, <span class="hl" id="p1">Main Street Plumbing</span>."</p>
-        <p>"Last month, this asset delivered <span class="no" id="p2">45 exclusive calls</span> directly to your phone. You've heard the DigitallyDefined watermark on every single one of them."</p>
+        <p>"Last month, this asset delivered <span class="no" id="p2">45 exclusive calls</span> directly to your phone. You've heard the DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> watermark on every single one of them."</p>
         <p>"Even if your team only converts <strong id="p3">40%</strong> of those, that's <span class="nb" id="p4">$27,000</span> in gross revenue generated by my property."</p>
         <p>"To buy this same traffic from Google, you'd burn <strong id="p5">$2,925</strong> plus agency fees. I'm not a marketing agency&mdash;I'm a landlord. I'm leasing this exclusive territory to you, guaranteed."</p>
         <p>"Does it make sense to secure this asset now, or should I release the lease to someone else?"</p>
@@ -450,7 +638,7 @@ footer a{color:var(--or);text-decoration:none}
 </div>
 
 </div>
-<footer>&copy; 2026 <a href="https://digitallydefined.store" target="_blank" rel="noopener noreferrer">DigitallyDefined</a> &mdash; Digital Real Estate Group &mdash; All Rights Reserved</footer>
+<footer>&copy; 2026 <a href="https://DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>.store" target="_blank" rel="noopener noreferrer">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a> &mdash; Digital Real Estate Group &mdash; All Rights Reserved</footer>
 
 <script>
 const f=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);

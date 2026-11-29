@@ -1,0 +1,1270 @@
+/* DD-MIGRATED:1.0.0 */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Empire Blueprint | DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFF9FC;
+            --text: #111111;
+            --frame: #111111;
+            --primary: #F18B25;
+            --secondary: #47B7D4;
+            --tertiary: #C20F0A;
+            --light-gray: #FFFAF5;
+            --border-gray: #111111;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius:0pxpx !important;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        .dd-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--frame);
+            color: #FFFFFF;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        .dd-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dd-logo {
+            font-family:'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .dd-logo .dd-logo-italic {
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        .dd-nav-cta {
+            background: var(--secondary);
+            color: var(--frame);
+            padding: 0.5rem 1.5rem;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--secondary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* --- LAYOUT --- */
+        .dd-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .dd-section {
+            margin-bottom: 5rem;
+            padding-top: 2rem;
+        }
+
+        .dd-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .dd-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .dd-grid-2, .dd-grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .dd-page {
+                padding: 0 1rem;
+            }
+        }
+
+        /* --- CARD --- */
+        .dd-card {
+            background: #FFFFFF;
+            border: 1px solid var(--frame);
+            padding: 2.5rem;
+        }
+
+        .dd-card h1, .dd-card h2, .dd-card h3, .dd-card h4 {
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--frame);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .dd-card h1 { font-size: 3rem; }
+        .dd-card h2 { font-size: 2.25rem; }
+        .dd-card h3 { font-size: 1.5rem; }
+        .dd-card h4 { font-size: 1.125rem; }
+
+        .dd-card p {
+            margin-bottom: 1rem;
+        }
+
+        /* --- HERO --- */
+        .dd-hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .dd-hero-badge {
+            display: inline-block;
+            background: var(--tertiary);
+            color: #FFFFFF;
+            padding: 0.5rem 1.5rem;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .dd-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .dd-hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .dd-hero-description {
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            color: var(--text);
+        }
+
+        /* --- PRODUCT MOCKUP --- */
+        .dd-product-showcase {
+            margin: 3rem 0;
+        }
+
+        .dd-product-mockup {
+            background: linear-var(--dd-orange) 0%, #111111 100%);
+            border: 1px solid var(--frame);
+            padding: 3rem;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dd-product-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-var(--dd-orange), var(--secondary), var(--tertiary));
+        }
+
+        .dd-product-mockup h3 {
+            color: #FFFFFF;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .dd-product-mockup p {
+            color: #5F5F5F;
+            font-size: 1rem;
+        }
+
+        .dd-product-tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--frame);
+            padding: 0.25rem 0.75rem;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        /* --- TAG --- */
+        .dd-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--frame);
+            padding: 0.25rem 0.75rem;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .dd-tag-secondary {
+            background: var(--secondary);
+        }
+
+        .dd-tag-tertiary {
+            background: var(--tertiary);
+            color: #FFFFFF;
+        }
+
+        /* --- HIGHLIGHT BOX --- */
+        .dd-highlight {
+            background: var(--bg);
+            border: 1px solid var(--frame);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .dd-highlight-accent {
+            background: var(--primary);
+            border: 1px solid var(--frame);
+            padding: 2rem;
+            margin: 2rem 0;
+            color: var(--frame);
+        }
+
+        /* --- LIST --- */
+        .dd-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .dd-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-gray);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .dd-list li:last-child {
+            border-bottom: none;
+        }
+
+        .dd-list li::before {
+            content: "■";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+            top: 0.9rem;
+        }
+
+        .dd-list-numbered {
+            list-style: none;
+            padding: 0;
+            counter-reset: item;
+        }
+
+        .dd-list-numbered li {
+            padding: 1.5rem;
+            border: 1px solid var(--frame);
+            margin-bottom: 1rem;
+            background: #FFFFFF;
+            position: relative;
+            padding-left: 4rem;
+            counter-increment: item;
+        }
+
+        .dd-list-numbered li::before {
+            content: counter(item);
+            position: absolute;
+            left: 1rem;
+            top: 1.5rem;
+            font-family:'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* --- TABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--frame);
+            padding: 1.25rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--frame);
+            color: #FFFFFF;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        /* --- FORM --- */
+        .dd-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .dd-label {
+            display: block;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            color: var(--frame);
+        }
+
+        .dd-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--frame);
+            background: var(--bg);
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .dd-btn {
+            display: inline-block;
+            padding: 1.25rem 2.5rem;
+            background: var(--frame);
+            color: #FFFFFF;
+            font-family:'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--frame);
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .dd-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .dd-btn-primary {
+            background: var(--primary);
+            color: var(--frame);
+            border-color: var(--primary);
+        }
+
+        .dd-btn-full {
+            width: 100%;
+        }
+
+        /* --- PRICING --- */
+        .dd-pricing {
+            text-align: center;
+            padding: 3rem;
+            background: var(--frame);
+            color: #FFFFFF;
+            border: 1px solid var(--frame);
+        }
+
+        .dd-pricing h2 {
+            color: #FFFFFF;
+            font-size: 2.5rem;
+        }
+
+        .dd-price {
+            font-family:'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 4rem;
+            color: var(--secondary);
+            margin: 1.5rem 0;
+        }
+
+        .dd-price-original {
+            text-decoration: line-through;
+            color: #5F5F5F;
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .dd-price-note {
+            color: #5F5F5F;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- FORM STATUS MESSAGES --- */
+        .dd-form-status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            font-weight: 700;
+            font-size: 1rem;
+            display: none;
+            border: 1px solid;
+        }
+
+        .dd-form-status.success {
+            display: block;
+            background: var(--primary);
+            color: var(--frame);
+            border-color: var(--primary);
+        }
+
+        .dd-form-status.error {
+            display: block;
+            background: var(--tertiary);
+            color: #FFFFFF;
+            border-color: var(--tertiary);
+        }
+
+        .dd-form-status.loading {
+            display: block;
+            background: var(--secondary);
+            color: var(--frame);
+            border-color: var(--secondary);
+        }
+
+        /* --- TESTIMONIAL --- */
+        .dd-testimonial {
+            background: var(--light-gray);
+            border: 1px solid var(--frame);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .dd-testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            font-size: 4rem;
+            color: var(--primary);
+            font-family:'Inter', sans-serif;
+            font-weight: 900;
+        }
+
+        .dd-testimonial-author {
+            margin-top: 1rem;
+            font-weight: 700;
+            color: var(--frame);
+        }
+
+        /* --- STATS --- */
+        .dd-stat {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--frame);
+            background: #FFFFFF;
+        }
+
+        .dd-stat-number {
+            font-family:'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .dd-stat-label {
+            font-size: 0.9rem;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- FOOTER CTA --- */
+        .dd-footer-cta {
+            background: var(--frame);
+            color: #FFFFFF;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .dd-footer-cta h2 {
+            color: #FFFFFF;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dd-footer-cta p {
+            color: #B8B8B8;
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .dd-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .dd-hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .dd-card {
+                padding: 1.5rem;
+            }
+
+            .dd-pricing {
+                padding: 2rem;
+            }
+
+            .dd-price {
+                font-size: 3rem;
+            }
+        }
+    
+/* Hide duplicate logo instances inside page layout (leaving only the top-left brandbar logo active) */
+.dd-logo, .logo, [class*='dd-logo']:not(.dd-brandmark) { display: none !important; }
+</style>
+
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Canonical Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Standards (Strict 0px Soft-Brutalism) -->
+<style id="dd-brand-standard">
+/* ============================================================================
+   DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> — Official Brand Standard v2.0
+   Source of truth for every digital product. See brand/README.md.
+   Inlined into each product's <style id="dd-brand-standard"> by
+   scripts/apply_brand.py — do not hand-edit the copies.
+
+   Spec (from the official brand file):
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 1px solid #111111 frame on every card, button, badge, input
+     • rounded-none: 0px radius everywhere
+     • flat: no box-shadows, no gradients-as-decoration
+     • Inter 900 italic "DEFINED." logotype beside upright "DIGITALLY"
+     • Inter for headings / UI / buttons, DM Sans for body copy
+     • Outcome-first, non-technical, Gen X voice
+   ========================================================================= */
+
+:root {
+  /* ── 1. Brand roles ─────────────────────────────────────────────────── */
+  --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
+  --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
+  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+
+  /* ── 2. Surfaces ────────────────────────────────────────────────────── */
+  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-card:           #FFFFFF !important;  /* card / panel face */
+  --dd-panel:          #FFFAF5 !important;  /* inset well */
+  --dd-dark:           #111111 !important;  /* brutal-dark block */
+  --dd-accent-surface: #FFFC97 !important;  /* brand banner strip */
+
+  /* Derived washes — tints of the 3 roles, no new hues introduced */
+  --dd-wash-orange: #FFF0DE !important;
+  --dd-wash-blue:   #E6F5F9 !important;
+  --dd-wash-red:    #FBEAEA !important;
+
+  /* ── 3. Ink & line ──────────────────────────────────────────────────── */
+  --dd-ink:   #111111 !important;
+  --dd-muted: #5F5F5F !important;
+  --dd-line:  #111111 !important;
+  --dd-bdr:   #111111 !important;   /* colour only — pair with `1px solid` */
+
+  /* ── 4. Structure: always square, always flat ───────────────────────── */
+  --dd-radius: 0px !important;
+  --dd-shadow: none !important;
+
+  /* ── 5. Type ────────────────────────────────────────────────────────── */
+  --dd-font-head: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  --dd-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+
+  /* ── 6. Legacy aliases ──────────────────────────────────────────────────
+     Every variable name used across the catalogue, pointing at the token
+     it should have been. Colour tokens only — structural vars are colours,
+     and every `border:` declaration is rewritten to `1px solid var(...)`
+     so the shorthand can never resolve to an invalid value.              */
+  --bg: var(--dd-bg) !important;
+  --cream-bg: var(--dd-bg) !important;
+  --cream: var(--dd-bg) !important;
+  --card-bg: var(--dd-card) !important;
+  --card: var(--dd-card) !important;
+  --dd-card-bg: var(--dd-card) !important;
+  --pure-white: #FFFFFF !important;
+  --white: #FFFFFF !important;
+  --dd-white: #FFFFFF !important;
+  --panel: var(--dd-panel) !important;
+  --light-gray: var(--dd-panel) !important;
+
+  --text: var(--dd-ink) !important;
+  --dd-text: var(--dd-ink) !important;
+  --ink: var(--dd-ink) !important;
+  --dk: var(--dd-ink) !important;
+  --black: var(--dd-ink) !important;
+  --dark-grey: var(--dd-ink) !important;
+  --medium-grey: var(--dd-muted) !important;
+  --muted: var(--dd-muted) !important;
+
+  --border: var(--dd-line) !important;
+  --dd-border: var(--dd-line) !important;
+  --bdr: var(--dd-line) !important;
+  --line: var(--dd-line) !important;
+  --frame: var(--dd-line) !important;
+  --dd-frame: var(--dd-line) !important;
+  --dd-frame-sm: var(--dd-line) !important;
+  --black-border: var(--dd-line) !important;
+  --border-gray: var(--dd-line) !important;
+
+  --or: var(--dd-orange) !important;
+  --orange: var(--dd-orange) !important;
+  --orange-highlight: var(--dd-orange) !important;
+  --accent: var(--dd-orange) !important;
+  --primary: var(--dd-orange) !important;
+
+  --bl: var(--dd-blue) !important;
+  --aqua: var(--dd-blue) !important;
+  --dd-aqua: var(--dd-blue) !important;
+  --aqua-blue: var(--dd-blue) !important;
+  --secondary: var(--dd-blue) !important;
+  --dd-accent-primary: var(--dd-orange) !important;
+  --dd-accent-secondary: var(--dd-blue) !important;
+
+  --rd: var(--dd-red) !important;
+  --red: var(--dd-red) !important;
+  --deep-red-warning: var(--dd-red) !important;
+  --tertiary: var(--dd-red) !important;
+  --dd-accent-tertiary: var(--dd-red) !important;
+
+  --dark: var(--dd-dark) !important;
+
+  --font-head: var(--dd-font-head) !important;
+  --font-body: var(--dd-font-body) !important;
+  --font-sans: var(--dd-font-body) !important;
+  --font-mono: var(--dd-font-head) !important;
+}
+
+/* ── Flat + square: the two non-negotiable brutalist rules ─────────────── */
+*,
+*::before,
+*::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+
+/* ── Type system ───────────────────────────────────────────────────────── */
+body {
+  background-color: var(--dd-bg) !important;
+  color: var(--dd-ink) !important;
+  font-family: var(--dd-font-body) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, h2, h3, h4, h5, h6, .dd-h {
+  font-family: var(--dd-font-head) !important;
+  color: var(--dd-ink) !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, h2, h3 { font-weight: 900 !important; }
+h4, h5, h6 { font-weight: 800 !important; }
+
+/* Body copy stays DM Sans — inputs included, so nothing falls back to Arial */
+p, li, td, dd, dt, blockquote, figcaption,
+input, select, textarea, optgroup, option {
+  font-family: var(--dd-font-body);
+}
+
+/* Action controls are Inter, 800 — per spec */
+button,
+.btn,
+.cta,
+.dd-btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Third typefaces retired: Inter covers metric / label duty */
+code, pre, kbd, samp,
+.mono, .font-mono, .dd-badge, .badge, .tag, .eyebrow {
+  font-family: var(--dd-font-head) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── 1px frame for every Tailwind border-width utility ─────────────────── */
+.border-2, .border-4, .border-8 { border-width: 1px !important; }
+.border-t-2, .border-t-4 { border-top-width: 1px !important; }
+.border-b-2, .border-b-4 { border-bottom-width: 1px !important; }
+.border-l-2, .border-l-4 { border-left-width: 1px !important; }
+.border-r-2, .border-r-4 { border-right-width: 1px !important; }
+.border-x-2, .border-x-4 { border-left-width: 1px !important; border-right-width: 1px !important; }
+.border-y-2, .border-y-4 { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* ── Focus state: brand orange, always visible (shadows are gone) ─────── */
+:focus-visible,
+input:focus, select:focus, textarea:focus, button:focus, a:focus {
+  outline: 2px solid var(--dd-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Official brand bar ───────────────────────────────────────────────── */
+.dd-brandbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: var(--dd-card) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dd-line) !important;
+  font-family: var(--dd-font-head) !important;
+}
+
+.dd-brandmark {
+  display: inline-block;
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  text-decoration: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange);
+}
+
+.dd-brandbar-label {
+  font-family: var(--dd-font-head) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dd-muted);
+  text-align: right;
+}
+
+/* Existing in-page logo slots are upgraded to the official lockup */
+.dd-logo-name,
+.logo-text {
+  font-family: var(--dd-font-head) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.dd-logo-name em,
+.logo-text em {
+  font-style: italic !important;
+  color: var(--dd-orange) !important;
+}
+
+@media print {
+  .dd-brandbar { display: none !important; }
+}
+
+</style>
+  <style>
+/* ===== DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> Brand Compliance Sweep — Flat Soft Brutalism ===== */
+*, *::before, *::after {
+  border-radius:0pxpx !important;
+  box-shadow:none;
+}
+[style] { box-shadow:none}
+  </style>
+</head>
+<body>
+<header class="dd-brandbar" role="banner"><a href="https://dashboard.digitallydefined.agency" class="dd-brandmark" style="border: 1px solid #111111; padding: 6px 10px; background: #FFFFFF; display: inline-block; text-decoration: none;">DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></a><span class="dd-brandbar-label">DIGITAL PRODUCT SUITE</span></header>
+
+
+
+<!-- NAVIGATION -->
+<nav class="dd-nav">
+    <div class="dd-nav-inner">
+        <a href="#download" class="dd-nav-cta">Get Blueprint →</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="dd-page">
+    <div class="dd-hero">
+        <div class="dd-hero-badge">🔥 Limited Launch Offer</div>
+        <h1>The Digital Empire Blueprint</h1>
+        <p class="dd-hero-subtitle">A Gen X Woman's Guide to Predictable Passive Income</p>
+        <p class="dd-hero-description">
+            Stop trading hours for dollars. Build revenue-producing digital assets that work while you sleep, travel, or ignore your inbox. This is your blueprint for digital sovereignty.
+        </p>
+        
+        <div class="dd-product-showcase">
+            <div class="dd-product-mockup">
+                <div class="dd-product-tag">Complete System</div>
+                <h3>9 Chapters. 7-Step Roadmap. Zero Fluff.</h3>
+                <p>From knowledge audit to scaling roadmap — everything you need to build, launch, and monetize your digital real estate portfolio.</p>
+            </div>
+        </div>
+
+        <a href="#download" class="dd-btn dd-btn-primary">Download The Blueprint →</a>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="dd-page">
+    <div class="dd-section dd-grid-3">
+        <div class="dd-stat">
+            <div class="dd-stat-number">50-80%</div>
+            <div class="dd-stat-label">Average ROI</div>
+        </div>
+        <div class="dd-stat">
+            <div class="dd-stat-number">$20</div>
+            <div class="dd-stat-label">Startup Cost</div>
+        </div>
+        <div class="dd-stat">
+            <div class="dd-stat-number">7</div>
+            <div class="dd-stat-label">Steps to Freedom</div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="dd-page">
+    <div class="dd-section">
+        <div class="dd-card">
+            <span class="dd-tag">What's Inside</span>
+            <h2>The Complete Blueprint</h2>
+            <p>Every chapter is designed to take you from "I don't know where to start" to "I own a portfolio of revenue-producing digital assets."</p>
+            
+            <div class="dd-grid-2" style="margin-top: 2rem;">
+                <div>
+                    <h3>Chapter 01: The Gen X Edge</h3>
+                    <p>Why your 30 years of operational mastery is your unfair advantage in the digital economy.</p>
+                    <ul class="dd-list">
+                        <li>The Skepticism Advantage</li>
+                        <li>Transferable Mastery Matrix</li>
+                        <li>From Household Budgeting to ROI Tracking</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Chapter 02: Physical vs. Digital Real Estate</h3>
+                    <p>The ROI revolution: Why digital assets beat traditional real estate for Gen X wealth builders.</p>
+                    <ul class="dd-list">
+                        <li>The Asset Showdown (Side-by-Side Comparison)</li>
+                        <li>The Snowball Growth Method</li>
+                        <li>Speed to Profit: Weeks vs. Decades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dd-grid-2" style="margin-top: 2rem;">
+                <div>
+                    <h3>Chapter 03: Rank & Rent Strategy</h3>
+                    <p>The core model: Build virtual storefronts that capture leads and lease them to local contractors.</p>
+                    <ul class="dd-list">
+                        <li>The Three-Part System (Discovery, Creation, Activation)</li>
+                        <li>Mid-Sized City Advantage (50k-400k Population)</li>
+                        <li>High-Demand Niches: Tree Services, HVAC, Concrete</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Chapter 04: Ghost Commerce</h3>
+                    <p>Build a profitable brand without personal exposure. Perfect for those who prefer to stay behind the curtain.</p>
+                    <ul class="dd-list">
+                        <li>5 Faceless Strategies (Blogging, YouTube, Pinterest)</li>
+                        <li>Anonymous Brand Building</li>
+                        <li>Digital Product Sales on Etsy/Gumroad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dd-grid-2" style="margin-top: 2rem;">
+                <div>
+                    <h3>Chapter 05: The Tech Stack</h3>
+                    <p>The technical barrier is dead. Modern AI and no-code tools let you "talk" a website into existence.</p>
+                    <ul class="dd-list">
+                        <li>Website Builders: Wix, Squarespace</li>
+                        <li>Tracking: CallRail for Lead Recording</li>
+                        <li>AI: Gemini, ChatGPT for Content & Code</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Chapter 06: Monetization Blueprint</h3>
+                    <p>The undeniable math that makes your asset essential to contractors. The 10x ROI proof.</p>
+                    <ul class="dd-list">
+                        <li>The HVAC Example ($500 Rent → $5,000 Revenue)</li>
+                        <li>The 5-Minute Pitch Strategy</li>
+                        <li>The Whisper Message Proof</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dd-grid-2" style="margin-top: 2rem;">
+                <div>
+                    <h3>Chapter 07: Risk Management</h3>
+                    <p>Pragmatic protection for your digital assets. Because sovereignty requires security.</p>
+                    <ul class="dd-list">
+                        <li>Platform Dependence: Diversify Traffic</li>
+                        <li>Cybersecurity: LastPass/2FA & Hardware Wallets</li>
+                        <li>Market Volatility: Focus on Evergreen Niches</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Chapter 08: 7-Step Roadmap</h3>
+                    <p>Your exact sequence for building a revenue-producing online property from scratch.</p>
+                    <ul class="dd-list">
+                        <li>Define Focus → Strategize → Create</li>
+                        <li>Optimize → Monetize → Track → Scale</li>
+                        <li>Rinse and Repeat Across New Cities/Niches</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dd-highlight" style="margin-top: 3rem;">
+                <h3>Chapter 09: Your Digital Inheritance</h3>
+                <p>Digital marketing is no longer a "tech skill" — it is the foundation of wealth creation in the modern age. Secure your legacy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE GEN X EDGE -->
+<section class="dd-page">
+    <div class="dd-section dd-grid-2">
+        <div class="dd-card">
+            <span class="dd-tag dd-tag-secondary">Your Unfair Advantage</span>
+            <h2>The Gen X Edge</h2>
+            <p>For decades, you've been the chief problem-solver. Navigating market cycles. Managing complex households. Balancing budgets through economic fluctuations.</p>
+            <p>This is not just life experience — it's your <strong>unfair advantage</strong>.</p>
+            <p>While the digital world focuses on the "new," the most successful digital assets are built on the exact operational and project management skills you already possess.</p>
+        </div>
+        <div class="dd-card">
+            <h3>Transferable Mastery</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Real-World Talent</th>
+                        <th>Digital Application</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Household Budgeting</td>
+                        <td>ROI Tracking</td>
+                    </tr>
+                    <tr>
+                        <td>Crisis Management</td>
+                        <td>Algorithm Shifts</td>
+                    </tr>
+                    <tr>
+                        <td>Logistical Coordination</td>
+                        <td>Funnel Mapping</td>
+                    </tr>
+                    <tr>
+                        <td>Pragmatic Skepticism</td>
+                        <td>Risk Mitigation</td>
+                    </tr>
+                    <tr>
+                        <td>Resourcefulness</td>
+                        <td>Niche Research</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- PHYSICAL VS DIGITAL -->
+<section class="dd-page">
+    <div class="dd-section">
+        <div class="dd-card">
+            <span class="dd-tag dd-tag-tertiary">The ROI Revolution</span>
+            <h2>Physical vs. Digital Real Estate</h2>
+            <p>Traditional real estate has long been the "safe bet," but the barriers to entry are increasingly restrictive. Digital real estate offers a higher-yield alternative with significantly lower overhead.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Physical Real Estate</th>
+                        <th>Digital Real Estate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Upfront Capital</strong></td>
+                        <td>High ($100k+ or heavy debt)</td>
+                        <td>Low ($20 – $500)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly Maintenance</strong></td>
+                        <td>High (Boilers, roofs, pipes)</td>
+                        <td>Minimal (Hosting/subscriptions)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Speed to Profit</strong></td>
+                        <td>Slow (Years to decades)</td>
+                        <td>Fast (Weeks to months)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Average ROI</strong></td>
+                        <td>9.5% – 11%</td>
+                        <td>50% – 80%+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flipping Potential</strong></td>
+                        <td>High effort/cost renovations</td>
+                        <td>121% ROI (optimized resale)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="dd-highlight">
+                <h3>The Snowball Growth Method</h3>
+                <p>Digital assets are the ultimate shortcut to physical wealth. By leveraging the high margins of digital leasing, you can "snowball" your profits to pay off a physical 30-year mortgage in record time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORE MODELS -->
+<section class="dd-page">
+    <div class="dd-section dd-grid-2">
+        <div class="dd-card">
+            <span class="dd-tag">Core Model</span>
+            <h2>Rank & Rent</h2>
+            <p>The process of building a specialized "virtual storefront" that captures leads for local service providers. You own the asset; the contractor pays you rent to receive the phone calls.</p>
+            
+            <h4 style="margin-top: 2rem;">The Three-Part System:</h4>
+            <ol class="dd-list-numbered">
+                <li><strong>Discovery:</strong> Pinpoint a high-demand, high-ticket local niche in a 50k-400k population city.</li>
+                <li><strong>Creation:</strong> Build a lead-capture "magnet" site using AI-assisted tools.</li>
+                <li><strong>Activation:</strong> Rank the site in Google and lease the leads to a local professional.</li>
+            </ol>
+
+            <div class="dd-highlight">
+                <p><strong>High-Demand Niches:</strong> Tree Services, HVAC, Concrete & Paving, Junk Removal.</p>
+            </div>
+        </div>
+
+        <div class="dd-card">
+            <span class="dd-tag dd-tag-secondary">Alternative Model</span>
+            <h2>Ghost Commerce</h2>
+            <p>Building a profitable brand without personal exposure. This model focuses on the message, not the messenger. Perfect for those who prefer to remain "behind the curtain."</p>
+            
+            <h4 style="margin-top: 2rem;">Top 5 Faceless Strategies:</h4>
+            <ul class="dd-list">
+                <li><strong>Blogging for Ad Revenue:</strong> Niche content monetized via Mediavine/AdSense.</li>
+                <li><strong>YouTube Automation:</strong> "Hands-only" tutorials or voiceover reviews.</li>
+                <li><strong>Pinterest Marketing:</strong> Driving traffic to affiliate links via optimized pins.</li>
+                <li><strong>Anonymous Brand Building:</strong> Print-on-Demand designs via Amazon Merch.</li>
+                <li><strong>Digital Product Sales:</strong> Templates, planners, or printables on Etsy/Gumroad.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- MONETIZATION -->
+<section class="dd-page">
+    <div class="dd-section">
+        <div class="dd-card">
+            <span class="dd-tag dd-tag-tertiary">The Math That Sells Itself</span>
+            <h2>The "No-Brainer" Monetization Blueprint</h2>
+            <p>To secure a tenant, you must present undeniable math. If you rent a site for $500 – $1,000/month, the ROI for the contractor must be obvious.</p>
+            
+            <div class="dd-highlight-accent">
+                <h3>The HVAC Example (10x ROI)</h3>
+                <ul class="dd-list">
+                    <li><strong>Average Job Value:</strong> $2,500</li>
+                    <li><strong>Site Performance:</strong> 10 qualified leads per month</li>
+                    <li><strong>The Math:</strong> If the contractor closes just 2 out of 10 leads, they earn $5,000. They spent $500 (rent) to make $5,000. It is a 10x return, making your asset essential to their business.</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 2rem;">The 5-Minute Pitch Strategy</h3>
+            <p>Never sell "marketing." Lead with value by sending 2 – 3 free leads first. Once the contractor hears the "Whisper Message" and makes money from your site, the pitch becomes a simple operational conversation about keeping the phone ringing.</p>
+
+            <h3 style="margin-top: 2rem;">The Tech Stack: AI & No-Code</h3>
+            <p>The technical barrier is dead. Modern Generative AI allows you to "talk" a website into existence.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Recommended Tools</th>
+                        <th>Function/Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Website Builders</strong></td>
+                        <td>Wix, Squarespace</td>
+                        <td>Simple drag-and-drop or AI-driven page creation.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tracking</strong></td>
+                        <td>CallRail</td>
+                        <td>Essential for lead recording and automated forwarding.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI (Generative)</strong></td>
+                        <td>Gemini, ChatGPT</td>
+                        <td>Building site content and code structures via Natural Language.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 7-STEP ROADMAP -->
+<section class="dd-page">
+    <div class="dd-section">
+        <div class="dd-card">
+            <span class="dd-tag">Your Exact Sequence</span>
+            <h2>The 7-Step Roadmap to Freedom</h2>
+            <p>Your exact sequence for building a revenue-producing online property.</p>
+            
+            <ol class="dd-list-numbered" style="margin-top: 2rem;">
+                <li><strong>Define Focus:</strong> Choose your model — Digital Leasing, Content Creation, or Ghost Commerce.</li>
+                <li><strong>Strategize:</strong> Research keywords and target cities in the 50k–400k population range.</li>
+                <li><strong>Create:</strong> Launch your "Magnet" site using Natural Language AI builders.</li>
+                <li><strong>Optimize:</strong> Apply Local SEO. Write unique descriptions for every local citation.</li>
+                <li><strong>Monetize:</strong> Send free leads to prove the model, then set up recurring billing.</li>
+                <li><strong>Track:</strong> Monitor ROI via CallRail to ensure the asset is performing.</li>
+                <li><strong>Scale:</strong> Rinse and repeat across new cities or niches.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="dd-page">
+    <div class="dd-section dd-grid-2">
+        <div class="dd-testimonial">
+            <p>I spent 20 years managing a household of 5 and a career in logistics. When I read about the "transferable mastery" concept in this blueprint, everything clicked. I launched my first Rank & Rent site in 3 weeks. It now generates $800/month in passive income.</p>
+            <div class="dd-testimonial-author">— Sarah M., 47, Former Operations Manager</div>
+        </div>
+        <div class="dd-testimonial">
+            <p>I was skeptical (naturally). But the math in Chapter 6 is undeniable. I built a tree service site in Des Moines, sent 3 free leads to a contractor, and he immediately agreed to $600/month. This blueprint is worth 100x the price.</p>
+            <div class="dd-testimonial-author">— Jennifer K., 52, Gen X Entrepreneur</div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING & DOWNLOAD -->
+<section class="dd-page" id="download">
+    <div class="dd-section">
+        <div class="dd-pricing">
+            <h2>Get Instant Access</h2>
+            <p class="dd-price-note">Complete Blueprint + 7-Step Roadmap + Tech Stack Directory</p>
+            <div class="dd-price">
+                <span class="dd-price-original">$197</span>
+                $47
+            </div>
+            <p class="dd-price-note">Limited Launch Price — Save 76%</p>
+            
+            <form id="downloadForm" style="max-width: 500px; margin: 2rem auto 0 auto; text-align: left;">
+                <div class="dd-input-group">
+                    <label class="dd-label" for="name" style="color: #FFFFFF;">Your Name</label>
+                    <input type="text" id="name" class="dd-input" placeholder="Jane Doe" required style="background: #FFFFFF;">
+                </div>
+                <div class="dd-input-group">
+                    <label class="dd-label" for="email" style="color: #FFFFFF;">Your Email</label>
+                    <input type="email" id="email" class="dd-input" placeholder="your@email.com" required style="background: #FFFFFF;">
+                </div>
+                <button type="submit" id="submitBtn" class="dd-btn dd-btn-primary dd-btn-full">Download The Blueprint →</button>
+            </form>
+            
+            <div id="formStatus" class="dd-form-status"></div>
+            
+            <p style="margin-top: 2rem; color: #5F5F5F; font-size: 0.875rem;">Instant PDF download • 30-day money-back guarantee • Lifetime access</p>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="dd-footer-cta">
+    <div class="dd-page">
+        <h2>Your Digital Inheritance Awaits</h2>
+        <p>Digital marketing is no longer a "tech skill" — it is the foundation of wealth creation in the modern age. You have already mastered the logistics of a complex life; now is the time to apply that savvy to assets that work for you.</p>
+        <p style="color: var(--secondary); font-family:'Inter', sans-serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 2rem;">Let's get real. No more excuses. Own your power.</p>
+        <a href="#download" class="dd-btn dd-btn-primary">Download The Blueprint →</a>
+    </div>
+</section>
+
+<script>
+    /* ============================================================
+       BREVO EMAIL INTEGRATION
+       ------------------------------------------------------------
+       Replace these placeholders with your actual Brevo credentials.
+       For production, move these to environment variables on a 
+       serverless backend (e.g., Netlify Functions, Vercel, Cloudflare 
+       Workers) to keep your API key secure.
+       ============================================================ */
+    const BREVO_CONFIG = {
+        API_KEY: 'YOUR_BREVO_API_KEY_HERE',           // ← Replace with your Brevo API key
+        SENDER_EMAIL: 'hello@DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>.com',   // ← Replace with your verified sender email
+        SENDER_NAME: 'DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>',              // ← Replace with your sender name
+        ADMIN_EMAIL: 'admin@DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em>.com',    // ← Replace with your admin email (optional)
+        DOWNLOAD_URL: 'https://yourdomain.com/blueprint.pdf', // ← Replace with your actual download link
+        TEMPLATE_ID: null                             // ← Optional: Use a Brevo template ID instead of raw HTML
+    };
+
+    const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
+
+    /* ------------------------------------------------------------
+       Build the email HTML body for the customer
+       ------------------------------------------------------------ */
+    function buildCustomerEmailHTML(customerName, downloadUrl) {
+        return `
+            <!DOCTYPE html>
+            <html>
+            <head><meta charset="UTF-8"></head>
+            

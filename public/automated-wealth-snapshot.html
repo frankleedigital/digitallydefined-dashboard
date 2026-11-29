@@ -1,0 +1,832 @@
+/* DD-MIGRATED:1.0.0 */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Wealth Snapshot | DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em></title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dd-blue': '#47B7D4',
+                        'dd-orange': '#F18B25',
+                        'dd-red': '#C20F0A',
+                        'dd-cream': '#FFF9FC', // Corrected to valid 6-char hex for soft cream
+                        'dd-black': '#111111',
+                        'dd-text': '#111111',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'dmsans': ['DM Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal': 'none',
+                        'brutal-sm': 'none',
+                        'brutal-hover': '0px 0px 0px 0px rgba(0,0,0,0)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { 
+            background-color: #FFF9FC; 
+            color: #111111; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Brutalist Inputs */
+        input[type="number"], input[type="text"] {
+            -moz-appearance: textfield;
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: 1px solid #111111;
+            padding: 0.25rem 0.5rem;
+            font-family:''DM Sans', sans-serif', sans-serif;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            border-radius:0pxpx; /* Strictly squared */
+        }
+        input[type="number"]:focus, input[type="text"]:focus { 
+            outline: none; 
+            border: 1px solid #111111;
+            background-color: #fff;
+            box-shadow:none}
+        
+        /* Remove arrows from number inputs */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        /* Tab Visibility */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: sharpFade 0.2s ease-in-out; }
+        
+        @keyframes sharpFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brutalist Tables */
+        .dd-table { border-collapse: collapse; width: 100%; }
+        .dd-table th { 
+            background-color: #F18B25; 
+            color: #fff; 
+            font-family:'Inter', sans-serif; 
+            font-weight: 700; 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em; 
+            padding: 0.75rem 1rem; 
+            text-align: left;
+            border: 1px solid #111111;
+            border-bottom: 1px solid #111111;
+        }
+        .dd-table td { 
+            padding: 0.75rem 1rem; 
+            border: 1px solid #111111; 
+            font-family:''DM Sans', sans-serif', sans-serif; 
+            font-size: 0.875rem; 
+            background-color: #fff;
+        }
+        .dd-table tr:hover td { background-color: #FFF9FC; }
+        
+        /* Section Dividers in Tables */
+        .section-header { 
+            background-color: #47B7D4; 
+            color: #fff; 
+            font-family:'Inter', sans-serif; 
+            font-weight: 700; 
+            font-size: 0.875rem; 
+            padding: 0.5rem 1rem; 
+            text-transform: uppercase;
+            border: 1px solid #111111;
+        }
+        
+        /* Brutalist Badges */
+        .badge { 
+            padding: 0.25rem 0.5rem; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            display: inline-block;
+            border: 1px solid #111111;
+            text-transform: uppercase;
+            box-shadow:none;
+        }
+        .badge-optimized { background-color: #47B7D4; color: #fff; }
+        .badge-leak { background-color: #C20F0A; color: #fff; }
+        .badge-neutral { background-color: #fff; color: #111111; }
+
+        /* Brutalist Progress Bars */
+        .progress-container {
+            border: 1px solid #111111;
+            background-color: #fff;
+            height: 1.5rem;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            height: 100%;
+            border-right: 1px solid #111111;
+            transition: width 0.3s ease;
+        }
+    
+/* Hide duplicate logo instances inside page layout (leaving only the top-left brandbar logo active) */
+.dd-logo, .logo, [class*='dd-logo']:not(.dd-brandmark) { display: none !important; }
+</style>
+
+
+
+
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <header class="bg-white p-6 border border-dd-black  flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-dd-orange border border-dd-black flex items-center justify-center -sm">
+                    <!-- 2D Flat Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                        <rect x="2" y="4" width="20" height="16"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                        <line x1="6" y1="14" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-inter font-bold text-dd-text uppercase tracking-tight">Automated Wealth Snapshot</h1>
+                    <p class="text-sm font-dmsans text-gray-700 mt-1">The data-driven Analyst archetype dashboard.</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-3 font-inter text-sm">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn px-4 py-2 font-bold bg-dd-orange text-white border border-dd-black  hover:-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    1. Cash Flow Audit
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-2 font-bold bg-white text-dd-text border border-dd-black  hover:-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    2. Sinking Funds
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-2 font-bold bg-white text-dd-text border border-dd-black  hover:-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    3. Progress Meter
+                </button>
+            </div>
+        </header>
+
+        <div id="tab1" class="tab-content active space-y-8">
+            
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 border border-dd-black  relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-8 h-8 bg-dd-blue border-b border-l border-dd-black"></div>
+                    <p class="text-xs font-inter font-bold text-gray-500 uppercase tracking-widest">Total Income</p>
+                    <p class="text-3xl font-inter font-bold text-dd-text mt-2" id="t1-total-income">$0.00</p>
+                </div>
+                <div class="bg-white p-6 border border-dd-black  relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-8 h-8 bg-dd-orange border-b border-l border-dd-black"></div>
+                    <p class="text-xs font-inter font-bold text-gray-500 uppercase tracking-widest">Total Outflow</p>
+                    <p class="text-3xl font-inter font-bold text-dd-text mt-2" id="t1-total-outflow">$0.00</p>
+                </div>
+                <div class="bg-white p-6 border border-dd-black  relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-8 h-8 bg-dd-text border-b border-l border-dd-black"></div>
+                    <p class="text-xs font-inter font-bold text-gray-500 uppercase tracking-widest">Net Monthly Flow</p>
+                    <p class="text-3xl font-inter font-bold mt-2" id="t1-net-flow">$0.00</p>
+                </div>
+                <div class="bg-white p-6 border border-dd-black  flex flex-col justify-center items-start">
+                    <p class="text-xs font-inter font-bold text-gray-500 uppercase tracking-widest mb-3">Reality Check</p>
+                    <span id="t1-reality-check" class="badge badge-neutral text-sm px-4 py-2">AWAITING DATA</span>
+                </div>
+            </div>
+
+            <div class="bg-white border border-dd-black  overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full dd-table" id="cashflow-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Category</th>
+                                <th class="w-1/6">Monthly Budget</th>
+                                <th class="w-1/6">Actual (Last 30)</th>
+                                <th class="w-1/6">Difference</th>
+                                <th class="w-1/6">Status</th>
+                                <th class="w-1/4">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tab1-body">
+                            <!-- Income -->
+                            <tr><td colspan="6" class="section-header !bg-dd-black">INCOME STREAMS</td></tr>
+                            <tr class="cf-row" data-type="income">
+                                <td class="font-bold">Paycheck 1</td>
+                                <td><input type="number" class="budget" value="5000"></td>
+                                <td><input type="number" class="actual" value="5000"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Main salary</td>
+                            </tr>
+                            <tr class="cf-row" data-type="income">
+                                <td class="font-bold">Digital Sales / Affiliate</td>
+                                <td><input type="number" class="budget" value="1000"></td>
+                                <td><input type="number" class="actual" value="1200"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Digital assets & payouts</td>
+                            </tr>
+
+                            <!-- Core Expenses -->
+                            <tr><td colspan="6" class="section-header">CORE EXPENSES (FIXED)</td></tr>
+                            <tr class="cf-row fixed-expense" data-type="expense">
+                                <td class="font-bold">Rent / Mortgage</td>
+                                <td><input type="number" class="budget" value="1500"></td>
+                                <td><input type="number" class="actual" value="1500"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Fixed essential</td>
+                            </tr>
+                            <tr class="cf-row fixed-expense" data-type="expense">
+                                <td class="font-bold">Car Payment</td>
+                                <td><input type="number" class="budget" value="400"></td>
+                                <td><input type="number" class="actual" value="400"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Fixed essential</td>
+                            </tr>
+                            <tr class="cf-row fixed-expense" data-type="expense">
+                                <td class="font-bold">Insurance (Auto/Health)</td>
+                                <td><input type="number" class="budget" value="250"></td>
+                                <td><input type="number" class="actual" value="250"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Fixed essential</td>
+                            </tr>
+                            <tr class="cf-row fixed-expense" data-type="expense">
+                                <td class="font-bold">Utilities</td>
+                                <td><input type="number" class="budget" value="200"></td>
+                                <td><input type="number" class="actual" value="215"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Fixed essential</td>
+                            </tr>
+                            <tr class="cf-row fixed-expense" data-type="expense">
+                                <td class="font-bold">Loan Payments</td>
+                                <td><input type="number" class="budget" value="300"></td>
+                                <td><input type="number" class="actual" value="300"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Fixed essential</td>
+                            </tr>
+
+                            <tr><td colspan="6" class="section-header">THE "BIG 5" VARIABLE LEVERS</td></tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Subscriptions & Streaming</td>
+                                <td><input type="number" class="budget" value="100"></td>
+                                <td><input type="number" class="actual" value="120"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Variable lever</td>
+                            </tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Dining Out / Delivery</td>
+                                <td><input type="number" class="budget" value="300"></td>
+                                <td><input type="number" class="actual" value="450"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Variable lever</td>
+                            </tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Transportation / Fuel</td>
+                                <td><input type="number" class="budget" value="150"></td>
+                                <td><input type="number" class="actual" value="140"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Variable lever</td>
+                            </tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Impulse Buys (Amazon)</td>
+                                <td><input type="number" class="budget" value="200"></td>
+                                <td><input type="number" class="actual" value="350"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Variable lever</td>
+                            </tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Groceries</td>
+                                <td><input type="number" class="budget" value="500"></td>
+                                <td><input type="number" class="actual" value="550"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Variable lever</td>
+                            </tr>
+
+                            <!-- Business -->
+                            <tr><td colspan="6" class="section-header !bg-dd-orange">BUSINESS GROWTH ALLOCATIONS</td></tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Business Software & Hosting</td>
+                                <td><input type="number" class="budget" value="150"></td>
+                                <td><input type="number" class="actual" value="150"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Automation stack</td>
+                            </tr>
+                            <tr class="cf-row" data-type="expense">
+                                <td class="font-bold">Learning & Certifications</td>
+                                <td><input type="number" class="budget" value="100"></td>
+                                <td><input type="number" class="actual" value="0"></td>
+                                <td class="diff font-mono text-base font-bold">$0.00</td>
+                                <td class="status"></td>
+                                <td class="text-xs text-gray-500">Skill development</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab2" class="tab-content space-y-8">
+            <div class="bg-white border border-dd-black  overflow-hidden">
+                <div class="section-header !bg-dd-text text-xl py-4">PREDICTIVE OUTLAY ALLOCATION</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full dd-table" id="sinking-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Sinking Fund Category</th>
+                                <th>Annual Target ($)</th>
+                                <th>Monthly Need ($)</th>
+                                <th>Current Balance ($)</th>
+                                <th class="w-1/4">Funding Status (%)</th>
+                                <th>Action Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tab2-body">
+                            <tr class="sf-row">
+                                <td class="font-bold">Car Repairs & Maintenance</td>
+                                <td><input type="number" class="target" value="900"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="300"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="sf-row">
+                                <td class="font-bold">Home Repairs & HOA</td>
+                                <td><input type="number" class="target" value="1200"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="1200"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="sf-row">
+                                <td class="font-bold">Medical & Dental</td>
+                                <td><input type="number" class="target" value="1500"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="500"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="sf-row">
+                                <td class="font-bold">Gifts & Holidays</td>
+                                <td><input type="number" class="target" value="800"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="200"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="sf-row">
+                                <td class="font-bold">Pet Emergencies</td>
+                                <td><input type="number" class="target" value="600"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="0"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="sf-row">
+                                <td class="font-bold">Annual Insurance Premiums</td>
+                                <td><input type="number" class="target" value="1000"></td>
+                                <td class="monthly text-dd-text font-bold font-mono text-base">$0.00</td>
+                                <td><input type="number" class="balance" value="1000"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container">
+                                            <div class="progress-bar bg-dd-blue" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <!-- Totals Row -->
+                            <tr class="bg-[#FFF9FC] border-t-4 border-dd-black">
+                                <td class="font-inter font-bold text-right text-dd-text uppercase">TOTALS</td>
+                                <td id="sf-total-target" class="font-bold font-mono text-base">$0.00</td>
+                                <td id="sf-total-monthly" class="font-bold text-dd-orange font-mono text-base">$0.00</td>
+                                <td id="sf-total-balance" class="font-bold font-mono text-base">$0.00</td>
+                                <td colspan="2" id="sf-total-pct" class="font-bold font-mono text-dd-blue text-base">0% Average</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab3" class="tab-content space-y-8">
+            
+            <!-- Hero KPI -->
+            <div class="bg-dd-black text-white p-8 border border-dd-black  flex justify-between items-center relative overflow-hidden">
+                <!-- Abstract 2D BG element -->
+                <div class="absolute -right-10 -bottom-10 opacity-20">
+                    <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="square">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                    </svg>
+                </div>
+                
+                <div class="z-10">
+                    <h2 class="text-sm font-inter font-bold text-dd-blue uppercase tracking-widest">Total Liquid Net Worth</h2>
+                    <p class="text-5xl font-bold font-mono mt-2" id="t3-net-worth">$0.00</p>
+                </div>
+                <div class="hidden md:block z-10">
+                    <span class="badge bg-white text-dd-black px-4 py-2 text-lg shadow-none border-0">COMMAND CENTER</span>
+                </div>
+            </div>
+
+            <div class="bg-white border border-dd-black  overflow-hidden">
+                <div class="section-header !bg-dd-orange py-4 text-lg text-dd-black border-b border-dd-black">LIQUID EMERGENCY BUFFER MILESTONES</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full dd-table" id="milestones-table">
+                        <thead>
+                            <tr>
+                                <th class="!bg-[#FFF9FC] !text-dd-black">Tier</th>
+                                <th class="!bg-[#FFF9FC] !text-dd-black">Milestone Target</th>
+                                <th class="!bg-[#FFF9FC] !text-dd-black">Current Allocated Balance</th>
+                                <th class="!bg-[#FFF9FC] !text-dd-black w-1/4">Progress</th>
+                                <th class="!bg-[#FFF9FC] !text-dd-black">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="ms-row" data-target="500">
+                                <td class="font-bold">Milestone 1: Day 14 (Micro-Cushion)</td>
+                                <td class="target text-gray-600 font-mono text-base">$500.00</td>
+                                <td><input type="number" class="balance ms-input" value="500"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container"><div class="progress-bar bg-dd-orange" style="width: 0%"></div></div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="ms-row" data-target="1500">
+                                <td class="font-bold">Milestone 2: Day 45 (Intermediate)</td>
+                                <td class="target text-gray-600 font-mono text-base">$1,500.00</td>
+                                <td><input type="number" class="balance ms-input" value="800"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container"><div class="progress-bar bg-dd-orange" style="width: 0%"></div></div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="ms-row ms-dynamic" data-multiplier="3">
+                                <td class="font-bold">Milestone 3: Day 90 (1-3 Mo. Essentials)</td>
+                                <td class="target text-gray-600 font-mono text-base calc-target">$0.00</td>
+                                <td><input type="number" class="balance ms-input" value="0"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container"><div class="progress-bar bg-dd-orange" style="width: 0%"></div></div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                            <tr class="ms-row ms-dynamic" data-multiplier="6">
+                                <td class="font-bold">Milestone 4: Ultimate (6 Mo. Security)</td>
+                                <td class="target text-gray-600 font-mono text-base calc-target">$0.00</td>
+                                <td><input type="number" class="balance ms-input" value="0"></td>
+                                <td class="progress-col">
+                                    <div class="flex items-center gap-3">
+                                        <span class="pct font-mono font-bold text-sm w-12 text-right">0%</span>
+                                        <div class="progress-container"><div class="progress-bar bg-dd-orange" style="width: 0%"></div></div>
+                                    </div>
+                                </td>
+                                <td class="status"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white border border-dd-black  overflow-hidden">
+                <div class="section-header py-4 text-lg">GROWTH & WEALTH-BUILDING ASSETS</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full dd-table" id="assets-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Asset Type / Account</th>
+                                <th>Institution</th>
+                                <th>Current Balance ($)</th>
+                                <th>Growth Rate / APY</th>
+                                <th>Last Synced</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="asset-row">
+                                <td class="font-bold">High-Yield Savings (HYSA)</td>
+                                <td><input type="text" value="Wealthfront"></td>
+                                <td><input type="number" class="balance asset-input" value="5000"></td>
+                                <td><input type="text" class="text-center" value="4.25%"></td>
+                                <td class="sync-time text-xs text-gray-500 font-mono font-bold"></td>
+                            </tr>
+                            <tr class="asset-row">
+                                <td class="font-bold">Investment Account (Robo)</td>
+                                <td><input type="text" value="Vanguard"></td>
+                                <td><input type="number" class="balance asset-input" value="12500"></td>
+                                <td><input type="text" class="text-center" value="7.00%"></td>
+                                <td class="sync-time text-xs text-gray-500 font-mono font-bold"></td>
+                            </tr>
+                            <tr class="asset-row">
+                                <td class="font-bold">Roth IRA / Retirement</td>
+                                <td><input type="text" value="Fidelity"></td>
+                                <td><input type="number" class="balance asset-input" value="34000"></td>
+                                <td><input type="text" class="text-center" value="7.00%"></td>
+                                <td class="sync-time text-xs text-gray-500 font-mono font-bold"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Number formatter helper
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+        };
+
+        // Timestamp helper
+        const getTimestamp = () => {
+            const now = new Date();
+            return now.toISOString().slice(0, 16).replace('T', ' ');
+        };
+
+        // Brutalist Tab Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-dd-orange', 'text-white');
+                btn.classList.add('bg-white', 'text-dd-text');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-dd-text');
+            activeBtn.classList.add('bg-dd-orange', 'text-white');
+        }
+
+        // Logic for Tab 1 (Cash Flow)
+        function updateTab1() {
+            let totalIncome = 0;
+            let totalOutflow = 0;
+            let fixedEssentialsTotal = 0;
+
+            const rows = document.querySelectorAll('.cf-row');
+            rows.forEach(row => {
+                const type = row.getAttribute('data-type');
+                const isFixed = row.classList.contains('fixed-expense');
+                const budget = parseFloat(row.querySelector('.budget').value) || 0;
+                const actual = parseFloat(row.querySelector('.actual').value) || 0;
+                
+                let diff = 0;
+                let statusText = '';
+                let statusClass = '';
+
+                if (type === 'income') {
+                    totalIncome += actual;
+                    diff = actual - budget;
+                    if (diff >= 0) {
+                        statusText = 'ON TARGET'; statusClass = 'badge-optimized';
+                    } else {
+                        statusText = 'DEFICIT'; statusClass = 'badge-leak';
+                    }
+                } else {
+                    totalOutflow += actual;
+                    if (isFixed) fixedEssentialsTotal += budget; // Milestone target uses budgeted essentials
+                    
+                    diff = budget - actual;
+                    if (diff >= 0) {
+                        statusText = isFixed ? 'UNDER' : 'OPTIMIZED';
+                        statusClass = 'badge-optimized';
+                    } else {
+                        statusText = isFixed ? 'OVER' : 'LEAK';
+                        statusClass = 'badge-leak';
+                    }
+                }
+
+                // UI Update
+                const diffCell = row.querySelector('.diff');
+                diffCell.textContent = formatCurrency(diff);
+                diffCell.className = `diff font-mono text-base font-bold ${diff >= 0 ? 'text-dd-blue' : 'text-dd-red'}`;
+                
+                row.querySelector('.status').innerHTML = `<span class="badge ${statusClass}">${statusText}</span>`;
+            });
+
+            const netFlow = totalIncome - totalOutflow;
+
+            // KPI Dashboard Update
+            document.getElementById('t1-total-income').textContent = formatCurrency(totalIncome);
+            document.getElementById('t1-total-outflow').textContent = formatCurrency(totalOutflow);
+            
+            const netFlowEl = document.getElementById('t1-net-flow');
+            netFlowEl.textContent = formatCurrency(netFlow);
+            netFlowEl.className = `text-3xl font-inter font-bold mt-2 ${netFlow >= 0 ? 'text-dd-blue' : 'text-dd-red'}`;
+
+            const realityCheck = document.getElementById('t1-reality-check');
+            if (netFlow < 0) {
+                realityCheck.textContent = 'LEAK DETECTED';
+                realityCheck.className = 'badge badge-leak text-sm px-4 py-2';
+            } else {
+                realityCheck.textContent = 'OPTIMIZED';
+                realityCheck.className = 'badge badge-optimized text-sm px-4 py-2 bg-dd-blue';
+            }
+
+            // Expose fixed variables globally for Tab 3 and trigger update
+            window.fixedEssentialsTotal = fixedEssentialsTotal;
+            updateTab3(); 
+        }
+
+        // Logic for Tab 2 (Sinking Funds)
+        function updateTab2() {
+            let sumTarget = 0;
+            let sumMonthly = 0;
+            let sumBalance = 0;
+            let count = 0;
+            let pctSum = 0;
+
+            const rows = document.querySelectorAll('.sf-row');
+            rows.forEach(row => {
+                const target = parseFloat(row.querySelector('.target').value) || 0;
+                const balance = parseFloat(row.querySelector('.balance').value) || 0;
+                
+                const monthly = target / 12;
+                const pct = target > 0 ? Math.min(100, (balance / target) * 100) : 0;
+                
+                sumTarget += target;
+                sumMonthly += monthly;
+                sumBalance += balance;
+                count++;
+                pctSum += pct;
+
+                // UI Update
+                row.querySelector('.monthly').textContent = formatCurrency(monthly);
+                row.querySelector('.pct').textContent = Math.round(pct) + '%';
+                
+                const bar = row.querySelector('.progress-bar');
+                bar.style.width = pct + '%';
+                
+                let statusHtml = '';
+                if (pct >= 100) {
+                    statusHtml = `<span class="badge badge-optimized">FUNDED</span>`;
+                    bar.style.backgroundColor = '#47B7D4';
+                } else {
+                    statusHtml = `<span class="badge badge-neutral">BUILDING</span>`;
+                    bar.style.backgroundColor = '#111111'; // Black bar when building
+                }
+                row.querySelector('.status').innerHTML = statusHtml;
+            });
+
+            // Totals Update
+            document.getElementById('sf-total-target').textContent = formatCurrency(sumTarget);
+            document.getElementById('sf-total-monthly').textContent = formatCurrency(sumMonthly);
+            document.getElementById('sf-total-balance').textContent = formatCurrency(sumBalance);
+            const avgPct = count > 0 ? Math.round(pctSum / count) : 0;
+            document.getElementById('sf-total-pct').textContent = avgPct + '% Average';
+        }
+
+        // Logic for Tab 3 (Milestones & Net Worth)
+        function updateTab3(event) {
+            let totalLiquid = 0;
+
+            // Milestones Processing
+            const msRows = document.querySelectorAll('.ms-row');
+            msRows.forEach(row => {
+                let target = 0;
+                
+                if (row.classList.contains('ms-dynamic')) {
+                    const multiplier = parseFloat(row.getAttribute('data-multiplier'));
+                    target = (window.fixedEssentialsTotal || 0) * multiplier;
+                    row.querySelector('.calc-target').textContent = formatCurrency(target);
+                } else {
+                    target = parseFloat(row.getAttribute('data-target'));
+                }
+
+                const balance = parseFloat(row.querySelector('.balance').value) || 0;
+                totalLiquid += balance; // Milestone buffers add to liquid net worth
+
+                const pct = target > 0 ? Math.min(100, (balance / target) * 100) : 0;
+                
+                row.querySelector('.pct').textContent = Math.round(pct) + '%';
+                
+                const bar = row.querySelector('.progress-bar');
+                bar.style.width = pct + '%';
+
+                let statusHtml = '';
+                if (pct >= 100 & target > 0) {
+                    statusHtml = `<span class="badge bg-dd-blue text-white">UNLOCKED</span>`;
+                    bar.style.backgroundColor = '#47B7D4'; 
+                } else {
+                    statusHtml = `<span class="badge badge-neutral">IN PROGRESS</span>`;
+                    bar.style.backgroundColor = '#F18B25'; 
+                }
+                row.querySelector('.status').innerHTML = statusHtml;
+            });
+
+            // Growth Assets Processing
+            const assetRows = document.querySelectorAll('.asset-row');
+            assetRows.forEach(row => {
+                const balance = parseFloat(row.querySelector('.balance').value) || 0;
+                totalLiquid += balance; 
+
+                // Update sync time only if the user modified an asset input
+                if (event & event.target & row.contains(event.target)) {
+                    row.querySelector('.sync-time').textContent = getTimestamp();
+                }
+            });
+
+            // Command Center Total Update
+            document.getElementById('t3-net-worth').textContent = formatCurrency(totalLiquid);
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            // Event Listeners for auto-calculation
+            document.querySelectorAll('#tab1 input').forEach(input => {
+                input.addEventListener('input', updateTab1);
+            });
+            document.querySelectorAll('#tab2 input').forEach(input => {
+                input.addEventListener('input', updateTab2);
+            });
+            document.querySelectorAll('#tab3 input').forEach(input => {
+                input.addEventListener('input', updateTab3);
+            });
+
+            // Baseline sync timestamps
+            document.querySelectorAll('.sync-time').forEach(el => {
+                el.textContent = getTimestamp();
+            });
+
+            // Run initial engines
+            window.fixedEssentialsTotal = 0;
+            updateTab1();
+            updateTab2();
+            updateTab3();
+        });
+
+    </script>
+</body>
+</html>
