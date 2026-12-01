@@ -608,36 +608,28 @@ function DashboardAssistant({
     free: "Free Models",
     gemini: "Gemini / Vertex (paid credits)",
     bluesminds: "Premium (Bluesminds)",
+    omniroute: "OmniRoute Models",
   };
   const staticFallback = [
-    { group: "Free Models", value: "auto/best-chat", tier: "free" },
+    { group: "OmniRoute Models", value: "auto/best-chat", tier: "omniroute" },
+    { group: "OmniRoute Models", value: "auto/coding:free", tier: "omniroute" },
+    { group: "OmniRoute Models", value: "auto/vision", tier: "omniroute" },
     { group: "Free Models", value: "auto/best-free", tier: "free" },
     { group: "Free Models", value: "auto/best-fast", tier: "free" },
-    { group: "Free Models", value: "auto/gemini", tier: "free" },
-    { group: "Free Models", value: "auto/cheap", tier: "free" },
     { group: "Free Models", value: "auto/best-reasoning", tier: "free" },
-    { group: "Free Models", value: "static-best-free", tier: "free" },
-    { group: "Free Models", value: "free-stack", tier: "free" },
     { group: "Free Models", value: "gemini-3.5-flash-lite", tier: "free" },
-    { group: "Gemini / Vertex (paid credits)", value: "vertex/gemini-2.5-pro", tier: "gemini" },
-    { group: "Gemini / Vertex (paid credits)", value: "vertex/gemini-3.8-flash", tier: "gemini" },
     { group: "Gemini / Vertex (paid credits)", value: "gemini-2.5-pro", tier: "gemini" },
     { group: "Premium (Bluesminds)", value: "bm/gpt-4o-mini", tier: "bluesminds" },
     { group: "Premium (Bluesminds)", value: "bm/claude-sonnet-4.5", tier: "bluesminds" },
-    { group: "Premium (Bluesminds)", value: "bm/claude-sonnet-4-5", tier: "bluesminds" },
-    { group: "Premium (Bluesminds)", value: "bm/gemini-2.5-pro", tier: "bluesminds" },
-    { group: "Premium (Bluesminds)", value: "bm/deepseek-chat", tier: "bluesminds" },
-    { group: "Premium (Bluesminds)", value: "bm/qwen-turbo", tier: "bluesminds" },
-    { group: "Premium (Bluesminds)", value: "bm/kimi-k2", tier: "bluesminds" },
   ];
 
   const liveGroups = (modelGroups || [])
     .map((g) => ({
-      group: TIER_LABELS[g.tier] || g.tier,
+      group: TIER_LABELS[g.tier] || g.label || g.tier,
       options: (g.models || []).map((m) => ({
-        value: m.value,
-        label: `${m.value}${m.verified === "degraded" ? "  ⚠" : ""}`,
-        title: m.verified === "degraded" && m.issue ? `${m.desc} — ${m.issue}` : (m.desc || m.value),
+        value: m.id || m.value,
+        label: `${m.name || m.id || m.value}${m.verified === "degraded" ? "  ⚠" : ""}`,
+        title: m.desc || m.id || m.value,
       })),
     }))
     .filter((g) => g.options.length > 0);
