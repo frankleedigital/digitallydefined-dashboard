@@ -1,10 +1,11 @@
-// src/components/quiz/QuizResultCard.jsx
+﻿// src/components/quiz/QuizResultCard.jsx
 // The payoff screen. This is the lead magnet delivering its value — the roadmap,
 // the business model, and the first step, on screen, no email required.
 
 import React from "react";
 import { brutalBorder, brutalHeading, theme } from "../../theme";
 import { Link } from "react-router-dom";
+import { getBlueprint } from "../../lib/quiz/blueprints.js";
 
 const styles = {
   wrap: { maxWidth: "680px", margin: "0 auto", padding: "1.5rem 1.25rem 2.5rem" },
@@ -52,6 +53,72 @@ const styles = {
     fontFamily: theme.fonts.heading,
     margin: "0 0 0.75rem",
   },
+  bpBlock: {
+    border: brutalBorder,
+    borderLeft: "5px solid " + theme.colors.orange,
+    backgroundColor: "#FFFCF9",
+    padding: "1.1rem 1.25rem",
+    marginBottom: "1rem",
+  },
+  bpTitle: {
+    fontSize: "0.68rem",
+    fontWeight: 800,
+    letterSpacing: "0.14em",
+    textTransform: "uppercase",
+    color: theme.colors.orange,
+    fontFamily: theme.fonts.heading,
+    margin: "0 0 0.6rem",
+  },
+  bpText: {
+    fontSize: "0.95rem",
+    lineHeight: 1.65,
+    margin: 0,
+  },
+  metaGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: "0.75rem",
+    marginBottom: "1rem",
+  },
+  metaCard: {
+    border: brutalBorder,
+    backgroundColor: "#FFFFFF",
+    padding: "0.85rem 1rem",
+  },
+  metaLabel: {
+    fontSize: "0.62rem",
+    fontWeight: 800,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+    color: theme.colors.muted,
+    fontFamily: theme.fonts.heading,
+    display: "block",
+    marginBottom: "0.35rem",
+  },
+  metaValue: {
+    fontSize: "0.9rem",
+    lineHeight: 1.5,
+    margin: 0,
+    fontWeight: 600,
+  },
+  scoreRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "1rem",
+    marginBottom: "1rem",
+  },
+  scoreNum: {
+    fontFamily: theme.fonts.heading,
+    fontWeight: 900,
+    fontSize: "2.4rem",
+    color: theme.colors.orange,
+    lineHeight: 1,
+  },
+  scoreLabel: {
+    fontSize: "0.78rem",
+    color: theme.colors.muted,
+    lineHeight: 1.4,
+  },
   step: {
     display: "flex",
     gap: "0.75rem",
@@ -81,6 +148,24 @@ const styles = {
     gap: "0.6rem",
   },
   pathTick: { color: theme.colors.orange, fontWeight: 800 },
+  planStep: {
+    display: "flex",
+    gap: "0.75rem",
+    padding: "0.5rem 0",
+    borderBottom: "1px solid rgba(17,17,17,0.08)",
+    fontSize: "0.92rem",
+    lineHeight: 1.55,
+  },
+  planStepLast: { borderBottom: "none" },
+  riskItem: {
+    fontSize: "0.9rem",
+    lineHeight: 1.55,
+    padding: "0.3rem 0",
+    display: "flex",
+    gap: "0.6rem",
+    color: "#8B1A0A",
+  },
+  riskTick: { fontWeight: 800, color: "#8B1A0A" },
   ctaRow: { display: "grid", gap: "0.65rem", marginTop: "1.5rem" },
   cta: {
     display: "block",
@@ -117,9 +202,10 @@ const styles = {
   },
 };
 
-export default function QuizResultCard({ persona, confidence, onRestart }) {
+export default function QuizResultCard({ persona, personaKey, blueprint, confidence, onRestart }) {
   if (!persona) return null;
 
+  const bp = blueprint || getBlueprint(personaKey || "builder");
   const steps = Array.isArray(persona.steps) ? persona.steps : [];
 
   return (
@@ -141,6 +227,69 @@ export default function QuizResultCard({ persona, confidence, onRestart }) {
           <p style={styles.blockTitle}>Your business model</p>
           <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>{persona.businessModel}</p>
         </div>
+      )}
+
+      {bp && (
+        <>
+          <div style={styles.bpBlock}>
+            <p style={styles.bpTitle}>Your specific recommendation</p>
+            <p style={styles.bpText}>{bp.businessRecommendation}</p>
+          </div>
+
+          <div style={styles.metaGrid}>
+            <div style={styles.metaCard}>
+              <span style={styles.metaLabel}>Traffic source</span>
+              <p style={styles.metaValue}>{bp.trafficSource}</p>
+            </div>
+            <div style={styles.metaCard}>
+              <span style={styles.metaLabel}>Product type</span>
+              <p style={styles.metaValue}>{bp.productType}</p>
+            </div>
+            <div style={styles.metaCard}>
+              <span style={styles.metaLabel}>Business model</span>
+              <p style={styles.metaValue}>{bp.businessModel}</p>
+            </div>
+          </div>
+
+          <div style={styles.scoreRow}>
+            <div style={styles.scoreNum}>{bp.opportunityScore}</div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: "0.85rem" }}>Opportunity score</div>
+              <div style={styles.scoreLabel}>{bp.revenuePotential}</div>
+            </div>
+          </div>
+
+          {Array.isArray(bp.actionPlan) && bp.actionPlan.length > 0 && (
+            <div style={styles.block}>
+              <p style={styles.blockTitle}>Your 30-day action plan</p>
+              {bp.actionPlan.map((step, i) => (
+                <p key={step + i} style={{ ...styles.planStep, ...(i === bp.actionPlan.length - 1 ? styles.planStepLast : null) }}>
+                  <span style={styles.stepNum}>{i + 1}</span>
+                  <span>{step}</span>
+                </p>
+              ))}
+            </div>
+          )}
+
+          {Array.isArray(bp.riskFactors) && bp.riskFactors.length > 0 && (
+            <div style={styles.block}>
+              <p style={styles.blockTitle}>Risk factors to watch</p>
+              {bp.riskFactors.map((r, i) => (
+                <p key={r + i} style={styles.riskItem}>
+                  <span style={styles.riskTick}>!</span>
+                  <span>{r}</span>
+                </p>
+              ))}
+            </div>
+          )}
+
+          {bp.monetizationPath && (
+            <div style={styles.block}>
+              <p style={styles.blockTitle}>Best monetization path</p>
+              <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>{bp.monetizationPath}</p>
+            </div>
+          )}
+        </>
       )}
 
       {steps.length > 0 && (

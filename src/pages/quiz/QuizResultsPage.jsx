@@ -4,24 +4,25 @@
 // The email opt-in sits BELOW the result and is best-effort. Submitting it
 // captures the contact (Brevo) with the persona, persists the quiz and sends
 // the roadmap email. If any of that fails, the visitor still has their
-// roadmap â€” we just say so quietly.
+// roadmap — we just say so quietly.
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
-import QuizResultCard from "../../components/quiz/QuizResultCard.jsx";
-import QuizPersonaOfferCard from "../../components/quiz/QuizPersonaOfferCard.jsx";
-import QuizEmailCapture from "../../components/quiz/QuizEmailCapture.jsx";
-import { getPersona } from "../../lib/quiz/personas.js";
-import api from "../../services/api";
+import React, { useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import QuizResultCard from '../../components/quiz/QuizResultCard.jsx';
+import QuizPersonaOfferCard from '../../components/quiz/QuizPersonaOfferCard.jsx';
+import QuizEmailCapture from '../../components/quiz/QuizEmailCapture.jsx';
+import { getPersona } from '../../lib/quiz/personas.js';
+import { getBlueprint } from '../../lib/quiz/blueprints.js';
+import api from '../../services/api';
 
-const RESULT_KEY = "dd-quiz-results";
+const RESULT_KEY = 'dd-quiz-results';
 
 export default function QuizResultsPage() {
   const location = useLocation();
   const [state] = useState(location.state || null);
   const [stored] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(RESULT_KEY) || "null");
+      return JSON.parse(localStorage.getItem(RESULT_KEY) || 'null');
     } catch {
       return null;
     }
@@ -45,8 +46,8 @@ export default function QuizResultsPage() {
 
   useEffect(() => {
     if (!payload) {
-      // No result in state or storage â€” send them back to the start.
-      window.location.replace("/quiz");
+      // No result in state or storage — send them back to the start.
+      window.location.replace('/quiz');
     }
   }, [payload]);
 
@@ -54,20 +55,20 @@ export default function QuizResultsPage() {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      await api.post("quiz.submit", {
+      await api.post('quiz.submit', {
         answers: payload.answers || {},
         persona: payload.persona,
         name,
         email: address,
-        source: "digital-superpower-quiz",
-        mode: "freeMode",
+        source: 'digital-superpower-quiz',
+        mode: 'freeMode',
       });
       setEmail(address);
       setSent(true);
     } catch (err) {
       // Never block the result on this. The roadmap is already on screen.
       setSubmitError(
-        "We could not save that just now â€” your roadmap above is already yours. Try again later if you want it emailed."
+        'We could not save that just now — your roadmap above is already yours. Try again later if you want it emailed.'
       );
     } finally {
       setSubmitting(false);
@@ -78,43 +79,43 @@ export default function QuizResultsPage() {
 
   return (
     <div>
-      <QuizResultCard persona={persona} confidence={payload.confidence} />
+      <QuizResultCard persona={persona} personaKey={payload.persona} blueprint={getBlueprint(payload.persona)} confidence={payload.confidence} />
 
-      <div id="recommended-offer">
+      <div id='recommended-offer'>
         <QuizPersonaOfferCard personaKey={payload.persona} />
       </div>
 
       <div
         style={{
-          maxWidth: "680px",
-          margin: "0 auto",
-          padding: "0 1.25rem 3rem",
+          maxWidth: '680px',
+          margin: '0 auto',
+          padding: '0 1.25rem 3rem',
         }}
       >
         {sent ? (
           <div
             style={{
-              border: "1px solid #111111",
-              backgroundColor: "#FFFFFF",
-              padding: "1.25rem",
+              border: '1px solid #111111',
+              backgroundColor: '#FFFFFF',
+              padding: '1.25rem',
             }}
           >
             <p
               style={{
-                fontSize: "0.68rem",
+                fontSize: '0.68rem',
                 fontWeight: 800,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#47B7D4",
-                margin: "0 0 0.5rem",
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: '#47B7D4',
+                margin: '0 0 0.5rem',
               }}
             >
               On its way
             </p>
-            <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>
               Your roadmap is on its way to <strong>{email}</strong>. Check your
               inbox for the next three moves, and expect one useful email a
-              week â€” no noise.
+              week — no noise.
             </p>
           </div>
         ) : (
