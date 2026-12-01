@@ -37,33 +37,43 @@ export function currentUserId() {
 /* ------------------------------------------------------------------ */
 
 /** Static Gemini model list — the default source for the model picker. */
+
+export const OMNIROUTE_MODELS = {
+  auto: "auto/best-chat",
+  coding: "auto/coding:free",
+  vision: "auto/vision",
+};
+
 export const GEMINI_MODELS = {
   flash: "gemini-2.5-flash-preview-04-17",
   pro: "gemini-2.5-pro-preview-06-05",
 };
 
-/**
- * Static fallback groups so the model dropdown keeps working when the
- * backend / OmniRoute are unreachable. Mirrors the shape of GET /api/models
- * ({ ok, groups: [{ tier, models: [{ id, name, ... }] }] }).
- */
 export function staticGeminiModelGroups() {
   return {
     ok: true,
-    source: "static-gemini",
+    source: "static-omniroute",
     groups: [
       {
-        tier: "gemini",
-        label: "Google Gemini (direct)",
+        tier: "omniroute",
+        label: "OmniRoute Local (Primary)",
         models: [
-          { id: GEMINI_MODELS.flash, name: "Gemini 2.5 Flash (preview)", tier: "gemini", provider: "gemini" },
-          { id: GEMINI_MODELS.pro, name: "Gemini 2.5 Pro (preview)", tier: "gemini", provider: "gemini" },
+          { id: OMNIROUTE_MODELS.auto, name: "Auto Best Chat (OmniRoute)", tier: "omniroute", provider: "omniroute" },
+          { id: OMNIROUTE_MODELS.coding, name: "Auto Coding Free (OmniRoute)", tier: "omniroute", provider: "omniroute" },
+          { id: OMNIROUTE_MODELS.vision, name: "Auto Vision (OmniRoute)", tier: "omniroute", provider: "omniroute" },
+        ],
+      },
+      {
+        tier: "gemini",
+        label: "Google Gemini (Direct)",
+        models: [
+          { id: GEMINI_MODELS.flash, name: "Gemini 2.5 Flash", tier: "gemini", provider: "gemini" },
+          { id: GEMINI_MODELS.pro, name: "Gemini 2.5 Pro", tier: "gemini", provider: "gemini" },
         ],
       },
     ],
   };
 }
-
 /**
  * Secondary source: OmniRoute's live model list. Used ONLY when
  * VITE_OMNIROUTE_BASE_URL is configured. Never throws — an offline
