@@ -13,7 +13,7 @@ const CONFIG = {
     philosophy: "Flat Soft Brutalism",
     tokens: {
       colors: {
-        background: "#FFF9FC",
+        background: "#FFFF9C",
         card: "#FFFFFF",
         text: {
           primary: "#111111",
@@ -22,7 +22,7 @@ const CONFIG = {
         accents: {
           orange: "#F18B25",
           aquaBlue: "#47B7D4",
-          darkRed: "#C20F0A",
+          darkRed: "#961A0E",
         },
       },
       typography: {
@@ -57,23 +57,23 @@ const CONFIG = {
       "ALL cards must have a 1px solid black border (#111111).",
       "Headings must always use Inter.",
       "Primary buttons use Orange (#F18B25), Secondary use Aqua Blue (#47B7D4).",
-      "Background must remain Off-White/Cream (#FFF9FC) for maximum contrast.",
+      "Background must remain Off-White/Cream (#FFFF9C) for maximum contrast.",
       "Logo must always appear as one word: DigitallyDefined.",
       "Logo must use a 1px thin black frame with Digitally in black and Defined in orange italic.",
     ],
   },
 
   colors: {
-    background: "#FFF9FC",
-    backgroundAlt: "#FFF9FC",
+    background: "#FFFF9C",
+    backgroundAlt: "#FFFF9C",
     dark: "#111111",
     primary: "#F18B25",
     accent: "#47B7D4",
     text: "#111111",
-    textMuted: "#5F5F5F",
+    textMuted: "#656963",
     border: "#111111",
     surface: "#FFFFFF",
-    bone: "#FFF9FC",
+    bone: "#FFFF9C",
     darkBorder: "#111111",
     success: "#16A34A",
     successTint: "#DCFCE7",
@@ -81,9 +81,9 @@ const CONFIG = {
     infoTint: "rgba(71, 183, 212, 0.10)",
     warning: "#F18B25",
     warningTint: "rgba(241, 139, 37, 0.10)",
-    danger: "#C20F0A",
+    danger: "#961A0E",
     dangerTint: "#FEF2F2",
-    panel: "#FFF9FC",
+    panel: "#FFFF9C",
     featureSurface: "#FFFFFF",
     gold: "#F18B25",
     hotTint: "rgba(241, 139, 37, 0.10)",
