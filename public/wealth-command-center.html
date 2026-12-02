@@ -19,22 +19,22 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['DM Sans','Inter','system-ui',
 *{font-family:'DM Sans', sans-serif','Inter','DM Sans', sans-serif,sans-serif;box-sizing:border-box;margin:0;padding:0;border-radius:0px
 .font-heading,h1,h2,h3,h4,h5,h6,.font-black{font-family:'Inter','DM Sans', sans-serif,sans-serif}
 :root,[data-theme="light"]{
-  --bg:#FFF9FC;--bg-2:#FFFFFF;--bg-3:#F7F3EE;--bg-4:#F0EBE3;
+  --bg:#FFFF9C;--bg-2:#FFFFFF;--bg-3:#F7F3EE;--bg-4:#F0EBE3;
   --text:#2D3748;--text-2:#4A5568;--text-3:#718096;--text-4:#A0AEC0;--text-inv:#FFFFFF;
   --frame:#000000;--frame-2:#2D3748;--frame-3:#E2E8F0;
-  --accent:#47B7D4;--accent-2:#F18B25;--accent-3:#c20f0a;
-  --success:#47B7D4;--danger:#C20F0A;
+  --accent:#47B7D4;--accent-2:#F18B25;--accent-3:#961A0E;
+  --success:#47B7D4;--danger:#961A0E;
   --shadow:none;--shadow-sm:none;
   --btn-bg:var(--frame);--btn-text:var(--bg);
   --toast-bg:var(--frame);--toast-text:var(--bg);
   --nav-active:var(--bg-3);
 }
 [data-theme="dark"]{
-  --bg:#FFF9FC;--bg-2:#ffffff;--bg-3:#ffffff;--bg-4:#222738;
-  --text:#F7FAFC;--text-2:#CBD5E0;--text-3:#8896AB;--text-4:#5A6578;--text-inv:#FFF9FC;
+  --bg:#FFFF9C;--bg-2:#ffffff;--bg-3:#ffffff;--bg-4:#222738;
+  --text:#F7FAFC;--text-2:#CBD5E0;--text-3:#8896AB;--text-4:#5A6578;--text-inv:#FFFF9C;
   --frame:#F7FAFC;--frame-2:#2D3548;--frame-3:#2d3748;
-  --accent:#47B7D4;--accent-2:#F18B25;--accent-3:#c20f0a;
-  --success:#47B7D4;--danger:#C20F0A;
+  --accent:#47B7D4;--accent-2:#F18B25;--accent-3:#961A0E;
+  --success:#47B7D4;--danger:#961A0E;
   --shadow:none;--shadow-sm:none;
   --btn-bg:var(--accent);--btn-text:var(--text-inv);
   --toast-bg:var(--accent);--toast-text:var(--text-inv);
@@ -481,9 +481,9 @@ body{overflow-x:hidden}
 <p class="text-xs font-semibold t-3">Choose how DIGITALLY<em style="color:#F18B25;font-style:italic">DEFINED</em> looks to you</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="theme-options">
-<button class="theme-option" id="opt-light" onclick="setTheme('light')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">☀️</span><p class="font-black uppercase tracking-wider text-sm t-1">Light</p></div><p class="text-xs mb-3 t-3">Cream background · Dark text</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFF9FC;border:2px solid #000"></div><div class="w-8 h-8" style="background:#47B7D4"></div><div class="w-8 h-8" style="background:#F18B25"></div><div class="w-8 h-8" style="background:#c20f0a"></div></div></button>
-<button class="theme-option" id="opt-dark" onclick="setTheme('dark')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">🌙</span><p class="font-black uppercase tracking-wider text-sm t-1">Dark</p></div><p class="text-xs mb-3 t-3">Deep black · Light text</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFF9FC;border:2px solid #2D3548"></div><div class="w-8 h-8" style="background:#47B7D4"></div><div class="w-8 h-8" style="background:#F18B25"></div><div class="w-8 h-8" style="background:#c20f0a"></div></div></button>
-<button class="theme-option" id="opt-auto" onclick="setTheme('auto')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">💻</span><p class="font-black uppercase tracking-wider text-sm t-1">Auto</p></div><p class="text-xs mb-3 t-3">Match your operating system</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFF9FC;border:2px solid #000"></div><div class="w-8 h-8" style="background:#FFF9FC;border:2px solid #2D3548"></div></div></button>
+<button class="theme-option" id="opt-light" onclick="setTheme('light')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">☀️</span><p class="font-black uppercase tracking-wider text-sm t-1">Light</p></div><p class="text-xs mb-3 t-3">Cream background · Dark text</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFFF9C;border:2px solid #000"></div><div class="w-8 h-8" style="background:#47B7D4"></div><div class="w-8 h-8" style="background:#F18B25"></div><div class="w-8 h-8" style="background:#961A0E"></div></div></button>
+<button class="theme-option" id="opt-dark" onclick="setTheme('dark')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">🌙</span><p class="font-black uppercase tracking-wider text-sm t-1">Dark</p></div><p class="text-xs mb-3 t-3">Deep black · Light text</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFFF9C;border:2px solid #2D3548"></div><div class="w-8 h-8" style="background:#47B7D4"></div><div class="w-8 h-8" style="background:#F18B25"></div><div class="w-8 h-8" style="background:#961A0E"></div></div></button>
+<button class="theme-option" id="opt-auto" onclick="setTheme('auto')"><div class="flex items-center gap-2 mb-2"><span class="text-xl">💻</span><p class="font-black uppercase tracking-wider text-sm t-1">Auto</p></div><p class="text-xs mb-3 t-3">Match your operating system</p><div class="flex gap-1"><div class="w-8 h-8" style="background:#FFFF9C;border:2px solid #000"></div><div class="w-8 h-8" style="background:#FFFF9C;border:2px solid #2D3548"></div></div></button>
 </div>
 <p class="text-xs font-bold mt-4 t-3">Currently active: <span id="current-theme-label" class="accent">Light</span></p>
 </div>

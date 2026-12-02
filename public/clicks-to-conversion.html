@@ -24,7 +24,7 @@
     <style>
         body {
             font-family:'Inter', sans-serif;
-            background-color: #FFF9FC;
+            background-color: #FFFF9C;
             color: #111111;
         }
 
@@ -45,7 +45,7 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FFF9FC;
+            background: #FFFF9C;
             border-left: 1px solid #111111;
         }
         ::-webkit-scrollbar-thumb {
@@ -95,7 +95,7 @@
    scripts/apply_brand.py — do not hand-edit the copies.
 
    Spec (from the official brand file):
-     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #961A0E important
      • 1px solid #111111 frame on every card, button, badge, input
      • rounded-none: 0px radius everywhere
      • flat: no box-shadows, no gradients-as-decoration
@@ -108,10 +108,10 @@
   /* ── 1. Brand roles ─────────────────────────────────────────────────── */
   --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
   --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
-  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+  --dd-red:    #961A0E !important;   /* IMPORTANT — alerts, security, critical only  */
 
   /* ── 2. Surfaces ────────────────────────────────────────────────────── */
-  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-bg:             #FFFF9C !important;  /* page */
   --dd-card:           #FFFFFF !important;  /* card / panel face */
   --dd-panel:          #FFFAF5 !important;  /* inset well */
   --dd-dark:           #111111 !important;  /* brutal-dark block */
@@ -453,7 +453,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             <!-- 03 PRICING POWER MATRIX -->
             <div class="bg-white border border-[#111111] p-6">
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs font-black tracking-widest text-[#C20F0A] uppercase">03</span>
+                    <span class="text-xs font-black tracking-widest text-[#961A0E] uppercase">03</span>
                     <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Pricing Power Matrix</h2>
                 </div>
                 <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Are you an owner or an underpaid employee? Price against perceived value, not against the cheapest competitor.</p>
@@ -642,7 +642,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             <!-- 08 AUTHORITY INDEX -->
             <div class="bg-white border border-[#111111] p-6">
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs font-black tracking-widest text-[#C20F0A] uppercase">08</span>
+                    <span class="text-xs font-black tracking-widest text-[#961A0E] uppercase">08</span>
                     <h2 class="text-base font-black uppercase text-[#111111] tracking-wider">Authority Index</h2>
                 </div>
                 <p class="text-xs text-gray-500 mb-4 border-b border-[#111111] pb-3">Authority is what lets you charge more and get fewer no's. Score your five trust signals.</p>
@@ -786,17 +786,17 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Break-Even ROAS</span>
                         <span class="text-3xl font-black text-[#47B7D4]" id="res-roas">0.00</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">Revenue back per $1 ad</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Max Ad Spend To Break Even</span>
                         <span class="text-3xl font-black text-[#111111]" id="res-maxspend">$0</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">Above this = cash loss</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Actual ROAS</span>
                         <span class="text-3xl font-black text-[#111111]" id="res-actual-roas">0.00</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">From your ad revenue</span>
@@ -847,12 +847,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Your Leak</span>
                         <span class="text-lg font-black text-[#111111]" id="fn-leak-stage">—</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="fn-leak-pct">—</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#C20F0A] text-white">
+                    <div class="border border-[#111111] p-4 bg-[#961A0E] text-white">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-white">Est. Revenue On The Table</span>
                         <span class="text-2xl font-black text-white" id="fn-leak-revenue">$0</span>
                         <span class="block text-[10px] font-bold text-white uppercase mt-1">If your leak ran at a healthy 25%</span>
@@ -868,13 +868,13 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             <!-- 03 result panel -->
             <div class="bg-white border border-[#111111] p-6">
                 <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
-                    <span class="inline-block w-2 h-4 bg-[#C20F0A]"></span>
+                    <span class="inline-block w-2 h-4 bg-[#961A0E]"></span>
                     <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Pricing Power — Live Matrix</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
                     <!-- 2x2 quadrant grid -->
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] relative">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C] relative">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-3">2×2 Position Matrix</span>
                         <div class="grid grid-cols-2 gap-0 border border-[#111111] relative" style="height: 220px;">
                             <div class="border border-[#111111] p-2 flex flex-col justify-between">
@@ -890,7 +890,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                                 <span class="text-[9px] font-bold text-gray-400">Low Effort / Low Value</span>
                             </div>
                             <div class="border border-[#111111] p-2 flex flex-col justify-between" id="quad-risk">
-                                <span class="text-[9px] font-black uppercase text-[#C20F0A]">At Risk — Rebuild</span>
+                                <span class="text-[9px] font-black uppercase text-[#961A0E]">At Risk — Rebuild</span>
                                 <span class="text-[9px] font-bold text-gray-400">High Effort / Low Value</span>
                             </div>
                             <!-- plot dot -->
@@ -900,12 +900,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 
                     <!-- headroom readout -->
                     <div class="flex flex-col gap-4">
-                        <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex-1">
+                        <div class="border border-[#111111] p-4 bg-[#FFFF9C] flex-1">
                             <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Price Growth Headroom</span>
                             <span class="text-3xl font-black text-[#F18B25]" id="pp-headroom">$0</span>
                             <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="pp-headroom-pct">0% of perceived value</span>
                         </div>
-                        <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex-1">
+                        <div class="border border-[#111111] p-4 bg-[#FFFF9C] flex-1">
                             <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Your True Hourly Rate</span>
                             <span class="text-2xl font-black text-[#111111]" id="pp-rate">$0/hr</span>
                             <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="pp-rate-note">Owner or employee — the number decides</span>
@@ -927,7 +927,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Estimated Asset Value</span>
                         <span class="text-3xl font-black text-[#47B7D4]" id="av-value">$0</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="av-value-note">MRR × 12 × multiple</span>
@@ -954,7 +954,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
                     <!-- radial-style score -->
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex flex-col items-center justify-center">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C] flex flex-col items-center justify-center">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2">Composite Score / 100</span>
                         <span class="text-5xl font-black text-[#47B7D4] leading-none" id="ss-score">0</span>
                         <span class="text-xs font-bold uppercase tracking-widest mt-2" id="ss-band">—</span>
@@ -964,12 +964,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     <div class="flex flex-col gap-3">
                         <div class="flex items-center gap-2">
                             <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Time Dependence</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ss-bar-time" style="width: 0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ss-bar-time" style="width: 0%;"></div></div>
                             <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-time">3</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-28 shrink-0 text-[10px] font-black uppercase text-[#111111]">Client Concentration</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ss-bar-client" style="width: 0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ss-bar-client" style="width: 0%;"></div></div>
                             <span class="w-8 text-right text-xs font-black text-[#111111]" id="ss-bval-client">5</span>
                         </div>
                         <div class="flex items-center gap-2">
@@ -1004,12 +1004,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Value of Time Reclaimed</span>
                         <span class="text-2xl font-black text-[#47B7D4]" id="am-value">$0</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="am-value-note">per week</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Monthly Automation Value</span>
                         <span class="text-2xl font-black text-[#111111]" id="am-monthly">$0</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">what your system buys back</span>
@@ -1035,12 +1035,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Monthly Rerun Revenue</span>
                         <span class="text-2xl font-black text-[#F18B25]" id="rr-revenue">$0</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">repeats you've already earned</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Loyalty Rate</span>
                         <span class="text-2xl font-black text-[#111111]" id="rr-loyal">0%</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">customers who come back</span>
@@ -1061,36 +1061,36 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             <!-- 08 result panel -->
             <div class="bg-white border border-[#111111] p-6">
                 <div class="flex items-center gap-2 mb-4 border-b border-[#111111] pb-3">
-                    <span class="inline-block w-2 h-4 bg-[#C20F0A]"></span>
+                    <span class="inline-block w-2 h-4 bg-[#961A0E]"></span>
                     <h3 class="text-sm font-black uppercase text-[#111111] tracking-widest">Authority Index — Trust Capital</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC] flex flex-col items-center justify-center">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C] flex flex-col items-center justify-center">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2">Composite Authority / 100</span>
-                        <span class="text-5xl font-black text-[#C20F0A] leading-none" id="ai-score">0</span>
+                        <span class="text-5xl font-black text-[#961A0E] leading-none" id="ai-score">0</span>
                         <span class="text-xs font-bold uppercase tracking-widest mt-2" id="ai-band">—</span>
                     </div>
                     <div class="flex flex-col gap-3">
                         <div class="flex items-center gap-2">
                             <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Expertise</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-expertise" style="width:0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ai-bar-expertise" style="width:0%;"></div></div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Visibility</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-visibility" style="width:0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ai-bar-visibility" style="width:0%;"></div></div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Proof</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-proof" style="width:0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ai-bar-proof" style="width:0%;"></div></div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Positioning</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-positioning" style="width:0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ai-bar-positioning" style="width:0%;"></div></div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-24 shrink-0 text-[10px] font-black uppercase text-[#111111]">Trust</span>
-                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#C20F0A]" id="ai-bar-trust" style="width:0%;"></div></div>
+                            <div class="flex-1 h-3 bg-gray-100 border border-[#111111]"><div class="h-full bg-[#961A0E]" id="ai-bar-trust" style="width:0%;"></div></div>
                         </div>
                     </div>
                 </div>
@@ -1109,12 +1109,12 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Runway</span>
                         <span class="text-2xl font-black text-[#111111]" id="er-runway-out">0 mo</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">cash to keep the lights on</span>
                     </div>
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Owner Load</span>
                         <span class="text-2xl font-black text-[#111111]" id="er-load-out">0 hrs</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1" id="er-load-note">you are the bottleneck</span>
@@ -1140,7 +1140,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="border border-[#111111] p-4 bg-[#FFF9FC]">
+                    <div class="border border-[#111111] p-4 bg-[#FFFF9C]">
                         <span class="block text-[10px] font-black uppercase tracking-wider text-gray-500">Passive Ratio</span>
                         <span class="text-2xl font-black text-[#47B7D4]" id="ly-ratio">0%</span>
                         <span class="block text-[10px] font-bold text-gray-500 uppercase mt-1">income that runs without you</span>
@@ -1164,13 +1164,13 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             </div>
 
             <!-- CTA STRIP -->
-            <div class="border-2 border-[#111111] bg-[#111111] text-[#FFF9FC] p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="border-2 border-[#111111] bg-[#111111] text-[#FFFF9C] p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
                     <span class="text-[10px] font-black uppercase tracking-widest text-[#F18B25] block mb-1">THE NEXT STEP</span>
                     <h3 class="text-lg sm:text-xl font-black uppercase tracking-tight m-0">Know Your Numbers. Own The System.</h3>
                 </div>
                 <button onclick="ctaClick()"
-                        class="bg-[#F18B25] hover:bg-[#FFF9FC] hover:text-[#111111] text-[#111111] font-black uppercase text-sm py-3 px-6 border border-[#F18B25] hover:border-[#111111] transition-colors">
+                        class="bg-[#F18B25] hover:bg-[#FFFF9C] hover:text-[#111111] text-[#111111] font-black uppercase text-sm py-3 px-6 border border-[#F18B25] hover:border-[#111111] transition-colors">
                     Get The Full Cash Sovereignty System
                 </button>
             </div>
@@ -1199,7 +1199,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
             else toast.innerText = msg;
 
             if (isError) {
-                toast.className = "fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#C20F0A] text-white px-5 py-3 font-bold text-xs uppercase shadow-none transition-all";
+                toast.className = "fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#961A0E] text-white px-5 py-3 font-bold text-xs uppercase shadow-none transition-all";
             } else {
                 toast.className = "fixed bottom-6 right-6 z-50 flex items-center justify-between border border-[#111111] bg-[#47B7D4] text-[#111111] px-5 py-3 font-bold text-xs uppercase shadow-none transition-all";
             }
@@ -1284,8 +1284,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `For every $1 in ads you need $${breakevenROAS.toFixed(2)} back just to break even. You're pulling ${actualROAS.toFixed(2)} — you're ahead.`;
             } else {
                 verdict.innerText = "ABOVE BREAK-EVEN — YOU'RE BLEEDING";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `For every $1 in ads you need $${breakevenROAS.toFixed(2)} back just to break even. You're at ${actualROAS.toFixed(2)} — fix your funnel before you spend more.`;
             }
         }
@@ -1349,8 +1349,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = "Your funnel is holding up. Push AOV or volume, not the plumbing.";
             } else {
                 verdict.innerText = "LEAK DETECTED — " + leakStage.toUpperCase();
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `This stage converts at ${leakPct.toFixed(1)}%. A 25% baseline here would recover ${fmt(leakedRevenue)}/month. Fix this before scaling ad spend.`;
             }
 
@@ -1402,9 +1402,9 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `You're priced ${fmt(headroom)} below perceived value. Raising toward ${fmt(value)} adds margin without losing the sale.`;
             } else {
                 verdict.innerText = "PRICED AT CEILING — REBUILD VALUE";
-                verdict.style.color = '#C20F0A';
-                verdictBox.style.borderColor = '#C20F0A';
-                dot.style.background = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                verdictBox.style.borderColor = '#961A0E';
+                dot.style.background = '#961A0E';
                 plain.innerText = "Your price meets or exceeds perceived value. Fix the value stack before touching the number, or you'll churn customers.";
             }
 
@@ -1444,8 +1444,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `Your asset is worth ${fmt(assetValue)}, but the ${multiple.toFixed(1)}x multiple drags it down. Add more recurring revenue or automation to push it above 5x.`;
             } else {
                 verdict.innerText = "NO RECURRING ENGINE YET";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = "With zero MRR, you have no asset value to sell. The multiple is meaningless until there's recurring revenue.";
             }
         }
@@ -1508,10 +1508,10 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = "You have assets but still trade too much time. Pick one pillar — automation or recurring revenue — and push it this quarter.";
             } else {
                 band.innerText = "TRADE-OF-TIME — LOW SOVEREIGNTY";
-                band.style.color = '#C20F0A';
+                band.style.color = '#961A0E';
                 verdict.innerText = "LOW SOVEREIGNTY";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = "Right now you're selling hours, not assets. Build one digital asset with recurring revenue and your score moves fast.";
             }
         }
@@ -1548,8 +1548,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `You're reclaiming ${fmt(weekValue)}/week, but coverage is only ${cov}%. Automate the top two manual tasks and this score jumps fast.`;
             } else {
                 verdict.innerText = "MANUAL BOTTLENECK — YOU'RE THE ENGINE";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `Low coverage means your revenue still depends on you clicking things. Every ${hours} hrs/week you automate is real cash back.`;
             }
         }
@@ -1583,8 +1583,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `A ${rate}% rerun rate is decent but not compounding hard. A win-back or subscription nudge could add ${fmt(customers * repeatAov * 0.1)} per 10-point gain.`;
             } else {
                 verdict.innerText = "ONE-SHOT BUYERS — JOB, NOT ASSET";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `Only ${rate}% come back, so ${fmt(monthly)}/month is repeat cash and the rest is fresh acquisition. Build a rerun offer to turn one-time buyers into recurring ones.`;
             }
         }
@@ -1643,10 +1643,10 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = "People trust you in a niche but don't yet see you as the category. Your ceiling is " + weakest.name.toLowerCase() + " — that one lift moves the whole index.";
             } else {
                 band.innerText = "LOW AUTHORITY — YOU'RE THE DISCOUNT";
-                band.style.color = '#C20F0A';
+                band.style.color = '#961A0E';
                 verdict.innerText = "WEAK AUTHORITY";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = "Low authority means you compete on price. Attack your weakest signal — " + weakest.name.toLowerCase() + " — because that's where trust is leaking.";
             }
         }
@@ -1682,8 +1682,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `It's a business, not yet an asset. ${ownerHours} hrs/week of you is what a buyer would discount. Document ${100 - docs}% more and cut owner hours to lift the score.`;
             } else {
                 verdict.innerText = "KEY-MAN RISK — YOU'RE THE PRODUCT";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `If you stopped tomorrow, revenue stops too. ${ownerHours} hrs/week + only ${docs}% docs = a job, not an asset. Start the exit now.`;
             }
         }
@@ -1724,8 +1724,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 plain.innerText = `Only ${Math.round(passiveRatio)}% is passive — the other ${100 - Math.round(passiveRatio)}% still costs you time. Shifting 10 points to passive adds ${fmt(active * 0.1)} to your freedom runway.`;
             } else {
                 verdict.innerText = "NO LEGACY YET — YOU OWN HOURS, NOT AN ENGINE";
-                verdict.style.color = '#C20F0A';
-                box.style.borderColor = '#C20F0A';
+                verdict.style.color = '#961A0E';
+                box.style.borderColor = '#961A0E';
                 plain.innerText = `Almost all income stops when you stop working. Convert a slice of that ${fmt(active)}/mo of active income into recurring systems and the yield starts.`;
             }
         }

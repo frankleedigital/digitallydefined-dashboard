@@ -16,8 +16,8 @@
                     colors: {
                         'dd-blue': '#47B7D4',
                         'dd-orange': '#F18B25',
-                        'dd-red': '#C20F0A',
-                        'dd-cream': '#FFF9FC',
+                        'dd-red': '#961A0E',
+                        'dd-cream': '#FFFF9C',
                         'dd-black': '#111111',
                         'dd-text': '#111111',
                     },
@@ -36,13 +36,13 @@
     </script>
 
     <style>
-        body { background-color: #FFF9FC; color: #111111; -webkit-font-smoothing: antialiased; }
+        body { background-color: #FFFF9C; color: #111111; -webkit-font-smoothing: antialiased; }
 
         .in-input {
             width: 100%; background: #fff; border: 1px solid #111111; padding: 0.5rem 0.6rem;
             font-family:'DM Sans', sans-serif; font-size: 0.9rem; border-radius:0px all 0.2s ease;
         }
-        .in-input:focus { outline: none; background-color: #FFF9FC; box-shadow:none}
+        .in-input:focus { outline: none; background-color: #FFFF9C; box-shadow:none}
         .in-input::placeholder { color: #5F5F5F; }
 
         .section-header {
@@ -67,7 +67,7 @@
         }
         .badge-pass { background-color: #47B7D4; color: #111111; }
         .badge-mid { background-color: #F18B25; color: #111111; }
-        .badge-fail { background-color: #C20F0A; color: #fff; }
+        .badge-fail { background-color: #961A0E; color: #fff; }
         .badge-idle { background-color: #fff; color: #111111; }
 
         .score-num { font-family:'DM Sans', sans-serif; font-weight: 700; font-size: 1.05rem; color: #111111; }
@@ -96,7 +96,7 @@
         .kv { display: grid; grid-template-columns: 150px 1fr; gap: 0; }
         .kv > div:nth-child(odd) {
             font-family:'Inter', sans-serif; font-weight: 700; font-size: 0.68rem; text-transform: uppercase;
-            letter-spacing: 0.04em; background: #FFF9FC; padding: 0.5rem 0.6rem; border: 1px solid #111111;
+            letter-spacing: 0.04em; background: #FFFF9C; padding: 0.5rem 0.6rem; border: 1px solid #111111;
         }
         .kv > div:nth-child(even) {
             font-family:'DM Sans', sans-serif; font-size: 0.85rem; padding: 0.5rem 0.6rem; border: 1px solid #111111; background: #fff;
@@ -115,7 +115,7 @@
    scripts/apply_brand.py — do not hand-edit the copies.
 
    Spec (from the official brand file):
-     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #961A0E important
      • 1px solid #111111 frame on every card, button, badge, input
      • rounded-none: 0px radius everywhere
      • flat: no box-shadows, no gradients-as-decoration
@@ -128,10 +128,10 @@
   /* ── 1. Brand roles ─────────────────────────────────────────────────── */
   --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
   --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
-  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+  --dd-red:    #961A0E !important;   /* IMPORTANT — alerts, security, critical only  */
 
   /* ── 2. Surfaces ────────────────────────────────────────────────────── */
-  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-bg:             #FFFF9C !important;  /* page */
   --dd-card:           #FFFFFF !important;  /* card / panel face */
   --dd-panel:          #FFFAF5 !important;  /* inset well */
   --dd-dark:           #111111 !important;  /* brutal-dark block */
@@ -436,7 +436,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Competition Level</label>
-                        <input id="m_comp" data-k="m_comp" type="range" min="1" max="10" value="4" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <input id="m_comp" data-k="m_comp" type="range" min="1" max="10" value="4" class="flex-1 accent-[#961A0E]" oninput="render()">
                         <span data-val="m_comp" class="score-num w-8 text-right">4</span>
                     </div>
                     <div class="flex items-center gap-3">
@@ -505,7 +505,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Maintenance Complexity</label>
-                        <input id="d_maint" data-k="d_maint" type="range" min="1" max="10" value="3" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <input id="d_maint" data-k="d_maint" type="range" min="1" max="10" value="3" class="flex-1 accent-[#961A0E]" oninput="render()">
                         <span data-val="d_maint" class="score-num w-8 text-right">3</span>
                     </div>
                     <div class="flex items-center gap-3 mt-2 border-t border-dd-black pt-3">
@@ -573,7 +573,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Revenue Potential</label>
-                        <input id="f_rev" data-k="f_rev" type="range" min="1" max="10" value="8" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <input id="f_rev" data-k="f_rev" type="range" min="1" max="10" value="8" class="flex-1 accent-[#961A0E]" oninput="render()">
                         <span data-val="f_rev" class="score-num w-8 text-right">8</span>
                     </div>
                 </div>
@@ -607,7 +607,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 <div class="section-header">Step 6 · Offer Generator <span class="ml-2 normal-case font-dmsans text-xs">auto-derived from the niche + scores — editable</span></div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
                     <div class="border-t-0 md:border-r border-dd-black">
-                        <div class="bg-[#FFF9FC] border-b border-dd-black p-3"><h3 class="font-inter font-bold uppercase text-sm">Starter</h3></div>
+                        <div class="bg-[#FFFF9C] border-b border-dd-black p-3"><h3 class="font-inter font-bold uppercase text-sm">Starter</h3></div>
                         <div class="p-3 space-y-2 text-sm">
                             <p class="text-[11px] font-inter font-bold uppercase text-gray-500">Deliverables</p>
                             <input data-k="off1_name" class="in-input !border-t-0 !border-x-0 text-sm" placeholder="Offer name">
@@ -720,7 +720,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="w-40 shrink-0 font-inter font-bold text-xs uppercase tracking-wide">Scalability</label>
-                        <input id="s_scale" data-k="s_scale" type="range" min="0" max="100" value="70" class="flex-1 accent-[#C20F0A]" oninput="render()">
+                        <input id="s_scale" data-k="s_scale" type="range" min="0" max="100" value="70" class="flex-1 accent-[#961A0E]" oninput="render()">
                         <span data-val="s_scale" class="score-num w-10 text-right">70</span>
                     </div>
                     <div class="flex items-center gap-3 mt-2">
@@ -740,10 +740,10 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                     <table class="w-full border-collapse">
                         <thead>
                             <tr>
-                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Step</th>
-                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Metric</th>
-                                <th class="text-right bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest w-24">Score</th>
-                                <th class="text-left bg-[#FFF9FC] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Visual</th>
+                                <th class="text-left bg-[#FFFF9C] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Step</th>
+                                <th class="text-left bg-[#FFFF9C] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Metric</th>
+                                <th class="text-right bg-[#FFFF9C] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest w-24">Score</th>
+                                <th class="text-left bg-[#FFFF9C] border border-dd-black px-2 py-2 text-[10px] font-inter font-bold uppercase tracking-widest">Visual</th>
                             </tr>
                         </thead>
                         <tbody id="step-breakdown"></tbody>

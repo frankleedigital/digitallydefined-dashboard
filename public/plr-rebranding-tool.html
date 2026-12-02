@@ -11,12 +11,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-500-normal.css">
 <style>
 :root{
-  --bg:#FFF9FC;
+  --bg:#FFFF9C;
   --text:#2D3748;
   --frame:#000000;
   --primary:#47B7D4;
   --secondary:#F18B25;
-  --tertiary:#c20f0a;
+  --tertiary:#961A0E;
   --white:#FFFFFF;
 }
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0px
@@ -285,8 +285,8 @@ p{margin-bottom:1rem;}
               <div class="dd-color-wrap">
                 <span class="dd-color-label">Tertiary</span>
                 <div class="dd-color-picker-row">
-                  <input type="color" id="color-tertiary" value="#c20f0a">
-                  <input type="text" class="dd-color-hex-input" id="hex-tertiary" value="#c20f0a" maxlength="7" placeholder="#000000">
+                  <input type="color" id="color-tertiary" value="#961A0E">
+                  <input type="text" class="dd-color-hex-input" id="hex-tertiary" value="#961A0E" maxlength="7" placeholder="#000000">
                 </div>
               </div>
             </div>
@@ -506,7 +506,7 @@ function buildGenerateContent(){
 <p>${pick(V.closers)}</p>
 <p>You can keep consuming content that makes you feel productive — or you can build the asset that makes you <em>sovereign</em>. At ${brand}, we don't sell courses. We sell blueprints. And you just got yours.</p>
 ${kwParagraph}
-<p style="margin-top:2rem;padding:1.5rem;border:2px solid var(--frame,#000);background:#FFF9FC;"><strong>Ready to go deeper?</strong> Join the ${brand} inner circle and get the full framework, templates, and community access. Your digital real estate empire starts with a single asset. Build it today.</p>`;
+<p style="margin-top:2rem;padding:1.5rem;border:2px solid var(--frame,#000);background:#FFFF9C;"><strong>Ready to go deeper?</strong> Join the ${brand} inner circle and get the full framework, templates, and community access. Your digital real estate empire starts with a single asset. Build it today.</p>`;
 
   return intro+sections.join('')+cta;
 }

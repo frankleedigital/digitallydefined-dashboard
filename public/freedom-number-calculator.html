@@ -16,7 +16,7 @@
     <style>
         body {
             font-family:'Inter', sans-serif;
-            background-color: #FFF9FC; /* Warm Soft Cream Background */
+            background-color: #FFFF9C; /* Warm Soft Cream Background */
             color: #111111;
         }
 
@@ -71,8 +71,8 @@
                     colors: {
                         brandOrange: '#F18B25',
                         brandBlue: '#47B7D4',
-                        accentRed: '#C20F0A',
-                        warmBg: '#FFF9FC',
+                        accentRed: '#961A0E',
+                        warmBg: '#FFFF9C',
                         slateDark: '#111111',
                     }
                 }
@@ -93,7 +93,7 @@
    scripts/apply_brand.py — do not hand-edit the copies.
 
    Spec (from the official brand file):
-     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #C20F0A important
+     • 3-colour system: #F18B25 primary, #47B7D4 secondary, #961A0E important
      • 1px solid #111111 frame on every card, button, badge, input
      • rounded-none: 0px radius everywhere
      • flat: no box-shadows, no gradients-as-decoration
@@ -106,10 +106,10 @@
   /* ── 1. Brand roles ─────────────────────────────────────────────────── */
   --dd-orange: #F18B25 !important;   /* PRIMARY   — CTAs, active state, default accent */
   --dd-blue:   #47B7D4 !important;   /* SECONDARY — supporting modules, metrics, tech */
-  --dd-red:    #C20F0A !important;   /* IMPORTANT — alerts, security, critical only  */
+  --dd-red:    #961A0E !important;   /* IMPORTANT — alerts, security, critical only  */
 
   /* ── 2. Surfaces ────────────────────────────────────────────────────── */
-  --dd-bg:             #FFF9FC !important;  /* page */
+  --dd-bg:             #FFFF9C !important;  /* page */
   --dd-card:           #FFFFFF !important;  /* card / panel face */
   --dd-panel:          #FFFAF5 !important;  /* inset well */
   --dd-dark:           #111111 !important;  /* brutal-dark block */
@@ -623,7 +623,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                         {
                             label: 'Inflation Erosion (Savings)',
                             data: [12000, 24000],
-                            backgroundColor: '#C20F0A', // Deep Accent Red
+                            backgroundColor: '#961A0E', // Deep Accent Red
                             borderColor: '#111111',
                             borderWidth: 1,
                             borderRadius: 0, // Squared bars
