@@ -56,7 +56,7 @@ const styles = {
   bpBlock: {
     border: brutalBorder,
     borderLeft: "5px solid " + theme.colors.orange,
-    backgroundColor: "#FFFCF9",
+    backgroundColor: "#FFF9FC",
     padding: "1.1rem 1.25rem",
     marginBottom: "1rem",
   },
@@ -163,9 +163,9 @@ const styles = {
     padding: "0.3rem 0",
     display: "flex",
     gap: "0.6rem",
-    color: "#8B1A0A",
+    color: "#C20F0A",
   },
-  riskTick: { fontWeight: 800, color: "#8B1A0A" },
+  riskTick: { fontWeight: 800, color: "#C20F0A" },
   ctaRow: { display: "grid", gap: "0.65rem", marginTop: "1.5rem" },
   cta: {
     display: "block",

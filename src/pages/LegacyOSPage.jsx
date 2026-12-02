@@ -8,7 +8,7 @@ const BACKUP_BUY_URL = "https://shop.digitallydefined.store/l/legacy_os_bundle";
 
 const styles = {
   wrap: {
-    backgroundColor: "#FFFCF9",
+    backgroundColor: "#FFF9FC",
     color: "#111111",
     fontFamily: '"DM Sans", sans-serif',
     fontSize: "16px",
@@ -39,7 +39,7 @@ const styles = {
     width: "38px",
     height: "38px",
     backgroundColor: "#111111",
-    color: "#FFFCF9",
+    color: "#FFF9FC",
     display: "grid",
     placeItems: "center",
     fontWeight: 900,

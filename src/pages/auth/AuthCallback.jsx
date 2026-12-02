@@ -15,7 +15,7 @@ export default function AuthCallback() {
   return (
     <div
       className="min-h-screen flex items-center justify-center"
-      style={{ background: "#FFFCF9", fontFamily: "'Inter', system-ui, sans-serif" }}
+      style={{ background: "#FFF9FC", fontFamily: "'Inter', system-ui, sans-serif" }}
     >
       <p className="text-sm font-black uppercase tracking-widest text-[#5F5F5F]">
         Redirecting to dashboard…

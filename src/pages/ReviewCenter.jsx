@@ -5,7 +5,7 @@ export default function ReviewCenter() {
   return (
     <div style={{ padding: "2rem", maxWidth: 900, margin: "0 auto" }}>
       <h1>Asset Review Center</h1>
-      <div style={{ border: "1px solid #1F2937", padding: "1rem", marginBottom: "1rem", background: "#FFFCF9" }}>
+      <div style={{ border: "1px solid #1F2937", padding: "1rem", marginBottom: "1rem", background: "#FFF9FC" }}>
         <strong>Activation Status:</strong> {status}
       </div>
       <h2>Analysis</h2>

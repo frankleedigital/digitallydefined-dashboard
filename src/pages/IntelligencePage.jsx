@@ -83,7 +83,7 @@ export default function IntelligencePage() {
   if (error) return <div style={{
     padding: '2rem',
     textAlign: 'center',
-    color: '#8B1A0A',
+    color: '#C20F0A',
     fontFamily: 'Inter, sans-serif'
   }}>Error: {error}</div>;
 

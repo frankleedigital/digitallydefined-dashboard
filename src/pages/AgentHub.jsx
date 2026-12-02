@@ -174,7 +174,7 @@ export default function AgentHub() {
       </div>
       {/* DISCOVERABILITY HINT */}
       {!sel && (
-        <div style={{ ...cardStyle, backgroundColor: "#FFFCF9" }}>
+        <div style={{ ...cardStyle, backgroundColor: "#FFF9FC" }}>
           <span style={{ ...brutalEyebrow, fontSize: "0.7rem" }}>How to open an agent</span>
           <p style={{ margin: "0.4rem 0 0", fontSize: "0.85rem", color: theme.colors.muted }}>
             Click any agent in the grid below — its launch form opens automatically and the page scrolls you straight to it. No chat required.
@@ -256,7 +256,7 @@ export default function AgentHub() {
                       ) : <div style={{ fontSize: "0.82rem", marginTop: "0.2rem" }}>{line.val}</div>}
                     </div>
                   ))}
-                  {((result.data && Object.keys(result.data).length) || 0) > 0 && (formatResult(result.data) || []).length === 0 && <pre style={{ fontSize: "0.75rem", background: "#FFFCF9", border: brutalBorder, padding: "0.6rem", overflow: "auto" }}>{JSON.stringify(result.data, null, 2)}</pre>}
+                  {((result.data && Object.keys(result.data).length) || 0) > 0 && (formatResult(result.data) || []).length === 0 && <pre style={{ fontSize: "0.75rem", background: "#FFF9FC", border: brutalBorder, padding: "0.6rem", overflow: "auto" }}>{JSON.stringify(result.data, null, 2)}</pre>}
                 </div>
               )}
             </div>

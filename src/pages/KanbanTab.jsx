@@ -223,7 +223,7 @@ export default function KanbanTab() {
       {/* Execution Result Modal */}
       {executionResult && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "rgba(0,0,0,0.6)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
-          <div style={{ backgroundColor: "#FFFCF9", border: brutalBorder, maxWidth: "650px", width: "100%", maxHeight: "85vh", overflowY: "auto", padding: "1.5rem", display: "grid", gap: "1rem" }}>
+          <div style={{ backgroundColor: "#FFF9FC", border: brutalBorder, maxWidth: "650px", width: "100%", maxHeight: "85vh", overflowY: "auto", padding: "1.5rem", display: "grid", gap: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #111", paddingBottom: "0.5rem" }}>
               <h3 style={{ fontFamily: "Inter, sans-serif", fontWeight: 800, fontSize: "1.1rem", margin: 0 }}>
                 Agent Execution Result: {executionResult.task.title}
@@ -246,7 +246,7 @@ export default function KanbanTab() {
       {/* New Task Modal */}
       {showNewModal && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "rgba(0,0,0,0.6)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
-          <form onSubmit={createTask} style={{ backgroundColor: "#FFFCF9", border: brutalBorder, maxWidth: "480px", width: "100%", padding: "1.5rem", display: "grid", gap: "1rem" }}>
+          <form onSubmit={createTask} style={{ backgroundColor: "#FFF9FC", border: brutalBorder, maxWidth: "480px", width: "100%", padding: "1.5rem", display: "grid", gap: "1rem" }}>
             <h3 style={{ fontFamily: "Inter, sans-serif", fontWeight: 800, fontSize: "1.1rem", margin: 0 }}>Create Workflow Task</h3>
             
             <div style={{ display: "grid", gap: "0.3rem" }}>

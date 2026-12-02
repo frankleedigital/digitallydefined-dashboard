@@ -79,7 +79,7 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: '#FFFCF9', fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: '#FFF9FC', fontFamily: "'Inter', system-ui, sans-serif" }}>
       <div className="w-full max-w-md">
 
         <div className="text-center mb-8">
@@ -100,7 +100,7 @@ export default function Signup() {
           </p>
 
           {formError && (
-            <div className="mb-4 border-2 border-[#8B1A0A] px-4 py-3 text-sm text-[#8B1A0A] font-bold uppercase tracking-wide">
+            <div className="mb-4 border-2 border-[#C20F0A] px-4 py-3 text-sm text-[#C20F0A] font-bold uppercase tracking-wide">
               {formError}
             </div>
           )}
@@ -168,7 +168,7 @@ export default function Signup() {
             <button
               onClick={handleGoogleSignup}
               disabled={submitting || loading}
-              className="w-full bg-white border-2 border-[#111111] py-3 font-black uppercase tracking-widest text-sm text-[#111111] hover:bg-[#FFFCF9] transition-colors disabled:opacity-50"
+              className="w-full bg-white border-2 border-[#111111] py-3 font-black uppercase tracking-widest text-sm text-[#111111] hover:bg-[#FFF9FC] transition-colors disabled:opacity-50"
               style={{ borderRadius: '0' }}
             >
               Continue with Google

@@ -717,7 +717,7 @@ export default function ProductsTab({ onAskHermes }) {
           padding: "1rem"
         }}>
           <div style={{
-            backgroundColor: "#FFFCF9",
+            backgroundColor: "#FFF9FC",
             border: brutalBorder,
             maxWidth: "750px",
             width: "100%",
@@ -775,7 +775,7 @@ export default function ProductsTab({ onAskHermes }) {
             <div style={{ border: brutalBorder, backgroundColor: "#fff", padding: "1rem", display: "grid", gap: "0.5rem" }}>
               <h3 style={{ ...brutalEyebrow, color: "#111", marginBottom: "0.2rem" }}>NO-BS GUMROAD COPY</h3>
               <p style={{ margin: 0, fontSize: "0.9rem", fontWeight: 700 }}>Price: ${pipelineResult.listing?.price}</p>
-              <div style={{ fontSize: "0.85rem", whiteSpace: "pre-line", backgroundColor: "#FFFCF9", border: "1px solid #e5e7eb", padding: "0.75rem" }}>
+              <div style={{ fontSize: "0.85rem", whiteSpace: "pre-line", backgroundColor: "#FFF9FC", border: "1px solid #e5e7eb", padding: "0.75rem" }}>
                 {pipelineResult.listing?.description}
               </div>
               <h4 style={{ margin: "0.5rem 0 0.2rem 0", fontSize: "0.85rem", fontWeight: 800 }}>Benefit Bullets:</h4>
@@ -790,7 +790,7 @@ export default function ProductsTab({ onAskHermes }) {
             {pipelineResult.assets?.cover && (
               <div style={{ border: brutalBorder, backgroundColor: "#fff", padding: "1rem" }}>
                 <h3 style={{ ...brutalEyebrow, color: "#111", marginBottom: "0.5rem" }}>FLAT SOFT BRUTALISM COVER SVG</h3>
-                <div style={{ border: "1px solid #111", maxHeight: "200px", overflow: "hidden", backgroundColor: "#FFFCF9", display: "flex", justifyContent: "center" }} dangerouslySetInnerHTML={{ __html: pipelineResult.assets.cover.svgCode }} />
+                <div style={{ border: "1px solid #111", maxHeight: "200px", overflow: "hidden", backgroundColor: "#FFF9FC", display: "flex", justifyContent: "center" }} dangerouslySetInnerHTML={{ __html: pipelineResult.assets.cover.svgCode }} />
                 <button
                   type="button"
                   onClick={() => {

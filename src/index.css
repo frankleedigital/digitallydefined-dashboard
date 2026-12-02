@@ -7,7 +7,7 @@
    ============================================================ */
 
 :root {
-  --dd-background: #FFFCF9;
+  --dd-background: #FFF9FC;
   --dd-surface: #FFFFFF;
   --dd-card: #FFFFFF;
   --dd-text: #111111;
@@ -15,7 +15,7 @@
   --dd-border: #111111;
   --dd-orange: #F18B25;
   --dd-aqua: #47B7D4;
-  --dd-red: #8B1A0A;
+  --dd-red: #C20F0A;
   --dd-success: #16A34A;
   --dd-font-heading: 'Inter', system-ui, sans-serif;
   --dd-font-body: 'DM Sans', system-ui, sans-serif;

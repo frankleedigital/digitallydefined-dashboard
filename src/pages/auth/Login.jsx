@@ -8,7 +8,7 @@ export default function Login() {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4"
-      style={{ background: "#FFFCF9", fontFamily: "'Inter', system-ui, sans-serif" }}
+      style={{ background: "#FFF9FC", fontFamily: "'Inter', system-ui, sans-serif" }}
     >
       <div className="w-full max-w-md text-center">
         <div className="bg-white border-2 border-[#111111] p-8" style={{ borderRadius: 0 }}>

@@ -103,7 +103,7 @@ export default function PremiumGate({ children, feature = "Premium" }) {
         </button>
       </form>
       {status.message && (
-        <p style={{ marginTop: 14, fontSize: 13, color: "#8B1A0A" }}>{status.message}</p>
+        <p style={{ marginTop: 14, fontSize: 13, color: "#C20F0A" }}>{status.message}</p>
       )}
     </div>
   );

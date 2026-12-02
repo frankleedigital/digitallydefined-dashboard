@@ -61,7 +61,7 @@ export default function BuildProductButton({ ideaId, ideaTitle, onBuilt }) {
         </div>
       )}
       {error && (
-        <div style={{ fontSize: "0.8rem", color: theme.colors.darkRed || "#8b1a0a" }}>
+        <div style={{ fontSize: "0.8rem", color: theme.colors.darkRed || "#C20F0A" }}>
           ❌ {error}
         </div>
       )}

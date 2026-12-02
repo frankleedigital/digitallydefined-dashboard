@@ -184,7 +184,7 @@ export default function GrowthTab({ integrations }) {
           style={{
             border: brutalBorder,
             backgroundColor: "#FEF2F2",
-            color: "#8B1A0A",
+            color: "#C20F0A",
             padding: "0.75rem 1rem",
             fontSize: "0.85rem",
             fontWeight: 700,

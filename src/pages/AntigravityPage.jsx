@@ -103,7 +103,7 @@ function StatusBanner({ status, loading }) {
   const dbCount = status.databases?.configured ?? 0;
   const ready = !!(cfg.liveMode && cfg.approvalMode && (cfg.hasNotionToken || cfg.notionApiKeySet));
   const okTone = theme.colors.success || "#16a34a";
-  const badTone = theme.colors.darkRed || "#8b1a0a";
+  const badTone = theme.colors.darkRed || "#C20F0A";
   const tone = ready && dbCount > 0 ? okTone : badTone;
 
   return (
@@ -296,7 +296,7 @@ export default function AntigravityPage() {
             rows={7}
             spellCheck={false}
             style={{
-              border: `1px solid ${paramsInvalid ? (theme.colors.darkRed || "#8b1a0a") : "#111111"}`,
+              border: `1px solid ${paramsInvalid ? (theme.colors.darkRed || "#C20F0A") : "#111111"}`,
               padding: "0.5rem",
               fontFamily: "monospace",
               fontSize: "0.8rem",

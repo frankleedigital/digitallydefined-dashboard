@@ -29,7 +29,7 @@ const cardStyle = {
 const VERDICT_COLORS = {
   APPROVED: { bg: "#16A34A", text: "#FFFFFF" },
   REVISE: { bg: "#F18B25", text: "#000000" },
-  REJECT: { bg: "#8B1A0A", text: "#FFFFFF" },
+  REJECT: { bg: "#C20F0A", text: "#FFFFFF" },
 };
 
 export default function BrandSupervisorTab() {
@@ -172,7 +172,7 @@ export default function BrandSupervisorTab() {
       {result && (
         <div style={{ display: "grid", gap: "1rem" }}>
           {/* TOP SCORE BANNER */}
-          <div style={{ ...cardStyle, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1rem", backgroundColor: "#FFFCF9" }}>
+          <div style={{ ...cardStyle, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1rem", backgroundColor: "#FFF9FC" }}>
             <div>
               <div style={{ ...brutalEyebrow, fontSize: "0.62rem" }}>Compliance Score</div>
               <div style={{ fontSize: "1.8rem", fontWeight: 900, color: theme.colors.textPrimary }}>
@@ -217,7 +217,7 @@ export default function BrandSupervisorTab() {
                 onClick={handleCopy}
                 style={{
                   border: brutalBorder,
-                  backgroundColor: copied ? "#16A34A" : "#FFFCF9",
+                  backgroundColor: copied ? "#16A34A" : "#FFF9FC",
                   color: copied ? "#FFFFFF" : "#111111",
                   fontWeight: 800,
                   fontSize: "0.75rem",
@@ -237,7 +237,7 @@ export default function BrandSupervisorTab() {
               style={{
                 margin: 0,
                 padding: "0.9rem",
-                backgroundColor: "#FFFCF9",
+                backgroundColor: "#FFF9FC",
                 border: brutalBorder,
                 fontSize: "0.85rem",
                 lineHeight: 1.5,
@@ -252,7 +252,7 @@ export default function BrandSupervisorTab() {
           </div>
 
           {/* MODIFICATIONS APPLIED */}
-          <div style={{ ...cardStyle, backgroundColor: "#FFFCF9" }}>
+          <div style={{ ...cardStyle, backgroundColor: "#FFF9FC" }}>
             <h4 style={{ ...brutalHeading, fontSize: "0.9rem", margin: "0 0 0.5rem" }}>Modifications Applied Automatically</h4>
             <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.85rem", display: "grid", gap: "0.3rem", fontWeight: 600, color: theme.colors.textPrimary }}>
               {(result.modificationsApplied || []).map((m, i) => (

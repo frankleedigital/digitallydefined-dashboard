@@ -35,7 +35,7 @@ const GRADE_COLORS = {
   STRONG: { bg: "#16A34A", text: "#FFFFFF" },
   GOOD: { bg: "#47B7D4", text: "#000000" },
   WEAK: { bg: "#F18B25", text: "#000000" },
-  AVOID: { bg: "#8B1A0A", text: "#FFFFFF" },
+  AVOID: { bg: "#C20F0A", text: "#FFFFFF" },
 };
 
 export default function AffiliateFlipperTab() {
@@ -221,7 +221,7 @@ export default function AffiliateFlipperTab() {
       {result && result.scores && (
         <div style={{ display: "grid", gap: "1rem" }}>
           {/* TOP SCORE BANNER */}
-          <div style={{ ...cardStyle, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "1rem", backgroundColor: "#FFFCF9" }}>
+          <div style={{ ...cardStyle, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "1rem", backgroundColor: "#FFF9FC" }}>
             <div>
               <div style={{ ...brutalEyebrow, fontSize: "0.62rem" }}>Traffic Opportunity</div>
               <div style={{ fontSize: "1.8rem", fontWeight: 900, color: theme.colors.textPrimary }}>
@@ -280,7 +280,7 @@ export default function AffiliateFlipperTab() {
                 <span style={{ fontSize: "0.75rem", fontWeight: 600, color: theme.colors.muted }}> /mo</span>
               </div>
             </div>
-            <div style={{ ...cardStyle, backgroundColor: "#FFFCF9", border: "2px solid #D4A017" }}>
+            <div style={{ ...cardStyle, backgroundColor: "#FFF9FC", border: "2px solid #D4A017" }}>
               <div style={{ ...brutalEyebrow, fontSize: "0.62rem", color: "#D4A017" }}>Realistic Target</div>
               <div style={{ fontSize: "1.5rem", fontWeight: 900, marginTop: "0.2rem" }}>
                 ${result.revenue?.realistic?.toLocaleString() || 0}
@@ -353,7 +353,7 @@ export default function AffiliateFlipperTab() {
           )}
 
           {/* NEXT ACTIONS */}
-          <div style={{ ...cardStyle, backgroundColor: "#FFFCF9" }}>
+          <div style={{ ...cardStyle, backgroundColor: "#FFF9FC" }}>
             <h4 style={{ ...brutalHeading, fontSize: "0.9rem", margin: "0 0 0.5rem" }}>Immediate Execution Plan</h4>
             <ol style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.85rem", display: "grid", gap: "0.3rem", fontWeight: 600 }}>
               {(result.nextActions || []).map((a, i) => (
