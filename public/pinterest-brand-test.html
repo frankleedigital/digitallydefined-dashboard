@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PINTEREST BRAND TEST</title>
+<style>
+:root {
+  --dd-aqua: #47B7D4;
+  --dd-orange: #F18B25;
+  --dd-deep-red: #C20F0A;
+  --dd-canvas-bg: #FFF9FC;
+  --dd-card-bg: #FFFFFF;
+  --dd-ink: #111111;
+  --dd-font-head: Inter, sans-serif;
+  --dd-font-body: 'DM Sans', sans-serif;
+  --dd-font-num: Inter, sans-serif;
+  --dd-space-xs: 0.25rem;
+  --dd-space-sm: 0.5rem;
+  --dd-space-md: 1rem;
+  --dd-space-lg: 1.5rem;
+  --dd-space-xl: 2rem;
+  --dd-space-2xl: 3rem;
+  --dd-space-3xl: 4rem;
+  --dd-space-4xl: 6rem;
+  --dd-border-width: 1px;
+  --dd-border-color: #111111;
+  --dd-radius: 0px;
+  --dd-width-container: 1200px;
+  --dd-width-dashboard: 1440px;
+  --dd-width-calculator: 800px;
+  --dd-width-workbook: 960px;
+  --dd-width-hero: 720px;
+}
+/* ============================================================
+   DIGITALLYDEFINED COMPONENT LIBRARY
+   Version: 1.0.0
+   Style: Flat 2D Minimalist Faceless Digital Real Estate
+   All corners: 0px | All shadows: none | All borders: 1px solid #111111
+   ============================================================ */
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #111111;
+  background: #FFF9FC;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== CSS CUSTOM PROPERTIES (DESIGN TOKENS) ===== */
+:root {
+  --dd-aqua: #47B7D4;
+  --dd-orange: #F18B25;
+  --dd-deepred: #C20F0A;
+  --dd-canvas-bg: #FFF9FC;
+  --dd-card-bg: #FFFFFF;
+  --dd-ink: #111111;
+
+  --dd-font-head: 'Inter', sans-serif;
+  --dd-font-body: 'DM Sans', sans-serif;
+  --dd-font-num: 'Inter', sans-serif;
+
+  --dd-space-xs: 0.25rem;
+  --dd-space-sm: 0.5rem;
+  --dd-space-md: 1rem;
+  --dd-space-lg: 1.5rem;
+  --dd-space-xl: 2rem;
+  --dd-space-2xl: 3rem;
+  --dd-space-3xl: 4rem;
+  --dd-space-4xl: 6rem;
+
+  --dd-border: 1px solid #111111;
+  --dd-radius: 0px;
+
+  --dd-width-container: 1200px;
+  --dd-width-dashboard: 1440px;
+  --dd-width-calculator: 800px;
+  --dd-width-workbook: 960px;
+  --dd-width-hero: 720px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--dd-ink);
+}
+
+h1 { font-size: 2.5rem; margin-bottom: var(--dd-space-lg); }
+h2 { font-size: 2rem; margin-bottom: var(--dd-space-md); }
+h3 { font-size: 1.5rem; margin-bottom: var(--dd-space-md); }
+h4 { font-size: 1.25rem; margin-bottom: var(--dd-space-sm); }
+h5 { font-size: 1.125rem; font-weight: 500; margin-bottom: var(--dd-space-sm); }
+h6 { font-size: 1rem; font-weight: 500; margin-bottom: var(--dd-space-xs); }
+
+p, li, dd, dt {
+  font-family: var(--dd-font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--dd-ink);
+}
+
+.subheading {
+  font-family: var(--dd-font-head);
+  font-weight: 500;
+  color: var(--dd-ink);
+}
+
+.num {
+  font-family: var(--dd-font-num);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  width: 100%;
+  max-width: var(--dd-width-container);
+  margin: 0 auto;
+  padding: 0 var(--dd-space-lg);
+}
+
+.container--dashboard { max-width: var(--dd-width-dashboard); }
+.container--calculator { max-width: var(--dd-width-calculator); }
+.container--workbook { max-width: var(--dd-width-workbook); }
+
+/* ===== CANONICAL BRANDBAR (FRAMED LOGO + PRODUCT SUITE) ===== */
+.dd-brandbar {
+  display: block;
+  width: 100%;
+  background: var(--dd-canvas-bg, #FFF9FC);
+  border-bottom: 1px solid var(--dd-ink, #111111);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  box-sizing: border-box;
+}
+
+.dd-brandbar-inner {
+  max-width: var(--dd-width-container, 1140px);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.dd-brandmark {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--dd-ink, #111111);
+  padding: 6px 12px;
+  background: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--dd-font-head, 'Inter', sans-serif);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink, #111111);
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.dd-brandmark em {
+  font-style: italic;
+  color: var(--dd-orange, #F18B25);
+}
+
+.dd-brandbar-label {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--dd-ink, #111111);
+  padding: 6px 12px;
+  background: #FFFFFF;
+  font-family: 'JetBrains Mono', var(--dd-font-head, 'Inter', monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dd-ink, #111111);
+  border-radius: 0px;
+  box-shadow: none;
+  text-align: right;
+}
+
+.section {
+  padding: var(--dd-space-3xl) 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--dd-space-lg);
+}
+
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1024px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  padding: var(--dd-space-lg);
+  box-shadow: none;
+}
+
+.card--metric {
+  border-top: 3px solid var(--dd-orange);
+}
+
+.card--alert {
+  border: 1px solid var(--dd-deepred);
+}
+
+.card__title {
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1rem;
+  margin-bottom: var(--dd-space-md);
+}
+
+.card__body {
+  font-family: var(--dd-font-body);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 0px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--dd-ink);
+}
+
+.btn:hover { opacity: 0.9; }
+.btn:active { opacity: 0.75; }
+
+.btn--primary {
+  background: var(--dd-orange);
+  color: #FFFFFF;
+}
+
+.btn--secondary {
+  background: var(--dd-aqua);
+  color: #FFFFFF;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--dd-ink);
+}
+
+.btn--danger {
+  background: var(--dd-deepred);
+  color: #FFFFFF;
+}
+
+.btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.btn--lg {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* ===== FORMS ===== */
+.form-group {
+  margin-bottom: var(--dd-space-lg);
+}
+
+.form-label {
+  display: block;
+  font-family: var(--dd-font-head);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--dd-space-xs);
+  color: var(--dd-ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  font-family: var(--dd-font-body);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  background: var(--dd-card-bg);
+  color: var(--dd-ink);
+  box-shadow: none;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--dd-aqua);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #888888;
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  color: #666666;
+  margin-top: var(--dd-space-xs);
+}
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-block;
+  font-family: var(--dd-font-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+}
+
+.badge--aqua { background: var(--dd-aqua); color: #FFFFFF; border-color: var(--dd-ink); }
+.badge--orange { background: var(--dd-orange); color: #FFFFFF; border-color: var(--dd-ink); }
+.badge--red { background: var(--dd-deepred); color: #FFFFFF; border-color: var(--dd-deepred); }
+.badge--outline { background: transparent; color: var(--dd-ink); }
+
+/* ===== ALERTS ===== */
+.alert {
+  padding: var(--dd-space-md) var(--dd-space-lg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  font-family: var(--dd-font-body);
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.alert--info {
+  border-left: 4px solid var(--dd-aqua);
+  background: var(--dd-card-bg);
+}
+
+.alert--success {
+  border-left: 4px solid var(--dd-orange);
+  background: var(--dd-card-bg);
+}
+
+.alert--error,
+.alert--critical {
+  border-left: 4px solid var(--dd-deepred);
+  background: var(--dd-card-bg);
+}
+
+/* ===== DASHBOARD WIDGETS ===== */
+.widget {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  padding: var(--dd-space-lg);
+  box-shadow: none;
+}
+
+.widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--dd-space-md);
+}
+
+.widget__title {
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+}
+
+.widget__value {
+  font-family: var(--dd-font-num);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--dd-ink);
+}
+
+.widget__value--highlight {
+  color: var(--dd-orange);
+}
+
+.widget__label {
+  font-family: var(--dd-font-body);
+  font-size: 0.75rem;
+  color: #666666;
+  margin-top: var(--dd-space-xs);
+}
+
+/* ===== FINANCIAL METRIC BLOCKS ===== */
+.metric-block {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  padding: var(--dd-space-md) var(--dd-space-lg);
+  box-shadow: none;
+}
+
+.metric-block--revenue {
+  border-top: 3px solid var(--dd-orange);
+}
+
+.metric-block--loss {
+  border-top: 3px solid var(--dd-deepred);
+}
+
+.metric-block__value {
+  font-family: var(--dd-font-num);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.metric-block__value--positive { color: var(--dd-orange); }
+.metric-block__value--negative { color: var(--dd-deepred); }
+
+.metric-block__label {
+  font-family: var(--dd-font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #666666;
+  margin-top: var(--dd-space-xs);
+}
+
+/* ===== CALCULATOR CONTAINERS ===== */
+.calculator {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  padding: var(--dd-space-2xl);
+  max-width: var(--dd-width-calculator);
+  margin: 0 auto;
+  box-shadow: none;
+}
+
+.calculator__input-group {
+  margin-bottom: var(--dd-space-lg);
+}
+
+.calculator__result {
+  margin-top: var(--dd-space-xl);
+  padding: var(--dd-space-lg);
+  border: 1px solid var(--dd-ink);
+  background: var(--dd-canvas-bg);
+  font-family: var(--dd-font-num);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* ===== WORKBOOK SECTIONS ===== */
+.workbook-section {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-radius: 0px;
+  padding: var(--dd-space-2xl);
+  max-width: var(--dd-width-workbook);
+  margin: 0 auto var(--dd-space-2xl);
+  box-shadow: none;
+}
+
+.workbook-section__number {
+  font-family: var(--dd-font-num);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dd-aqua);
+  margin-bottom: var(--dd-xs);
+}
+
+/* ===== LANDING PAGE SECTIONS ===== */
+.hero {
+  padding: var(--dd-space-4xl) 0;
+  text-align: center;
+  max-width: var(--dd-width-hero);
+  margin: 0 auto;
+}
+
+.hero__title {
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: var(--dd-space-lg);
+}
+
+.hero__subtitle {
+  font-family: var(--dd-font-body);
+  font-size: 1.25rem;
+  color: #444444;
+  margin-bottom: var(--dd-space-2xl);
+}
+
+.cta-banner {
+  background: var(--dd-ink);
+  padding: var(--dd-space-3xl) 0;
+  text-align: center;
+}
+
+.cta-banner__title {
+  color: #FFFFFF;
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  margin-bottom: var(--dd-space-md);
+}
+
+.cta-banner__text {
+  color: #CCCCCC;
+  font-family: var(--dd-font-body);
+  font-size: 1rem;
+  margin-bottom: var(--dd-space-xl);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   GUIDE & PLAYBOOK COMPONENTS (SCREEN + PRINT)
+   ============================================================ */
+
+/* Guide Container */
+.guide-container {
+  max-width: var(--dd-width-workbook);
+  margin: 0 auto;
+  padding: var(--dd-space-2xl) var(--dd-space-lg);
+}
+
+/* Cover Page */
+.guide-cover {
+  background: var(--dd-canvas-bg);
+  border: 2px solid var(--dd-ink);
+  padding: var(--dd-space-3xl) var(--dd-space-2xl);
+  margin-bottom: var(--dd-space-3xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+}
+
+.guide-cover__brand {
+  display: inline-block;
+  font-family: var(--dd-font-head);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--dd-ink);
+  border: 1px solid var(--dd-ink);
+  padding: 6px 12px;
+  background: #FFFFFF;
+  margin-bottom: var(--dd-space-xl);
+  align-self: flex-start;
+}
+
+.guide-cover__tag {
+  display: inline-block;
+  font-family: var(--dd-font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dd-orange);
+  margin-bottom: var(--dd-space-sm);
+}
+
+.guide-cover__title {
+  font-size: 2.75rem;
+  line-height: 1.1;
+  margin-bottom: var(--dd-space-md);
+}
+
+.guide-cover__subtitle {
+  font-size: 1.25rem;
+  color: #444444;
+  line-height: 1.5;
+  max-width: 680px;
+  margin-bottom: var(--dd-space-2xl);
+}
+
+.guide-cover__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--dd-ink);
+  padding-top: var(--dd-space-md);
+  font-size: 0.85rem;
+  font-family: var(--dd-font-head);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #555555;
+  flex-wrap: wrap;
+  gap: var(--dd-space-sm);
+}
+
+/* Chapter / Section Header */
+.chapter-header {
+  border-bottom: 2px solid var(--dd-ink);
+  padding-bottom: var(--dd-space-sm);
+  margin-top: var(--dd-space-3xl);
+  margin-bottom: var(--dd-space-xl);
+}
+
+.chapter-badge {
+  display: inline-block;
+  font-family: var(--dd-font-head);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--dd-orange);
+  color: var(--dd-ink);
+  border: 1px solid var(--dd-ink);
+  padding: 2px 8px;
+  margin-bottom: var(--dd-space-xs);
+}
+
+.chapter-badge--aqua {
+  background: var(--dd-aqua);
+}
+
+.chapter-badge--red {
+  background: var(--dd-deepred);
+  color: #FFFFFF;
+}
+
+/* Callout Boxes */
+.callout {
+  background: var(--dd-card-bg);
+  border: 1px solid var(--dd-ink);
+  border-left: 6px solid var(--dd-orange);
+  padding: var(--dd-space-lg);
+  margin: var(--dd-space-lg) 0;
+}
+
+.callout--aqua {
+  border-left-color: var(--dd-aqua);
+}
+
+.callout--red {
+  border-left-color: var(--dd-deepred);
+  background: #FFF5F5;
+}
+
+.callout__title {
+  font-family: var(--dd-font-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--dd-space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--dd-space-xs);
+}
+
+.callout--orange .callout__title { color: var(--dd-orange); }
+.callout--aqua .callout__title { color: var(--dd-aqua); }
+.callout--red .callout__title { color: var(--dd-deepred); }
+
+/* Printable Action Checklist */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dd-space-md);
+  padding: var(--dd-space-sm) 0;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.checklist-item:last-child {
+  border-bottom: none;
+}
+
+.checklist-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--dd-ink);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.checklist-label {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Table of Contents */
+.toc-list {
+  list-style: none;
+  border: 1px solid var(--dd-ink);
+  background: var(--dd-card-bg);
+  padding: var(--dd-space-lg);
+  margin: var(--dd-space-xl) 0;
+}
+
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--dd-space-sm) 0;
+  border-bottom: 1px dotted #CCCCCC;
+  font-family: var(--dd-font-head);
+  font-size: 0.95rem;
+}
+
+.toc-item:last-child {
+  border-bottom: none;
+}
+
+.toc-item a {
+  color: var(--dd-ink);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.toc-item a:hover {
+  color: var(--dd-orange);
+}
+
+.toc-page {
+  font-weight: 700;
+  color: var(--dd-orange);
+}
+
+/* ============================================================
+   PRINT STYLESHEET (PDF & PAPER EXPORT)
+   ============================================================ */
+@media print {
+  @page {
+    size: letter;
+    margin: 16mm 14mm 16mm 14mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  *, *::before, *::after {
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Hide web-only UI elements */
+  .dd-brandbar,
+  .dd-brand-topbar,
+  .nav,
+  nav,
+  header.dd-brandbar,
+  .btn--web-only,
+  .no-print,
+  .hide-on-print,
+  #dd-gate,
+  .scroll-progress,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  /* Cover Page */
+  .guide-cover {
+    min-height: 92vh !important;
+    border: 2px solid #111111 !important;
+    padding: 3rem 2.5rem !important;
+    margin: 0 0 2rem 0 !important;
+    background: #FFF9FC !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  .guide-cover__title {
+    font-size: 32pt !important;
+  }
+
+  /* Page Break Controls */
+  .page-break,
+  .print-page-break,
+  .chapter-header {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .chapter-header:first-of-type {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  .card,
+  .widget,
+  .callout,
+  .checklist-item,
+  .toc-list,
+  table,
+  blockquote,
+  .workbook-exercise {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    color: #111111 !important;
+    font-family: var(--dd-font-head) !important;
+    text-transform: uppercase !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  h1 { font-size: 22pt !important; margin-bottom: 0.8rem !important; }
+  h2 { font-size: 16pt !important; margin-top: 1.4rem !important; margin-bottom: 0.6rem !important; }
+  h3 { font-size: 13pt !important; margin-top: 1rem !important; margin-bottom: 0.5rem !important; }
+
+  /* Links */
+  a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Running print footer */
+  .print-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-top: 1px solid #111111 !important;
+    padding-top: 8px !important;
+    font-family: var(--dd-font-head) !important;
+    font-size: 8pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #555555 !important;
+    margin-top: 2rem !important;
+  }
+}
+
+</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+
+  <!-- Google Fonts: Inter + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Component Library -->
+  <link rel="stylesheet" href="./DD_COMPONENT_LIBRARY.css">
+
+  <style>
+    /* Inlined Core Brand Tokens for Standalone Portability */
+    :root {
+      --dd-aqua: #47B7D4;
+      --dd-orange: #F18B25;
+      --dd-deepred: #C20F0A;
+      --dd-canvas-bg: #FFF9FC;
+      --dd-card-bg: #FFFFFF;
+      --dd-ink: #111111;
+      --dd-font-head: 'Inter', -apple-system, sans-serif;
+      --dd-font-body: 'DM Sans', -apple-system, sans-serif;
+    }
+
+    /* Web toolbar to preview & export */
+    .export-toolbar {
+      background: #111111;
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      font-family: var(--dd-font-head);
+    }
+    .export-btn {
+      background: var(--dd-orange);
+      color: #111111;
+      border: 1px solid #FFFFFF;
+      padding: 0.4rem 0.9rem;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .export-btn:hover {
+      background: #FFFFFF;
+      color: #111111;
+    }
+    @media print {
+      .export-toolbar { display: none !important; }
+    }
+  </style>
+
+</head>
+<body>
+<div class="guide-container"><!-- COVER PAGE -->
+    <div>
+      <div>
+        <div>
+          DIGITALLY<em>DEFINED</em> // MASTERCLASS
+        </div>
+        <h1>
+          Pinterest Brand Test &amp; Asset Suite
+        </h1>
+        <p>
+          The definitive blueprint for Gen X women building faceless digital real estate on Pinterest. Zero fluff. Pure leverage.
+        </p>
+      </div>
+      <div>
+        <span>
+          Author: Francesca LaVigne · DigitallyDefined
+        </span>
+      </div>
+    </div>
+
+    <!-- MODULE PAGE -->
+    <div>
+      <div>
+        Module 01 // Architecture
+      </i>
+      <h2>
+        The Pinterest Traffic Engine
+      </h2>
+      <p>
+        Pinterest is not a social media platform. It is a visual search engine. Every pin you publish is a piece of digital real estate that compounds over months and years, driving high-intent traffic directly to your Gumroad store.
+      </p>
+
+      <!-- CALLOUT BOX -->
+      <div>
+        <h4>
+          The Brutal Truth
+        </h4>
+        <p>
+          If you are relying solely on Instagram reels for traffic, you are renting. Pinterest builds searchable, permanent digital assets.
+        </p>
+      </div>
+
+      <!-- SECTION DIVIDER -->
+      <div></div>
+
+      <h3>
+        Core Metrics
+      </h3>
+      <div>
+        <div>
+          <div>Organic Reach</div>
+          <div>10x Higher</div>
+        </div>
+        <div>
+          <div>Shelf Life</div>
+          <div>4+ Months</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSHEET PAGE -->
+    <div>
+      <div>
+        Workbook // Exercise 01
+      </div>
+      <h2>
+        Keyword &amp; Niche Mapping
+      </h2>
+      <p>
+        Define your primary digital real estate category and target keywords before designing your pins.
+      </p>
+
+      <div>
+        <label>
+          1. Primary Niche / Zone of Genius:
+        </label>
+        <div></div>
+      </div>
+
+      <div>
+        <label>
+          2. Target Keyword Phrases (Top 5):
+        </label>
+        <div></div>
+      </div>
+
+      <div>
+        <label>
+          3. Target Product URL (Gumroad):
+        </label>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST PAGE -->
+    <div>
+      <div>
+        Action Plan // Execution
+      </div>
+      <h2>
+        Pinterest Launch Checklist
+      </h2>
+
+      <div>
+        <div>
+          <div></div>
+          <span>Convert personal Pinterest account to Business Hub</span>
+        </div>
+        <div>
+          <div></div>
+          <span>Claim website domain (shop.digitallydefined.store)</span>
+        </div>
+        <div>
+          <div></div>
+          <span>Create 5 Boards optimized with exact keyword descriptions</span>
+        </div>
+        <div>
+          <div></div>
+          <span>Design &amp; schedule 30 Pins using Canva Pro brand kit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA PAGE -->
+    <div>
+      <div>
+        DIGITALLY<em>DEFINED</em>
+      </div>
+      <h2>
+        Stop Renting. Start Building.
+      </h2>
+      <p>
+        Your digital real estate is waiting. Claim the full Legacy OS Bundle and own your financial destiny today.
+      </p>
+      <a href="https://legacyos.digitallydefined.store">
+        Get The $297 Bundle →
+      </a>
+      <div>
+        © 2026 DigitallyDefined. All Rights Reserved.
+      </div>
+    </div></div>
+</body>
+</html>
