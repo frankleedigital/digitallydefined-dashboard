@@ -25,7 +25,7 @@
                         brandOrange: '#F18B25',
                         brandBlue: '#47B7D4',
                         accentRed: '#961A0E',
-                        warmBg: '#FFFF9C',
+                        warmBg: '#FFFFC9',
                         slateDark: '#111111',
                     },
                     fontFamily: {
@@ -40,7 +40,7 @@
     <style>
         body {
             font-family:'Inter', sans-serif;
-            background-color: #FFFF9C;
+            background-color: #FFFFC9;
             color: #111111;
             -webkit-font-smoothing: antialiased;
         }
@@ -77,7 +77,7 @@
         }
 
         .loading-spinner {
-            border: 1px solid #FFFF9C;
+            border: 1px solid #FFFFC9;
             border-top: 1px solid #111111;
             width: 20px;
             height: 20px;
@@ -102,7 +102,7 @@
             height: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: #FFFF9C;
+            background: #FFFFC9;
             border-left: 1px solid #5F5F5F;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -142,7 +142,7 @@
   --dd-red:    #961A0E !important;   /* IMPORTANT — alerts, security, critical only  */
 
   /* ── 2. Surfaces ────────────────────────────────────────────────────── */
-  --dd-bg:             #FFFF9C !important;  /* page */
+  --dd-bg:             #FFFFC9 !important;  /* page */
   --dd-card:           #FFFFFF !important;  /* card / panel face */
   --dd-panel:          #FFFAF5 !important;  /* inset well */
   --dd-dark:           #111111 !important;  /* brutal-dark block */
@@ -1276,7 +1276,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
                 margin:       [10, 10, 10, 10],
                 filename:     `DIGITALLY DEFINED_Chain_${selectedChain ? selectedChain.id : 'Output'}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#FFFF9C' },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#FFFFC9' },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 

@@ -24,7 +24,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #FFFF9C;
+            background-color: #FFFFC9;
             color: #2D3748;
         }
         
@@ -45,7 +45,7 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FFFF9C;
+            background: #FFFFC9;
             border-left: 1px solid #2D3748;
         }
         ::-webkit-scrollbar-thumb {
@@ -143,7 +143,7 @@
                 <p class="text-xs text-gray-600 mb-4">Click any preset standard to quickly load it into your calculator parameters above:</p>
                 <div class="grid grid-cols-1 gap-2">
                     <button onclick="applyPreset('Annual Tech & SaaS Stack', 4800, 800, 12)"
-                            class="text-left p-3 border border-[#2D3748] bg-[#FFFF9C] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
+                            class="text-left p-3 border border-[#2D3748] bg-[#FFFFC9] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
                         <div>
                             <span class="block text-xs font-black uppercase text-[#2D3748] group-hover:text-white">Annual Tech & SaaS Stack</span>
                             <span class="text-[10px] text-gray-500 group-hover:text-white">Subscriptions, platform tools, domains</span>
@@ -151,7 +151,7 @@
                         <span class="text-xs font-bold">$4,800/yr</span>
                     </button>
                     <button onclick="applyPreset('Quarterly Tax Buffer', 12000, 3000, 3)"
-                            class="text-left p-3 border border-[#2D3748] bg-[#FFFF9C] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
+                            class="text-left p-3 border border-[#2D3748] bg-[#FFFFC9] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
                         <div>
                             <span class="block text-xs font-black uppercase text-[#2D3748] group-hover:text-white">Quarterly Tax Reserve</span>
                             <span class="text-[10px] text-gray-500 group-hover:text-white">IRS allocations, local filing reserves</span>
@@ -159,7 +159,7 @@
                         <span class="text-xs font-bold">$12,000/qtr</span>
                     </button>
                     <button onclick="applyPreset('Mid-Career & Business Pivot', 25000, 5000, 18)"
-                            class="text-left p-3 border border-[#2D3748] bg-[#FFFF9C] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
+                            class="text-left p-3 border border-[#2D3748] bg-[#FFFFC9] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
                         <div>
                             <span class="block text-xs font-black uppercase text-[#2D3748] group-hover:text-white">Runway & Pivot Buffer</span>
                             <span class="text-[10px] text-gray-500 group-hover:text-white">Capital to scale new automated channels</span>
@@ -167,7 +167,7 @@
                         <span class="text-xs font-bold">$25,000</span>
                     </button>
                     <button onclick="applyPreset('Wellness & Longevity Reset', 6000, 1500, 6)"
-                            class="text-left p-3 border border-[#2D3748] bg-[#FFFF9C] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
+                            class="text-left p-3 border border-[#2D3748] bg-[#FFFFC9] hover:bg-[#47B7D4] hover:text-white transition-colors flex justify-between items-center group">
                         <div>
                             <span class="block text-xs font-black uppercase text-[#2D3748] group-hover:text-white">Biohacking & Retreats</span>
                             <span class="text-[10px] text-gray-500 group-hover:text-white">Health investment, preventative diagnostics</span>
@@ -192,7 +192,7 @@
                     </div>
                 </div>
 
-                <div class="p-4 flex flex-col justify-between bg-[#FFFF9C]">
+                <div class="p-4 flex flex-col justify-between bg-[#FFFFC9]">
                     <span class="text-[10px] font-black uppercase tracking-wider text-gray-500">Current Capital Pool</span>
                     <div>
                         <span class="text-2xl md:text-3xl font-black text-[#47B7D4]" id="totalSavedAmt">$0</span>
@@ -211,7 +211,7 @@
             </div>
 
             <div class="bg-white border border-[#2D3748] flex-grow flex flex-col">
-                <div class="p-4 border-b border-[#2D3748] flex justify-between items-center bg-[#FFFF9C]">
+                <div class="p-4 border-b border-[#2D3748] flex justify-between items-center bg-[#FFFFC9]">
                     <h3 class="text-sm font-black uppercase text-[#2D3748] tracking-widest flex items-center gap-2">
                         <span class="inline-block w-2 h-4 bg-[#2D3748]"></span>
                         Allocated Sinking Ledger
@@ -260,7 +260,7 @@
                         </div>
                     </div>
 
-                    <div class="border border-[#2D3748] p-3 bg-[#FFFF9C] flex flex-col justify-between">
+                    <div class="border border-[#2D3748] p-3 bg-[#FFFFC9] flex flex-col justify-between">
                         <span class="text-[10px] font-black uppercase text-gray-500">Scenario Monthly Variance</span>
                         <div class="flex items-baseline gap-2 mt-1">
                             <span class="text-xl font-black text-[#2D3748]" id="scenarioMonthlyDisplay">$0/mo</span>
@@ -303,7 +303,7 @@
 
                     <div>
                         <label class="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">Generated API Payload</label>
-                        <pre id="webhookPayloadPreview" class="bg-[#2D3748] text-[#FFFF9C] p-3 text-[11px] font-mono overflow-x-auto max-h-40 border border-[#2D3748]"></pre>
+                        <pre id="webhookPayloadPreview" class="bg-[#2D3748] text-[#FFFFC9] p-3 text-[11px] font-mono overflow-x-auto max-h-40 border border-[#2D3748]"></pre>
                     </div>
                 </div>
             </div>
